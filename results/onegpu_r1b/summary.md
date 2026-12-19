@@ -1,0 +1,87 @@
+# Bench summary: onegpu_r1b
+
+Generated: 2026-12-19T20:06:43+03:00
+
+Aggregate tok/s (c4 batch wall) and single-stream decode tok/s use different denominators; do not compare them directly.
+
+| metric | value |
+|---|---|
+| `decode.prose_c1_greedy.decode_tok_s` | 99.633 |
+| `decode.prose_c1_greedy.ttft_s` | 0.1726 |
+| `decode.prose_c1_greedy.accept_len` | 2.410 |
+| `decode.prose_c1_greedy.forced_ok` | yes |
+| `decode.prose_c4_greedy.decode_tok_s` | 65.549 |
+| `decode.prose_c4_greedy.aggregate_tok_s` | 239.8 |
+| `decode.prose_c4_greedy.ttft_s` | 0.5273 |
+| `decode.prose_c4_greedy.accept_len` | 2.449 |
+| `decode.prose_c4_greedy.forced_ok` | yes |
+| `decode.prose_c1_sampled.decode_tok_s` | 93.666 |
+| `decode.prose_c1_sampled.ttft_s` | 0.1722 |
+| `decode.prose_c1_sampled.accept_len` | 2.281 |
+| `decode.prose_c1_sampled.forced_ok` | yes |
+| `decode.prose_c4_sampled.decode_tok_s` | 58.907 |
+| `decode.prose_c4_sampled.aggregate_tok_s` | 217.7 |
+| `decode.prose_c4_sampled.ttft_s` | 0.5330 |
+| `decode.prose_c4_sampled.accept_len` | 2.237 |
+| `decode.prose_c4_sampled.forced_ok` | yes |
+| `decode.code_c1_greedy.decode_tok_s` | 187.1 |
+| `decode.code_c1_greedy.ttft_s` | 0.1861 |
+| `decode.code_c1_greedy.accept_len` | 4.540 |
+| `decode.code_c1_greedy.forced_ok` | yes |
+| `decode.code_c4_greedy.decode_tok_s` | 124.9 |
+| `decode.code_c4_greedy.aggregate_tok_s` | 410.9 |
+| `decode.code_c4_greedy.ttft_s` | 0.5240 |
+| `decode.code_c4_greedy.accept_len` | 4.640 |
+| `decode.code_c4_greedy.forced_ok` | yes |
+| `decode.code_c1_sampled.decode_tok_s` | 207.2 |
+| `decode.code_c1_sampled.ttft_s` | 0.1736 |
+| `decode.code_c1_sampled.accept_len` | 5.020 |
+| `decode.code_c1_sampled.forced_ok` | yes |
+| `decode.code_c4_sampled.decode_tok_s` | 119.0 |
+| `decode.code_c4_sampled.aggregate_tok_s` | 371.0 |
+| `decode.code_c4_sampled.ttft_s` | 0.5246 |
+| `decode.code_c4_sampled.accept_len` | 4.290 |
+| `decode.code_c4_sampled.forced_ok` | yes |
+| `toolcall.ok` | yes |
+| `toolcall.weather.ok` | yes |
+| `toolcall.shell.ok` | yes |
+| `toolcall.weather_think.ok` | yes |
+| `needle.16000.recall_k` | 3 |
+| `needle.16000.ttft_s` | 8.780 |
+| `needle.16000.total_s` | 9.263 |
+| `needle.16000.prompt_tokens` | 16080 |
+| `needle.64000.recall_k` | 3 |
+| `needle.64000.ttft_s` | 38.533 |
+| `needle.64000.total_s` | 39.368 |
+| `needle.64000.prompt_tokens` | 64232 |
+| `needle.120000.recall_k` | 3 |
+| `needle.120000.ttft_s` | 79.679 |
+| `needle.120000.total_s` | 80.487 |
+| `needle.120000.prompt_tokens` | 120102 |
+| `nll.mean_nll` | 0.9409 |
+| `nll.ppl` | 2.562 |
+| `nll.tokens` | 840 |
+| `nll.prose.nll` | 1.384 |
+| `nll.code.nll` | 0.2365 |
+| `nll.math.nll` | 0.5585 |
+| `nll.news.nll` | 1.603 |
+| `nll.json.nll` | 0.9601 |
+| `nll.spanish.nll` | 1.844 |
+| `greedy.exact_match_rate` | 0.8975 |
+| `greedy.identical_prompts` | 7 |
+| `greedy.mean_abs_dlogprob` | 0.0275 |
+| `greedy.merge_lists.identical` | yes |
+| `greedy.lru_cache.identical` | yes |
+| `greedy.pipe_problem.identical` | yes |
+| `greedy.lighthouse.identical` | yes |
+| `greedy.order_json.identical` | yes |
+| `greedy.weather_call.identical` | yes |
+| `greedy.top_customers.identical` | no |
+| `greedy.tcp_explain.identical` | yes |
+| `gpu0.peak_mem_mib` | 22,052.0 |
+| `gpu0.peak_power_w` | 280.1 |
+| `gpu0.peak_temp_c` | 68.690 |
+| `gpu1.peak_mem_mib` | 1.000 |
+| `gpu1.peak_power_w` | 30.320 |
+| `gpu1.peak_temp_c` | 46.500 |
+| `host.peak_ram_mib` | 13897 |

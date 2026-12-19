@@ -1,0 +1,2 @@
+2540bc23f972530ac03e9bdfe845183bc5a65ef6a7c4bfda5053eb5c4e35c0fd
+started muse-glimmer-1gpu on 127.0.0.1:8031 (SPEC=dflash2 KV=auto OVERLAYS='lmhead4 embed4'); docker logs -f muse-glimmer-1gpu

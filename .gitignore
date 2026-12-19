@@ -1,0 +1,15 @@
+# local logs and caches
+logs/
+__pycache__/
+*.pyc
+*.bak
+# profiler traces (hundreds of MB; summaries are kept as .md next to them)
+results/profile/*.gz
+# per-row KL arrays (tens of MB); the markdown/text reports are kept
+*.npz
+# quality corpus + BF16 reference: mixed-license text (GPL/CC BY-SA sources, model output); rebuild with
+# scripts/quality/build_corpus.py, provenance in data/quality/MANIFEST.md
+data/quality/*
+!data/quality/MANIFEST.md
+# internal working brief for subagents
+notes/agent-brief.md

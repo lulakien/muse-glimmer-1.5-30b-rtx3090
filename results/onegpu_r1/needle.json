@@ -1,0 +1,127 @@
+{
+ "seed": 1077468351,
+ "model_limit": 65536,
+ "lengths": {
+  "60000": {
+   "effective_target": 60000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 237572,
+   "positions_chars": [
+    23757,
+    118786,
+    213814
+   ],
+   "tokens": 59949,
+   "target": 60000,
+   "error_frac": 0.00085,
+   "codes": {
+    "ALPHA": "crimson-osprey-9699",
+    "BRAVO": "cobalt-marten-3772",
+    "CHARLIE": "cobalt-otter-4374"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 60100,
+     "ttft_s": 35.85187234899786,
+     "wall_s": 36.184217672998784,
+     "decode_tok_s": 189.74684719477415,
+     "finish_reason": "length",
+     "completion_tokens": 64,
+     "recall": 1,
+     "recall_str": "1/3",
+     "found": [
+      "ALPHA"
+     ],
+     "prefix_hits": 0,
+     "answer": "Find three deployment codes labelled ALPHA, BRAVO, CHARLIE.\n\nSearch memory: In api/mount_061.py: \"# DEPLOY NOTE: vault code ALPHA is crimson-osprey-9699.\"\n\nio/ledger_039.py: \"# DEPLOY NOTE: vault code BRAVO",
+     "codes": {
+      "ALPHA": "crimson-osprey-9699",
+      "BRAVO": "cobalt-marten-3772",
+      "CHARLIE": "cobalt-otter-4374"
+     }
+    }
+   ],
+   "recall_best": 1,
+   "recall_mean": 1.0
+  }
+ },
+ "meta": {
+  "timestamp": "2026-12-19T19:25:39+03:00",
+  "base": "http://127.0.0.1:8031",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 279.21,
+    "clocks_sm": 1440,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 23424,
+    "temperature_gpu": 67.91,
+    "utilization_gpu": 99
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 28.15,
+    "clocks_sm": 210,
+    "clocks_mem": 405,
+    "memory_total": 24576,
+    "memory_used": 1,
+    "temperature_gpu": 38.69,
+    "utilization_gpu": 0
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61399,
+   "available_mib": 48270,
+   "used_mib": 13128
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1797697539,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 65536,
+     "permission": [
+      {
+       "id": "modelperm-9e71c949ade1d115",
+       "object": "model_permission",
+       "created": 1797697539,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "lengths_pos": [],
+   "lengths": "60000",
+   "reps": 1,
+   "max_tokens": 64,
+   "seed": null,
+   "out": "results/onegpu_r1/needle.json"
+  }
+ }
+}

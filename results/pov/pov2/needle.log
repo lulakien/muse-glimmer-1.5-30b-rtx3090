@@ -1,0 +1,3 @@
+target=64000 built=64169 err=0.26% limit=262144
+  rep 1: recall=1/3 prompt=64320 ttft=24.09601240900156 total=24.318913217000954 hits=0
+wrote results/pov/pov2/needle.json

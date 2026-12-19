@@ -1,0 +1,3 @@
+VLLM_HOST_ALLREDUCE=1
+VLLM_HOST_ALLREDUCE_DIR=/hostar
+HOSTAR_BUILD_DIR=/root/.cache/hostar-build

@@ -1,0 +1,8 @@
+VLLM_HOST_ALLREDUCE=1
+VLLM_HOST_ALLREDUCE_DIR=/hostar
+HOSTAR_BUILD_DIR=/root/.cache/hostar-build
+VLLM_CE_ALLREDUCE=1
+VLLM_CE_ALLREDUCE_MAX_BYTES=67108864
+VLLM_CE_ALLREDUCE_PIECES=10
+# [ceAG] eager target-logits all-gather (above the host-gather cap) through the copy engines; bit-identical copies
+VLLM_CE_ALLGATHER=1

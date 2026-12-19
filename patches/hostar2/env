@@ -1,0 +1,6 @@
+# [hostar2] defaults = hostll behaviour (bit-identical results either way; these only change timing)
+# pipelined raw all-reduce: 0 off; 1/2/3 (+10 acq_rel fences) experimental variants, all slower here (notes/comms.md)
+HOSTAR_PIPE=0
+# per-call-site L2 prefetch of the next GEMM's weights from extra all-reduce CTAs (muse_hostpf.py): 1 + PF_BLOCKS>0
+MUSE_HOSTPF=0
+HOSTAR_PF_BLOCKS=0

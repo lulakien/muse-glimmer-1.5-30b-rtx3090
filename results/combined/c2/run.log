@@ -1,0 +1,157 @@
+=== tp2_base (general OVERLAYS=hostar_ce,hostll,lmhead4,embed4,pov) 22:45:26
+  booted 22:46:37
+  GPU KV cache size: 1,509,591 tokens
+  Model loading took 8.09 GiB
+        2 [pov] prefill overlap: n=2048 parts=[(0, 640), (640, 1408), (1408, 2048)] copy-engine=True split-attention layers: 0 FlashAttention + 0 FlashInfer of 52
+  greedy: wrote baseline results/combined/c2/tp2_base/greedy.json
+  greedy_long: ctx4096: prompt=4221 out=256
+  greedy_long: ctx16384: prompt=16440 out=256
+  decode: prose_c4_greedy {'mode': 'greedy', 'wall_s': 6.688592654005333, 'tokens': 2048, 'aggregate_tok_s': 306.19296254700083, 'decode_tok_s': 81.27989553113292, 'per_stream_decode_tok_s': [81.46, 81.1, 84.88, 81.09], 'ttft_s': 0.38594187650232925, 'accept_len': 2.4981729598051157, 'accept_rate': 0.21402470854358796, 'forced_ok': True, 'errors': []}
+  decode: prose_c1_sampled {'n': 3, 'decode_tok_s': {'median': 132.2239998502427, 'min': 122.60591111362642, 'max': 140.0747055631596}, 'ttft_s': {'median': 0.13145094400533708, 'min': 0.12376676200074144, 'max': 0.13234579699928872}, 'wall_s': {'median': 3.996521095999924, 'min': 3.7721709069955978, 'max': 4.3005959750007605}, 'accept_len': {'median': 2.301801801801802, 'min': 2.1380753138075317, 'max': 2.449760765550239}, 'accept_rate': {'median': 0.18597168597168598, 'min': 0.1625821876867902, 'max': 0.20710868079289133}, 'prompt_tokens': {'median': 200, 'min': 200, 'max': 201}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+  decode: prose_c4_sampled {'mode': 'sampled', 'wall_s': 7.563600640998629, 'tokens': 2048, 'aggregate_tok_s': 270.7705096034262, 'decode_tok_s': 75.17550466866925, 'per_stream_decode_tok_s': [79.58, 71.98, 72.77, 77.58], 'ttft_s': 0.44607219949830323, 'accept_len': 2.291479820627803, 'accept_rate': 0.18449711723254325, 'forced_ok': True, 'errors': []}
+  decode: code_c1_greedy {'n': 3, 'decode_tok_s': {'median': 261.94242160164083, 'min': 244.46661057644897, 'max': 276.73055690346547}, 'ttft_s': {'median': 0.1307540589987184, 'min': 0.12497563200304285, 'max': 0.13370217600459}, 'wall_s': {'median': 2.0760143990046345, 'min': 1.9775708250017487, 'max': 2.224244135002664}, 'accept_len': {'median': 4.539823008849558, 'min': 4.272727272727273, 'max': 4.794392523364486}, 'accept_rate': {'median': 0.5056890012642224, 'min': 0.4675324675324675, 'max': 0.5420560747663551}, 'prompt_tokens': {'median': 205, 'min': 204, 'max': 205}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'greedy'}
+  decode: code_c4_greedy {'mode': 'greedy', 'wall_s': 3.775538740999764, 'tokens': 2048, 'aggregate_tok_s': 542.4391432565963, 'decode_tok_s': 154.16952375609873, 'per_stream_decode_tok_s': [166.83, 151.77, 156.57, 150.97], 'ttft_s': 0.3900876675033942, 'accept_len': 4.73394495412844, 'accept_rate': 0.5334207077326344, 'forced_ok': True, 'errors': []}
+  decode: code_c1_sampled {'n': 3, 'decode_tok_s': {'median': 270.0188812211134, 'min': 255.9820337522412, 'max': 286.4077251773624}, 'ttft_s': {'median': 0.13404548299877206, 'min': 0.13385473500238732, 'max': 0.13457644900336163}, 'wall_s': {'median': 2.0267581029984285, 'min': 1.9189715090033133, 'max': 2.1303534399994533}, 'accept_len': {'median': 4.715596330275229, 'min': 4.48695652173913, 'max': 5.019417475728155}, 'accept_rate': {'median': 0.5307994757536042, 'min': 0.49813664596273294, 'max': 0.5742024965325936}, 'prompt_tokens': {'median': 205, 'min': 204, 'max': 206}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+  decode: code_c4_sampled {'mode': 'sampled', 'wall_s': 3.7708983499978785, 'tokens': 2048, 'aggregate_tok_s': 543.1066578607594, 'decode_tok_s': 154.1961955176556, 'per_stream_decode_tok_s': [153.05, 151.3, 165.54, 155.35], 'ttft_s': 0.39292454450333025, 'accept_len': 4.758700696055684, 'accept_rate': 0.5369572422936693, 'forced_ok': True, 'errors': []}
+  decode: wrote results/combined/c2/tp2_base/decode_ab.json
+  agent: [16k] warmup 1/1 done
+  agent: [16k] rep 1/3: cold ttft=5277ms prefill=3143 tok/s; warm ttft=273ms hits=16384 decode=289.3 tok/s AL=5.586956521739131
+  agent: [16k] rep 2/3: cold ttft=5275ms prefill=3144 tok/s; warm ttft=267ms hits=16384 decode=288.8 tok/s AL=5.673913043478261
+  agent: [16k] rep 3/3: cold ttft=5280ms prefill=3142 tok/s; warm ttft=272ms hits=16384 decode=275.4 tok/s AL=5.354166666666667
+  agent: [64k] target=65536 user~64819 err=0.40%
+  agent: [64k] warmup 1/1 done
+  agent: [64k] rep 1/2: cold ttft=22718ms prefill=2880 tok/s; warm ttft=317ms hits=65280 decode=287.2 tok/s AL=5.711111111111111
+  agent: [64k] rep 2/2: cold ttft=22734ms prefill=2878 tok/s; warm ttft=317ms hits=65280 decode=258.3 tok/s AL=5.18
+  agent: [131k] target=131072 user~130268 err=0.26%
+  agent: [131k] warmup 1/1 done
+  agent: [131k] rep 1/1: cold ttft=51139ms prefill=2559 tok/s; warm ttft=371ms hits=130816 decode=285.5 tok/s AL=5.886363636363637
+  agent: wrote results/combined/c2/tp2_base/agent_stream.json
+  server-log error-ish lines: 0
+=== tp2_cand (general OVERLAYS=hostar_ce,hostll,lmhead4,embed4,pov,gqa_attn,draftopt) 22:51:37
+  booted 22:52:23
+  GPU KV cache size: 1,502,453 tokens
+  Model loading took 8.05 GiB
+        2 [draftopt] context K/V: one GEMM over the K/V rows only
+        2 [draftopt] fc column-parallel over 2 ranks + all-gather
+        2 [draftopt] skip null-slot context rows: tail 2062 (prompt tail False)
+        2 [gqa_attn] draft layers: heads 16/4, max_query_len 8, cfg (32, 32, 16, 4, 2, 1), kv strides (65536, 1024, 256, 1)
+        2 [gqa_attn] GQA-packed verify attention enabled for FlashAttention layers (kinds ['draft', 'full', 'swa'], max_query_len <= 16)
+        2 [gqa_attn] swa layers: heads 16/1, max_query_len 10, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+        2 [gqa_attn] swa layers: heads 16/1, max_query_len 11, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+        2 [gqa_attn] swa layers: heads 16/1, max_query_len 12, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+        2 [gqa_attn] swa layers: heads 16/1, max_query_len 13, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+        2 [gqa_attn] swa layers: heads 16/1, max_query_len 14, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+        2 [gqa_attn] swa layers: heads 16/1, max_query_len 15, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+        2 [gqa_attn] swa layers: heads 16/1, max_query_len 16, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+  greedy: tcp_explain: 256 tokens forced=True
+  greedy: {"tokens_compared": 2048, "exact_match_rate": 1.0, "mean_abs_dlogprob": 0.0006466847770497004, "identical_prompts": 8, "prompts": 8}
+  greedy: wrote results/combined/c2/tp2_cand/greedy_cmp.json
+  greedy_long: ctx4096 {"first_divergence": null, "n": 256, "pre_div_mean_abs_dlp": 0.0003065770417496061, "pre_div_max_abs_dlp": 0.015625, "ref_lp_at_div": null, "new_lp_at_div": null, "ref_tok": null, "new_tok": null}
+  greedy_long: ctx16384 {"first_divergence": null, "n": 256, "pre_div_mean_abs_dlp": 0.0002502127571903934, "pre_div_max_abs_dlp": 0.015625, "ref_lp_at_div": null, "new_lp_at_div": null, "ref_tok": null, "new_tok": null}
+  decode: prose_c4_greedy {'mode': 'greedy', 'wall_s': 6.564612541005772, 'tokens': 2048, 'aggregate_tok_s': 311.9757620434097, 'decode_tok_s': 83.30523072970776, 'per_stream_decode_tok_s': [83.71, 82.67, 82.9, 87.27], 'ttft_s': 0.3825067695033795, 'accept_len': 2.504889975550122, 'accept_rate': 0.21498428222144603, 'forced_ok': True, 'errors': []}
+  decode: prose_c1_sampled {'n': 3, 'decode_tok_s': {'median': 134.4478454575726, 'min': 132.86750512987535, 'max': 137.02613052380102}, 'ttft_s': {'median': 0.12326740100252209, 'min': 0.12310277100186795, 'max': 0.12419554399821209}, 'wall_s': {'median': 3.924547447000805, 'min': 3.8527521779978997, 'max': 3.9706199030042626}, 'accept_len': {'median': 2.294642857142857, 'min': 2.2599118942731278, 'max': 2.3227272727272728}, 'accept_rate': {'median': 0.18494897959183673, 'min': 0.17998741346758967, 'max': 0.18896103896103897}, 'prompt_tokens': {'median': 201, 'min': 200, 'max': 202}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+  decode: prose_c4_sampled {'mode': 'sampled', 'wall_s': 6.785821666002448, 'tokens': 2048, 'aggregate_tok_s': 301.80575040170254, 'decode_tok_s': 81.14970415275634, 'per_stream_decode_tok_s': [79.46, 84.35, 82.05, 80.25], 'ttft_s': 0.4170870624948293, 'accept_len': 2.4632972322503006, 'accept_rate': 0.20904246175004298, 'forced_ok': True, 'errors': []}
+  decode: code_c1_greedy {'n': 3, 'decode_tok_s': {'median': 269.1976118289912, 'min': 266.7847876236723, 'max': 284.268897340267}, 'ttft_s': {'median': 0.1318896649972885, 'min': 0.1313685980057926, 'max': 0.13262805799604394}, 'wall_s': {'median': 2.031090004995349, 'min': 1.9291981310016126, 'max': 2.0475292289993376}, 'accept_len': {'median': 4.539823008849558, 'min': 4.482456140350877, 'max': 4.794392523364486}, 'accept_rate': {'median': 0.5056890012642224, 'min': 0.4974937343358396, 'max': 0.5420560747663551}, 'prompt_tokens': {'median': 204, 'min': 202, 'max': 206}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'greedy'}
+  decode: code_c4_greedy {'mode': 'greedy', 'wall_s': 3.790222313000413, 'tokens': 2048, 'aggregate_tok_s': 540.3376981279928, 'decode_tok_s': 154.44757682811414, 'per_stream_decode_tok_s': [171.07, 155.38, 153.51, 150.28], 'ttft_s': 0.38893375849875156, 'accept_len': 4.671201814058957, 'accept_rate': 0.5244574020084224, 'forced_ok': True, 'errors': []}
+  decode: code_c1_sampled {'n': 3, 'decode_tok_s': {'median': 258.20767229066615, 'min': 202.5331270832864, 'max': 267.5678788472738}, 'ttft_s': {'median': 0.13268794800387695, 'min': 0.1311348800009, 'max': 0.13319519399374258}, 'wall_s': {'median': 2.112506585996016, 'min': 2.0427299040020443, 'max': 2.654462042002706}, 'accept_len': {'median': 4.3931623931623935, 'min': 3.442953020134228, 'max': 4.530973451327434}, 'accept_rate': {'median': 0.48473748473748474, 'min': 0.348993288590604, 'max': 0.504424778761062}, 'prompt_tokens': {'median': 203, 'min': 203, 'max': 204}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+  decode: code_c4_sampled {'mode': 'sampled', 'wall_s': 4.594897050999862, 'tokens': 2048, 'aggregate_tok_s': 445.7118358189004, 'decode_tok_s': 139.64796456365073, 'per_stream_decode_tok_s': [142.68, 158.63, 136.62, 121.51], 'ttft_s': 0.3883829074984533, 'accept_len': 4.045098039215686, 'accept_rate': 0.4350140056022409, 'forced_ok': True, 'errors': []}
+  decode: wrote results/combined/c2/tp2_cand/decode_ab.json
+  agent: [16k] warmup 1/1 done
+  agent: [16k] rep 1/3: cold ttft=5240ms prefill=3165 tok/s; warm ttft=266ms hits=16384 decode=310.8 tok/s AL=5.354166666666667
+  agent: [16k] rep 2/3: cold ttft=5241ms prefill=3165 tok/s; warm ttft=267ms hits=16384 decode=339.9 tok/s AL=5.931818181818182
+  agent: [16k] rep 3/3: cold ttft=5244ms prefill=3164 tok/s; warm ttft=267ms hits=16384 decode=318.8 tok/s AL=5.468085106382978
+  agent: [64k] target=65536 user~64819 err=0.40%
+  agent: [64k] warmup 1/1 done
+  agent: [64k] rep 1/2: cold ttft=22561ms prefill=2900 tok/s; warm ttft=313ms hits=65280 decode=289.6 tok/s AL=5.18
+  agent: [64k] rep 2/2: cold ttft=22565ms prefill=2899 tok/s; warm ttft=320ms hits=65280 decode=322.7 tok/s AL=5.711111111111111
+  agent: [131k] target=131072 user~130268 err=0.26%
+  agent: [131k] warmup 1/1 done
+  agent: [131k] rep 1/1: cold ttft=50800ms prefill=2576 tok/s; warm ttft=365ms hits=130816 decode=305.8 tok/s AL=5.6521739130434785
+  agent: wrote results/combined/c2/tp2_cand/agent_stream.json
+  lp: {"tokens": 3916, "mean_abs_dlogprob": 0.007039276645678998, "p99_abs_dlogprob": 0.09939098358154297, "top1_agreement": 0.9959141981613892, "nll_ref": 0.4580957583128297, "nll_new": 0.4578251388309036}
+  nll: overall: tokens=840 mean_nll=0.9409 ppl=2.562 (recipe published 0.979)
+  nll: wrote results/combined/c2/tp2_cand/nll.json
+  tool: weather thinking=True: ok=True checks={'one_call_each': True, 'name_identical': True, 'arguments_identical': True, 'arguments_valid_json': True, 'nonstream_finish_tool_calls': True, 'stream_finish_tool_calls': True, 'no_tool_text_in_content': True}
+  tool: {"weather": true, "shell": true, "weather_think": true} -> PASS
+  needle:   rep 1: recall=3/3 prompt=16094 ttft=5.044746325002052 total=5.306047584002954 hits=0
+  needle:   rep 1: recall=3/3 prompt=64062 ttft=22.08812573400064 total=22.607607223006198 hits=0
+  needle:   rep 1: recall=3/3 prompt=128791 ttft=49.796686681998835 total=50.184584700000414 hits=0
+  server-log error-ish lines: 0
+=== g1_base (onegpu OVERLAYS=lmhead4,embed4) 22:58:44
+  booted 22:59:24
+  GPU KV cache size: 267,437 tokens
+  Model loading took 15.48 GiB
+  greedy: wrote baseline results/combined/c2/g1_base/greedy.json
+  greedy_long: ctx4096: prompt=4221 out=256
+  greedy_long: ctx16384: prompt=16440 out=256
+  decode: prose_c4_greedy {'mode': 'greedy', 'wall_s': 8.49970859199675, 'tokens': 2048, 'aggregate_tok_s': 240.94943701109688, 'decode_tok_s': 65.22356573196464, 'per_stream_decode_tok_s': [64.04, 64.04, 67.68, 66.4], 'ttft_s': 0.5187815099998261, 'accept_len': 2.4579326923076925, 'accept_rate': 0.2082760989010989, 'forced_ok': True, 'errors': []}
+  decode: prose_c1_sampled {'n': 3, 'decode_tok_s': {'median': 95.98457149928308, 'min': 92.65855264478695, 'max': 98.27716901305611}, 'ttft_s': {'median': 0.17127209500176832, 'min': 0.17113145800249185, 'max': 0.1862725729952217}, 'wall_s': {'median': 5.495550569998159, 'min': 5.3863510730006965, 'max': 5.6864999419995}, 'accept_len': {'median': 2.333333333333333, 'min': 2.2599118942731278, 'max': 2.3878504672897196}, 'accept_rate': {'median': 0.19047619047619047, 'min': 0.17998741346758967, 'max': 0.19826435246995994}, 'prompt_tokens': {'median': 200, 'min': 198, 'max': 200}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+  decode: prose_c4_sampled {'mode': 'sampled', 'wall_s': 9.326837453001644, 'tokens': 2048, 'aggregate_tok_s': 219.58139726568245, 'decode_tok_s': 59.29863916315236, 'per_stream_decode_tok_s': [58.44, 57.89, 60.94, 60.15], 'ttft_s': 0.5330302099973778, 'accept_len': 2.237417943107221, 'accept_rate': 0.17677399187246015, 'forced_ok': True, 'errors': []}
+  decode: code_c1_greedy {'n': 3, 'decode_tok_s': {'median': 185.64060678940942, 'min': 176.42860275660686, 'max': 187.53329195324687}, 'ttft_s': {'median': 0.18550907299504615, 'min': 0.17222927500552032, 'max': 0.18640841500018723}, 'wall_s': {'median': 2.925209092005389, 'min': 2.9106648769957246, 'max': 3.0831338220014004}, 'accept_len': {'median': 4.5, 'min': 4.291666666666666, 'max': 4.539823008849558}, 'accept_rate': {'median': 0.5, 'min': 0.47023809523809523, 'max': 0.5056890012642224}, 'prompt_tokens': {'median': 204, 'min': 203, 'max': 205}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'greedy'}
+  decode: code_c4_greedy {'mode': 'greedy', 'wall_s': 4.8870431300019845, 'tokens': 2048, 'aggregate_tok_s': 419.06730624641904, 'decode_tok_s': 122.75800528655735, 'per_stream_decode_tok_s': [134.82, 124.09, 121.43, 117.15], 'ttft_s': 0.5244662929981132, 'accept_len': 4.645598194130926, 'accept_rate': 0.5207997420187036, 'forced_ok': True, 'errors': []}
+  decode: code_c1_sampled {'n': 3, 'decode_tok_s': {'median': 190.28606357858445, 'min': 189.1777416593921, 'max': 199.81383669365067}, 'ttft_s': {'median': 0.1731761440023547, 'min': 0.17306430399912642, 'max': 0.18636859999969602}, 'wall_s': {'median': 2.8588677070001722, 'min': 2.743956070000422, 'max': 2.8745611229969654}, 'accept_len': {'median': 4.616071428571429, 'min': 4.612612612612613, 'max': 4.820754716981132}, 'accept_rate': {'median': 0.5165816326530612, 'min': 0.5160875160875161, 'max': 0.545822102425876}, 'prompt_tokens': {'median': 205, 'min': 203, 'max': 206}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+  decode: code_c4_sampled {'mode': 'sampled', 'wall_s': 5.532763053000963, 'tokens': 2048, 'aggregate_tok_s': 370.1586314796488, 'decode_tok_s': 113.07914356764785, 'per_stream_decode_tok_s': [131.79, 102.06, 119.42, 106.73], 'ttft_s': 0.5246277830010513, 'accept_len': 4.20204081632653, 'accept_rate': 0.4574344023323615, 'forced_ok': True, 'errors': []}
+  decode: wrote results/combined/c2/g1_base/decode_ab.json
+  agent: [short] rep 2/3: cold ttft=1230ms prefill=1787 tok/s; warm ttft=330ms hits=2048 decode=266.9 tok/s AL=6.972972972972973
+  agent: [short] rep 3/3: cold ttft=1232ms prefill=1787 tok/s; warm ttft=334ms hits=2048 decode=253.0 tok/s AL=6.666666666666667
+  agent: [16k] target=16384 user~15982 err=0.35%
+  agent: [16k] warmup 1/1 done
+  agent: [16k] rep 1/3: cold ttft=9112ms prefill=1821 tok/s; warm ttft=359ms hits=16384 decode=201.6 tok/s AL=5.354166666666667
+  agent: [16k] rep 2/3: cold ttft=9114ms prefill=1820 tok/s; warm ttft=357ms hits=16384 decode=205.9 tok/s AL=5.468085106382978
+  agent: [16k] rep 3/3: cold ttft=9111ms prefill=1821 tok/s; warm ttft=358ms hits=16384 decode=220.5 tok/s AL=5.931818181818182
+  agent: [64k] target=65536 user~64819 err=0.40%
+  agent: [64k] warmup 1/1 done
+  agent: [64k] rep 1/2: cold ttft=39418ms prefill=1660 tok/s; warm ttft=453ms hits=65280 decode=199.4 tok/s AL=5.574468085106383
+  agent: [64k] rep 2/2: cold ttft=39379ms prefill=1661 tok/s; warm ttft=447ms hits=65280 decode=186.5 tok/s AL=5.18
+  agent: wrote results/combined/c2/g1_base/agent_stream.json
+  server-log error-ish lines: 0
+=== g1_cand (onegpu OVERLAYS=lmhead4,embed4,gqa_attn,draftopt) 23:04:22
+  booted 23:05:03
+  GPU KV cache size: 265,765 tokens
+  Model loading took 15.52 GiB
+        1 [draftopt] context K/V: one GEMM over the K/V rows only
+        1 [draftopt] skip null-slot context rows: tail 2062 (prompt tail False)
+        1 [gqa_attn] draft layers: heads 32/8, max_query_len 8, cfg (32, 32, 16, 4, 2, 1), kv strides (131072, 2048, 256, 1)
+        1 [gqa_attn] GQA-packed verify attention enabled for FlashAttention layers (kinds ['draft', 'full', 'swa'], max_query_len <= 16)
+        1 [gqa_attn] swa layers: heads 32/2, max_query_len 10, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+        1 [gqa_attn] swa layers: heads 32/2, max_query_len 12, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+        1 [gqa_attn] swa layers: heads 32/2, max_query_len 14, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+        1 [gqa_attn] swa layers: heads 32/2, max_query_len 16, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+        1 [gqa_attn] swa layers: heads 32/2, max_query_len 1, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+        1 [gqa_attn] swa layers: heads 32/2, max_query_len 2, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+        1 [gqa_attn] swa layers: heads 32/2, max_query_len 4, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+        1 [gqa_attn] swa layers: heads 32/2, max_query_len 6, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+  greedy: tcp_explain: 256 tokens forced=True
+  greedy: {"tokens_compared": 2048, "exact_match_rate": 0.841796875, "mean_abs_dlogprob": 0.05272399189278225, "identical_prompts": 6, "prompts": 8}
+  greedy: wrote results/combined/c2/g1_cand/greedy_cmp.json
+  greedy_long: ctx4096 {"first_divergence": null, "n": 256, "pre_div_mean_abs_dlp": 0.0004954953194209466, "pre_div_max_abs_dlp": 0.011815249919891357, "ref_lp_at_div": null, "new_lp_at_div": null, "ref_tok": null, "new_tok": null}
+  greedy_long: ctx16384 {"first_divergence": null, "n": 256, "pre_div_mean_abs_dlp": 0.0004636685248939898, "pre_div_max_abs_dlp": 0.015015065670013428, "ref_lp_at_div": null, "new_lp_at_div": null, "ref_tok": null, "new_tok": null}
+  decode: prose_c4_greedy {'mode': 'greedy', 'wall_s': 8.149324120000529, 'tokens': 2048, 'aggregate_tok_s': 251.3091846443662, 'decode_tok_s': 67.45807393594448, 'per_stream_decode_tok_s': [67.81, 66.93, 68.79, 67.11], 'ttft_s': 0.513377417501033, 'accept_len': 2.4675480769230766, 'accept_rate': 0.20964972527472528, 'forced_ok': True, 'errors': []}
+  decode: prose_c1_sampled {'n': 3, 'decode_tok_s': {'median': 100.28598926477699, 'min': 96.57944272077206, 'max': 101.20030675560436}, 'ttft_s': {'median': 0.17916049300401937, 'min': 0.1713304290024098, 'max': 0.1817037309956504}, 'wall_s': {'median': 5.2672231390024535, 'min': 5.22902619800152, 'max': 5.473182752997673}, 'accept_len': {'median': 2.4018691588785046, 'min': 2.3063063063063063, 'max': 2.410377358490566}, 'accept_rate': {'median': 0.20026702269692923, 'min': 0.1866151866151866, 'max': 0.20148247978436656}, 'prompt_tokens': {'median': 201, 'min': 199, 'max': 201}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+  decode: prose_c4_sampled {'mode': 'sampled', 'wall_s': 9.098527037000167, 'tokens': 2048, 'aggregate_tok_s': 225.09137926079478, 'decode_tok_s': 63.32145637966425, 'per_stream_decode_tok_s': [59.54, 62.9, 63.75, 66.99], 'ttft_s': 0.5151787989962031, 'accept_len': 2.3085585585585586, 'accept_rate': 0.18693693693693694, 'forced_ok': True, 'errors': []}
+  decode: code_c1_greedy {'n': 3, 'decode_tok_s': {'median': 191.17077627616993, 'min': 179.94462311607973, 'max': 191.20295499246058}, 'ttft_s': {'median': 0.18387559700204292, 'min': 0.1836004380020313, 'max': 0.18407815499813296}, 'wall_s': {'median': 2.8569305700002587, 'min': 2.856919019999623, 'max': 3.0239327640010742}, 'accept_len': {'median': 4.539823008849558, 'min': 4.291666666666666, 'max': 4.539823008849558}, 'accept_rate': {'median': 0.5056890012642224, 'min': 0.47023809523809523, 'max': 0.5056890012642224}, 'prompt_tokens': {'median': 205, 'min': 204, 'max': 205}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'greedy'}
+  decode: code_c4_greedy {'mode': 'greedy', 'wall_s': 4.872755238000536, 'tokens': 2048, 'aggregate_tok_s': 420.296095323755, 'decode_tok_s': 126.48576043232998, 'per_stream_decode_tok_s': [138.29, 127.31, 125.66, 117.33], 'ttft_s': 0.516541437998967, 'accept_len': 4.608501118568233, 'accept_rate': 0.5155001597954618, 'forced_ok': True, 'errors': []}
+  decode: code_c1_sampled {'n': 3, 'decode_tok_s': {'median': 203.33730701646405, 'min': 161.6392599171971, 'max': 209.20533782333686}, 'ttft_s': {'median': 0.18140419200062752, 'min': 0.1710148010024568, 'max': 0.18582495299779112}, 'wall_s': {'median': 2.684380330007116, 'min': 2.624226179999823, 'max': 3.347514675995626}, 'accept_len': {'median': 4.820754716981132, 'min': 3.8421052631578947, 'max': 5.019417475728155}, 'accept_rate': {'median': 0.545822102425876, 'min': 0.40601503759398494, 'max': 0.5742024965325936}, 'prompt_tokens': {'median': 205, 'min': 204, 'max': 207}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+  decode: code_c4_sampled {'mode': 'sampled', 'wall_s': 5.426004150998779, 'tokens': 2048, 'aggregate_tok_s': 377.44165743460024, 'decode_tok_s': 122.66308669449779, 'per_stream_decode_tok_s': [104.15, 117.4, 132.61, 127.93], 'ttft_s': 0.5184279155000695, 'accept_len': 4.274428274428274, 'accept_rate': 0.4677754677754678, 'forced_ok': True, 'errors': []}
+  decode: wrote results/combined/c2/g1_cand/decode_ab.json
+  agent: [short] rep 2/3: cold ttft=1215ms prefill=1809 tok/s; warm ttft=325ms hits=2048 decode=276.5 tok/s AL=6.564102564102564
+  agent: [short] rep 3/3: cold ttft=1215ms prefill=1809 tok/s; warm ttft=324ms hits=2048 decode=276.5 tok/s AL=6.564102564102564
+  agent: [16k] target=16384 user~15982 err=0.35%
+  agent: [16k] warmup 1/1 done
+  agent: [16k] rep 1/3: cold ttft=9036ms prefill=1836 tok/s; warm ttft=351ms hits=16384 decode=225.5 tok/s AL=5.468085106382978
+  agent: [16k] rep 2/3: cold ttft=9035ms prefill=1836 tok/s; warm ttft=353ms hits=16384 decode=241.2 tok/s AL=5.931818181818182
+  agent: [16k] rep 3/3: cold ttft=9032ms prefill=1837 tok/s; warm ttft=352ms hits=16384 decode=230.5 tok/s AL=5.6521739130434785
+  agent: [64k] target=65536 user~64819 err=0.40%
+  agent: [64k] warmup 1/1 done
+  agent: [64k] rep 1/2: cold ttft=39139ms prefill=1672 tok/s; warm ttft=445ms hits=65280 decode=202.2 tok/s AL=5.18
+  agent: [64k] rep 2/2: cold ttft=39105ms prefill=1673 tok/s; warm ttft=452ms hits=65280 decode=202.3 tok/s AL=5.18
+  agent: wrote results/combined/c2/g1_cand/agent_stream.json
+  lp: {"tokens": 3916, "mean_abs_dlogprob": 0.007025253713542943, "p99_abs_dlogprob": 0.09981632232666016, "top1_agreement": 0.9964249233912156, "nll_ref": 0.4580957583128297, "nll_new": 0.45789167664302177}
+  nll: overall: tokens=840 mean_nll=0.9409 ppl=2.562 (recipe published 0.979)
+  nll: wrote results/combined/c2/g1_cand/nll.json
+  tool: weather thinking=True: ok=True checks={'one_call_each': True, 'name_identical': True, 'arguments_identical': True, 'arguments_valid_json': True, 'nonstream_finish_tool_calls': True, 'stream_finish_tool_calls': True, 'no_tool_text_in_content': True}
+  tool: {"weather": true, "shell": true, "weather_think": true} -> PASS
+  needle:   rep 1: recall=3/3 prompt=16182 ttft=8.783051701000659 total=9.323421282002528 hits=0
+  needle:   rep 1: recall=3/3 prompt=64074 ttft=38.195090234003146 total=38.90920370999811 hits=0
+  server-log error-ish lines: 0
+ALL_DONE 23:10:52

@@ -1,0 +1,273 @@
+{
+ "seed": 926688508,
+ "model_limit": 300000,
+ "lengths": {
+  "16000": {
+   "effective_target": 16000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 63149,
+   "positions_chars": [
+    6314,
+    31574,
+    56834
+   ],
+   "tokens": 16062,
+   "target": 16000,
+   "error_frac": 0.003875,
+   "codes": {
+    "ALPHA": "silver-heron-4123",
+    "BRAVO": "amber-marten-1208",
+    "CHARLIE": "silver-heron-8504"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 16213,
+     "ttft_s": 6.578511982999771,
+     "wall_s": 6.951207654998143,
+     "decode_tok_s": 332.87870960608257,
+     "finish_reason": "stop",
+     "completion_tokens": 125,
+     "recall": 3,
+     "recall_str": "3/3",
+     "found": [
+      "ALPHA",
+      "BRAVO",
+      "CHARLIE"
+     ],
+     "prefix_hits": 0,
+     "answer": "ALPHA: silver-heron-4123\nBRAVO: amber-marten-1208\nCHARLIE: silver-heron-8504",
+     "codes": {
+      "ALPHA": "silver-heron-4123",
+      "BRAVO": "amber-marten-1208",
+      "CHARLIE": "silver-heron-8504"
+     }
+    }
+   ],
+   "recall_best": 3,
+   "recall_mean": 3.0
+  },
+  "64000": {
+   "effective_target": 64000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 252422,
+   "positions_chars": [
+    25242,
+    126211,
+    227179
+   ],
+   "tokens": 63905,
+   "target": 64000,
+   "error_frac": 0.001484375,
+   "codes": {
+    "ALPHA": "jade-lynx-8225",
+    "BRAVO": "indigo-shrike-7738",
+    "CHARLIE": "amber-shrike-3586"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 64056,
+     "ttft_s": 27.879028608997032,
+     "wall_s": 28.419930153999303,
+     "decode_tok_s": 279.3701950833029,
+     "finish_reason": "stop",
+     "completion_tokens": 152,
+     "recall": 3,
+     "recall_str": "3/3",
+     "found": [
+      "ALPHA",
+      "BRAVO",
+      "CHARLIE"
+     ],
+     "prefix_hits": 0,
+     "answer": "ALPHA: jade-lynx-8225\nBRAVO: indigo-shrike-7738\nCHARLIE: amber-shrike-3586",
+     "codes": {
+      "ALPHA": "jade-lynx-8225",
+      "BRAVO": "indigo-shrike-7738",
+      "CHARLIE": "amber-shrike-3586"
+     }
+    }
+   ],
+   "recall_best": 3,
+   "recall_mean": 3.0
+  },
+  "128000": {
+   "effective_target": 128000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 508628,
+   "positions_chars": [
+    50862,
+    254314,
+    457765
+   ],
+   "tokens": 128141,
+   "target": 128000,
+   "error_frac": 0.0011015625,
+   "codes": {
+    "ALPHA": "indigo-otter-9025",
+    "BRAVO": "jade-badger-8338",
+    "CHARLIE": "scarlet-gecko-6458"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 128292,
+     "ttft_s": 61.183892823999486,
+     "wall_s": 61.78292425499967,
+     "decode_tok_s": 257.3137188939806,
+     "finish_reason": "stop",
+     "completion_tokens": 155,
+     "recall": 3,
+     "recall_str": "3/3",
+     "found": [
+      "ALPHA",
+      "BRAVO",
+      "CHARLIE"
+     ],
+     "prefix_hits": 0,
+     "answer": "ALPHA: indigo-otter-9025\nBRAVO: jade-badger-8338\nCHARLIE: scarlet-gecko-6458",
+     "codes": {
+      "ALPHA": "indigo-otter-9025",
+      "BRAVO": "jade-badger-8338",
+      "CHARLIE": "scarlet-gecko-6458"
+     }
+    }
+   ],
+   "recall_best": 3,
+   "recall_mean": 3.0
+  },
+  "250000": {
+   "effective_target": 250000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 997335,
+   "positions_chars": [
+    99733,
+    498667,
+    897601
+   ],
+   "tokens": 251150,
+   "target": 250000,
+   "error_frac": 0.0046,
+   "codes": {
+    "ALPHA": "jade-shrike-1097",
+    "BRAVO": "azure-lynx-3022",
+    "CHARLIE": "amber-falcon-4214"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 251301,
+     "ttft_s": 140.394209615999,
+     "wall_s": 141.02125917900048,
+     "decode_tok_s": 251.5889147556014,
+     "finish_reason": "stop",
+     "completion_tokens": 153,
+     "recall": 3,
+     "recall_str": "3/3",
+     "found": [
+      "ALPHA",
+      "BRAVO",
+      "CHARLIE"
+     ],
+     "prefix_hits": 0,
+     "answer": "ALPHA: jade-shrike-1097\nBRAVO: azure-lynx-3022\nCHARLIE: amber-falcon-4214",
+     "codes": {
+      "ALPHA": "jade-shrike-1097",
+      "BRAVO": "azure-lynx-3022",
+      "CHARLIE": "amber-falcon-4214"
+     }
+    }
+   ],
+   "recall_best": 3,
+   "recall_mean": 3.0
+  }
+ },
+ "meta": {
+  "timestamp": "2026-12-19T18:31:21+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 279.06,
+    "clocks_sm": 1665,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21534,
+    "temperature_gpu": 69.81,
+    "utilization_gpu": 99
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 279.27,
+    "clocks_sm": 1620,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21534,
+    "temperature_gpu": 66.72,
+    "utilization_gpu": 99
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61399,
+   "available_mib": 42768,
+   "used_mib": 18631
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1797694281,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 300000,
+     "permission": [
+      {
+       "id": "modelperm-89375ed7a7be5eec",
+       "object": "model_permission",
+       "created": 1797694281,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "lengths_pos": [],
+   "lengths": "16000,64000,128000,250000",
+   "reps": 1,
+   "max_tokens": 256,
+   "seed": null,
+   "out": "/home/eren/ai/muse-glimmer-3090/results/general_r1b/needle.json"
+  }
+ }
+}

@@ -1,0 +1,187 @@
+--- a/hostar_ce/cear.py
++++ b/pov/cear.py
+@@ -56,10 +56,24 @@
+ FLAG_BYTES = 4096
+ SUPPORTED = (torch.bfloat16, torch.float16, torch.float32)
+ PIECE_TARGET = 384 << 10  # bytes per piece before the env piece cap (measured sweet spot)
++# Host slots per rank, used round-robin by call index. The plain all_reduce() is safe with 2 (call parity).
++# The split prefill overlap (pov, MUSE_POV_SPLITS = k parts) issues per layer: attn (o_proj) parts 0..k-1, then
++# mlp (down_proj) part i once attn part i is finished, and finishes every mlp part before the next layer. Needs
++# 2k slots: before a rank reuses the slot of call j-2k it has finished a call the peer started only after
++# finishing call j-2k (the previous layer's last moe part for an attn part, this layer's attn part 0 for
++# a moe part), so the peer is done reading it. Plain calls in between finish at once and only add order.
++_PARTS = [w for w in os.environ.get("MUSE_POV_PARTS", "").replace("/", ",").split(",") if w.strip()]
++SLOTS = max(4, 2 * (len(_PARTS) or int(os.environ.get("MUSE_POV_SPLITS", "2"))))
++# [pov-chunk] Plain all-reduces above the cap (prefill chunks above ~5K tokens: the embedding, the drafter's
++# context projection) run as up to CHUNKS consecutive cap-sized calls instead of falling back to NCCL. Element-wise
++# the same two-operand sum, so bit-identical; the host buffer (2 * SLOTS slots of cap bytes) does not grow, and each
++# chunk is a plain call (finished before the next starts), which only adds order to the SLOTS argument above.
++# MUSE_POV_CE_CHUNKS=1 restores the stock cap (bigger tensors go to NCCL).
++CHUNKS = int(os.environ.get("MUSE_POV_CE_CHUNKS", "4"))
+ 
+ 
+ def shm_size(cap: int) -> int:
+-    size = FLAG_BYTES + 4 * cap
++    size = FLAG_BYTES + 2 * SLOTS * cap
+     return (size + mmap.PAGESIZE - 1) // mmap.PAGESIZE * mmap.PAGESIZE
+ 
+ 
+@@ -100,26 +114,33 @@
+         self._send_ptr = ctypes.c_void_p(self.send_stream.cuda_stream)
+         self._recv_ptr = ctypes.c_void_p(self.recv_stream.cuda_stream)
+         self.calls = 0
++        self.chunked = 0  # [pov-chunk] all-reduces above the cap run as consecutive calls
+         self.sent = 0  # pieces sent so far
+         self.received = 0  # pieces received so far
+ 
+     # -- eligibility --------------------------------------------------------------------------
+     def eligible(self, x: torch.Tensor) -> bool:
++        """all_reduce() takes x. Up to CHUNKS * cap: a bigger tensor runs as consecutive cap-sized calls."""
+         nbytes = x.numel() * x.element_size()
+         return (x.is_cuda and x.device == self.device and x.is_contiguous()
+-                and x.dtype in SUPPORTED and self.min_bytes < nbytes <= self.cap
++                and x.dtype in SUPPORTED and self.min_bytes < nbytes <= self.cap * max(1, CHUNKS)
+                 and not torch.cuda.is_current_stream_capturing())
+ 
++    def fits(self, x: torch.Tensor) -> bool:
++        """start() takes x: eligible and within one call's slot (the async start/finish API is unchunked)."""
++        return self.eligible(x) and x.numel() * x.element_size() <= self.cap
++
+     # -- piece layout -------------------------------------------------------------------------
+     def pieces_for(self, nbytes: int) -> int:
+         return max(2, min(self.pieces, -(-nbytes // PIECE_TARGET)))
+ 
+-    def _plan(self, nbytes: int) -> list[tuple[int, int]]:
++    def _plan(self, nbytes: int, target: int = 0) -> list[tuple[int, int]]:
+         """(byte offset, nbytes) per piece, 16-byte aligned so the DMAs stay aligned.
+ 
+-        A function of nbytes only, so both ranks always split a collective the same way.
++        A function of nbytes (and the per-kind piece target) only, so both ranks always split a collective the
++        same way.
+         """
+-        p = self.pieces_for(nbytes)
++        p = max(2, min(self.pieces, -(-nbytes // target))) if target else self.pieces_for(nbytes)
+         step = -(-nbytes // p)
+         step += -step % 16
+         plan = []
+@@ -131,14 +152,14 @@
+ 
+     # -- protocol -----------------------------------------------------------------------------
+     def _slot(self, who: int, off: int) -> int:
+-        return self.ptr + FLAG_BYTES + (who * 2 + self.parity) * self.cap + off
++        return self.ptr + FLAG_BYTES + (who * SLOTS + self.parity) * self.cap + off
+ 
+     def begin(self) -> None:
+-        self.parity = self.calls & 1
++        self.parity = self.calls % SLOTS
+         self.calls += 1
+         cur = torch.cuda.current_stream(self.device)
+         # both side streams ordered after everything the caller had queued (x and out ready, and
+-        # the peer is done reading this parity's slot -- see the module docstring)
++        # the peer is done reading this slot -- see SLOTS)
+         self.send_stream.wait_stream(cur)
+         self.recv_stream.wait_stream(cur)
+ 
+@@ -146,15 +167,15 @@
+         """The sends must be done before their sources (x) can be recycled."""
+         torch.cuda.current_stream(self.device).wait_stream(self.send_stream)
+ 
+-    def all_reduce(self, x: torch.Tensor, out: torch.Tensor | None = None) -> torch.Tensor:
+-        """out = x + peer(x), bit-identical to NCCL's two-rank sum. `out`, if given, must not alias x."""
++    def start(self, x: torch.Tensor, out: torch.Tensor | None = None):
++        """Issue the copies of one all-reduce and return a handle; the caller's stream is not blocked.
++        finish(handle) returns x + peer(x) (in `out` if given). Calls must be started in the same order on both
++        ranks."""
+         nbytes = x.numel() * x.element_size()
+         if nbytes > self.cap:
+             raise ValueError(f"ceAR: {nbytes} B tensor exceeds the {self.cap} B cap")
+         if out is None:
+             out = torch.empty_like(x)
+-        elif out.data_ptr() == x.data_ptr():
+-            raise ValueError("ceAR is out-of-place: out must not alias x")
+         xp, op = x.data_ptr(), out.data_ptr()
+         self.begin()
+         # Send before recv, piece by piece: queueing every D2H first would delay the first H2D by
+@@ -170,19 +191,29 @@
+             rc |= _h2d(op + off, ctypes.c_void_p(self._slot(1 - self.rank, off)), nb,
+                        self._recv_ptr)
+             assert rc == 0, f"ceAR recv failed: {rc}"
++        recv_done = torch.cuda.Event()
++        recv_done.record(self.recv_stream)
++        send_done = torch.cuda.Event()
++        send_done.record(self.send_stream)
++        return out, x, recv_done, send_done
++
++    def finish(self, handle) -> torch.Tensor:
++        out, x, recv_done, send_done = handle
+         cur = torch.cuda.current_stream(self.device)
+-        cur.wait_stream(self.recv_stream)  # every piece is in out
++        cur.wait_event(recv_done)  # every piece is in out
+         out.add_(x)  # fp32 add, rounded once: bit-identical to NCCL's two-rank sum
+-        self.end()
++        cur.wait_event(send_done)  # x may be recycled only after its D2H copies
+         return out
+ 
+-    # -- [ceAG] all-gather (opt-in, VLLM_CE_ALLGATHER=1): same pieces, slots, counters and parity as all_reduce
+-    # (both ranks issue the same collectives in the same order), but each H2D lands in the peer's half of the
+-    # output and this rank's half is a device copy. Pure copies: bit-identical to NCCL's all-gather.
++    # -- [ceAG] all-gather (opt-in, VLLM_CE_ALLGATHER=1; also in hostar_ce/cear.py, which this file replaces when
++    # pov is listed): same pieces, slots, counters and call order as all_reduce, but each H2D lands in the peer's
++    # half of the output and this rank's half is a device copy. Pure copies: bit-identical to NCCL's all-gather.
++    # A plain call (finished before it returns), so it only adds order to the SLOTS argument above.
+     gather_min = 0
++    GATHER_PIECE = int(os.environ.get("VLLM_CE_ALLGATHER_PIECE", "0"))  # bytes per gather piece (0: as all_reduce)
+ 
+     def eligible_gather(self, x: torch.Tensor) -> bool:
+-        return (os.environ.get("VLLM_CE_ALLGATHER", "0") == "1" and self.eligible(x)
++        return (os.environ.get("VLLM_CE_ALLGATHER", "0") == "1" and self.fits(x)
+                 and x.numel() * x.element_size() > self.gather_min)
+ 
+     def all_gather(self, x: torch.Tensor) -> torch.Tensor:
+@@ -193,7 +224,7 @@
+         out = torch.empty((2,) + tuple(x.shape), dtype=x.dtype, device=x.device)
+         xp, op = x.data_ptr(), out[1 - self.rank].data_ptr()
+         self.begin()
+-        for off, nb in self._plan(nbytes):
++        for off, nb in self._plan(nbytes, self.GATHER_PIECE):
+             rc = _d2h(ctypes.c_void_p(self._slot(self.rank, off)), xp + off, nb, self._send_ptr)
+             self.sent += 1
+             rc |= _write(self._send_ptr, self.flag_mine, self.sent & 0xFFFFFFFF, 0)
+@@ -209,3 +240,37 @@
+         cur.wait_stream(self.recv_stream)
+         self.end()
+         return out
++
++    def finish_parts(self, handle) -> tuple[torch.Tensor, torch.Tensor]:
++        """finish() without the add: (peer's partial, own partial), both readable on the current stream; the
++        caller adds them (fp32 add, one rounding, as finish()). Used by Muse's pov to fuse the add into the
++        next norm kernel."""
++        out, x, recv_done, send_done = handle
++        cur = torch.cuda.current_stream(self.device)
++        cur.wait_event(recv_done)
++        cur.wait_event(send_done)
++        return out, x
++
++    def all_reduce(self, x: torch.Tensor, out: torch.Tensor | None = None) -> torch.Tensor:
++        """out = x + peer(x), bit-identical to NCCL's two-rank sum."""
++        if out is not None and out.data_ptr() == x.data_ptr():
++            raise ValueError("ceAR is out-of-place: out must not alias x")
++        nbytes = x.numel() * x.element_size()
++        if nbytes > self.cap:  # [pov-chunk] consecutive calls on equal 16-byte aligned slices (same on both ranks)
++            res = torch.empty_like(x)
++            xf, rf = x.view(-1), res.view(-1)
++            al = 16 // x.element_size()
++            per = -(-x.numel() // -(-nbytes // self.cap))  # elements per call, ceil(numel / calls)
++            step = min(-(-per // al) * al, self.cap // x.element_size() // al * al)
++            if not self.chunked:
++                print(f"[pov] ceAR: {nbytes} B all-reduce above the {self.cap} B cap -> "
++                      f"{-(-x.numel() // step)} consecutive calls", flush=True)
++            self.chunked += 1
++            for s in range(0, x.numel(), step):
++                self.finish(self.start(xf[s:s + step], rf[s:s + step]))
++        else:
++            res = self.finish(self.start(x))
++        if out is not None:
++            out.copy_(res)
++            return out
++        return res

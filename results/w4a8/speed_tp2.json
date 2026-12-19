@@ -1,0 +1,2254 @@
+{
+ "speed": [
+  {
+   "shape": "2304x6656",
+   "m": 640,
+   "fp16": 188.89728546142578,
+   "i8zp": 151.40928268432617,
+   "i8zp_gemm": 114.93375778198242,
+   "i8nozp": 149.97407913208008,
+   "i8nozp_gemm": 114.11456108093262,
+   "quant": 22.568960189819336,
+   "corr": 12.10368037223816,
+   "i8zp_intscale_gemm": 122.37824440002441,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2304x6656",
+   "m": 768,
+   "fp16": 237.16863632202148,
+   "i8zp": 211.85535430908203,
+   "i8zp_gemm": 162.2118377685547,
+   "i8nozp": 201.10336303710938,
+   "i8nozp_gemm": 156.47744178771973,
+   "quant": 26.43968105316162,
+   "corr": 13.63968014717102,
+   "i8zp_intscale_gemm": 148.98176193237305,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2304x6656",
+   "m": 1024,
+   "fp16": 315.7504081726074,
+   "i8zp": 309.01248931884766,
+   "i8zp_gemm": 212.1625518798828,
+   "i8nozp": 264.47872161865234,
+   "i8nozp_gemm": 194.4371223449707,
+   "quant": 33.1878399848938,
+   "corr": 21.176319122314453,
+   "i8zp_intscale_gemm": 191.02720260620117,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2304x6656",
+   "m": 2048,
+   "fp16": 625.2646255493164,
+   "i8zp": 491.49951934814453,
+   "i8zp_gemm": 374.7123336791992,
+   "i8nozp": 479.9078369140625,
+   "i8nozp_gemm": 366.8377685546875,
+   "quant": 57.825279235839844,
+   "corr": 52.94079780578613,
+   "i8zp_intscale_gemm": 360.2614212036133,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2304x6656",
+   "m": 4096,
+   "fp16": 1217.3926544189453,
+   "i8zp": 951.9718170166016,
+   "i8zp_gemm": 771.0002899169922,
+   "i8nozp": 939.2537689208984,
+   "i8nozp_gemm": 728.1459045410156,
+   "quant": 109.66015815734863,
+   "corr": 91.67872428894043,
+   "i8zp_intscale_gemm": 731.4329528808594,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2304x6656",
+   "m": 8192,
+   "fp16": 2426.808319091797,
+   "i8zp": 1874.2988586425781,
+   "i8zp_gemm": 1505.1878356933594,
+   "i8nozp": 1868.5133361816406,
+   "i8nozp_gemm": 1459.1282653808594,
+   "quant": 208.9676856994629,
+   "corr": 176.0972785949707,
+   "i8zp_intscale_gemm": 1451.3058471679688,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2048x6656",
+   "m": 640,
+   "fp16": 130.10687828063965,
+   "i8zp": 139.25375938415527,
+   "i8zp_gemm": 103.51615905761719,
+   "i8nozp": 137.24672317504883,
+   "i8nozp_gemm": 102.35903739929199,
+   "quant": 22.087678909301758,
+   "corr": 10.096640586853027,
+   "i8zp_intscale_gemm": 99.64544296264648,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     128,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     32
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 80,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2048x6656",
+   "m": 768,
+   "fp16": 192.6144027709961,
+   "i8zp": 172.57471084594727,
+   "i8zp_gemm": 142.05951690673828,
+   "i8nozp": 181.66784286499023,
+   "i8nozp_gemm": 135.22944450378418,
+   "quant": 26.255359649658203,
+   "corr": 13.004800081253052,
+   "i8zp_intscale_gemm": 132.08576202392578,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2048x6656",
+   "m": 1024,
+   "fp16": 279.7567939758301,
+   "i8zp": 274.32960510253906,
+   "i8zp_gemm": 213.51423263549805,
+   "i8nozp": 233.75871658325195,
+   "i8nozp_gemm": 171.9500732421875,
+   "quant": 32.870399951934814,
+   "corr": 20.02943992614746,
+   "i8zp_intscale_gemm": 168.38655471801758,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2048x6656",
+   "m": 2048,
+   "fp16": 545.9763336181641,
+   "i8zp": 452.5129699707031,
+   "i8zp_gemm": 339.2921447753906,
+   "i8nozp": 431.4441680908203,
+   "i8nozp_gemm": 326.66622161865234,
+   "quant": 56.38144016265869,
+   "corr": 45.71135997772217,
+   "i8zp_intscale_gemm": 322.2630310058594,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2048x6656",
+   "m": 4096,
+   "fp16": 1058.4268951416016,
+   "i8zp": 846.9094085693359,
+   "i8zp_gemm": 662.9049682617188,
+   "i8nozp": 862.2489929199219,
+   "i8nozp_gemm": 676.6079711914062,
+   "quant": 105.49247741699219,
+   "corr": 80.39423942565918,
+   "i8zp_intscale_gemm": 645.6832122802734,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "2048x6656",
+   "m": 8192,
+   "fp16": 2140.6105041503906,
+   "i8zp": 1683.6711120605469,
+   "i8zp_gemm": 1316.9049072265625,
+   "i8nozp": 1622.7964782714844,
+   "i8nozp_gemm": 1292.9330444335938,
+   "quant": 207.89247512817383,
+   "corr": 157.6972770690918,
+   "i8zp_intscale_gemm": 1283.3485412597656,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "6656x2048",
+   "m": 640,
+   "fp16": 156.99968338012695,
+   "i8zp": 149.53472137451172,
+   "i8zp_gemm": 113.87904167175293,
+   "i8nozp": 147.27168083190918,
+   "i8nozp_gemm": 112.24063873291016,
+   "quant": 10.22976040840149,
+   "corr": 27.718400955200195,
+   "i8zp_intscale_gemm": 110.97087860107422,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 9
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   }
+  },
+  {
+   "shape": "6656x2048",
+   "m": 768,
+   "fp16": 188.1497573852539,
+   "i8zp": 184.453125,
+   "i8zp_gemm": 149.16607856750488,
+   "i8nozp": 185.08800506591797,
+   "i8nozp_gemm": 143.11424255371094,
+   "quant": 10.372159481048584,
+   "corr": 32.51199960708618,
+   "i8zp_intscale_gemm": 138.05567741394043,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 9
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   }
+  },
+  {
+   "shape": "6656x2048",
+   "m": 1024,
+   "fp16": 281.4752006530762,
+   "i8zp": 226.67264938354492,
+   "i8zp_gemm": 176.04352951049805,
+   "i8nozp": 231.19871139526367,
+   "i8nozp_gemm": 177.2774314880371,
+   "quant": 10.352640151977539,
+   "corr": 41.14431858062744,
+   "i8zp_intscale_gemm": 173.55775833129883,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 9
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   }
+  },
+  {
+   "shape": "6656x2048",
+   "m": 2048,
+   "fp16": 551.7209625244141,
+   "i8zp": 461.5884780883789,
+   "i8zp_gemm": 361.1648178100586,
+   "i8nozp": 451.7990493774414,
+   "i8nozp_gemm": 352.8908920288086,
+   "quant": 17.592320442199707,
+   "corr": 75.74528217315674,
+   "i8zp_intscale_gemm": 348.4979248046875,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 9
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   }
+  },
+  {
+   "shape": "6656x2048",
+   "m": 4096,
+   "fp16": 1105.1315307617188,
+   "i8zp": 884.2034912109375,
+   "i8zp_gemm": 703.1398773193359,
+   "i8nozp": 944.4371032714844,
+   "i8nozp_gemm": 718.1619262695312,
+   "quant": 33.50528001785278,
+   "corr": 150.79423904418945,
+   "i8zp_intscale_gemm": 692.5823974609375,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 9
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   }
+  },
+  {
+   "shape": "6656x2048",
+   "m": 8192,
+   "fp16": 2169.2703247070312,
+   "i8zp": 1762.3143005371094,
+   "i8zp_gemm": 1403.0335998535156,
+   "i8nozp": 1738.5574340820312,
+   "i8nozp_gemm": 1414.9836730957031,
+   "quant": 63.8156795501709,
+   "corr": 298.82368087768555,
+   "i8zp_intscale_gemm": 1380.5567932128906,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 9
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 35
+   }
+  },
+  {
+   "shape": "19968x6656",
+   "m": 640,
+   "fp16": 1607.1577453613281,
+   "i8zp": 1110.5177307128906,
+   "i8zp_gemm": 995.9417724609375,
+   "i8nozp": 1051.4739227294922,
+   "i8nozp_gemm": 955.0233459472656,
+   "quant": 24.60671901702881,
+   "corr": 120.89344024658203,
+   "i8zp_intscale_gemm": 929.617919921875,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "19968x6656",
+   "m": 768,
+   "fp16": 1943.2858276367188,
+   "i8zp": 1387.0591735839844,
+   "i8zp_gemm": 1203.1180572509766,
+   "i8nozp": 1414.307861328125,
+   "i8nozp_gemm": 1155.5840301513672,
+   "quant": 28.149759769439697,
+   "corr": 138.6905574798584,
+   "i8zp_intscale_gemm": 1176.4326477050781,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "19968x6656",
+   "m": 1024,
+   "fp16": 2586.480712890625,
+   "i8zp": 1816.0231018066406,
+   "i8zp_gemm": 1637.8556823730469,
+   "i8nozp": 1766.8095397949219,
+   "i8nozp_gemm": 1541.19140625,
+   "quant": 33.812479972839355,
+   "corr": 178.0019187927246,
+   "i8zp_intscale_gemm": 1533.9007568359375,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "19968x6656",
+   "m": 2048,
+   "fp16": 5218.738103317002,
+   "i8zp": 3648.4359929591046,
+   "i8zp_gemm": 3201.235563858696,
+   "i8nozp": 3463.747690959149,
+   "i8nozp_gemm": 3131.490179832945,
+   "quant": 59.12447929382324,
+   "corr": 340.93055725097656,
+   "i8zp_intscale_gemm": 3101.7169563137754,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "19968x6656",
+   "m": 4096,
+   "fp16": 9914.926239938448,
+   "i8zp": 7226.828765869141,
+   "i8zp_gemm": 6419.322138247282,
+   "i8nozp": 6935.966128394718,
+   "i8nozp_gemm": 6174.10151163737,
+   "quant": 108.04224014282227,
+   "corr": 682.8134155273438,
+   "i8zp_intscale_gemm": 6203.350456393495,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "19968x6656",
+   "m": 8192,
+   "fp16": 19731.712341308594,
+   "i8zp": 14319.347180818257,
+   "i8zp_gemm": 12923.680844514265,
+   "i8nozp": 14041.966029575893,
+   "i8nozp_gemm": 12231.29653930664,
+   "quant": 207.84128189086914,
+   "corr": 1435.7913208007812,
+   "i8zp_intscale_gemm": 12408.064524332682,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 2
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 10
+   }
+  },
+  {
+   "shape": "6656x9984",
+   "m": 640,
+   "fp16": 788.2854461669922,
+   "i8zp": 577.1059036254883,
+   "i8zp_gemm": 507.89375305175776,
+   "i8nozp": 559.6876907348633,
+   "i8nozp_gemm": 490.1683044433594,
+   "quant": 61.35807991027832,
+   "corr": 68.86303901672363,
+   "i8zp_intscale_gemm": 416.0512161254883,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   }
+  },
+  {
+   "shape": "6656x9984",
+   "m": 768,
+   "fp16": 1013.8317108154298,
+   "i8zp": 766.5971374511719,
+   "i8zp_gemm": 624.8960113525391,
+   "i8nozp": 747.2640228271484,
+   "i8nozp_gemm": 608.7782287597656,
+   "quant": 68.15743923187256,
+   "corr": 70.47167778015137,
+   "i8zp_intscale_gemm": 608.1625747680664,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   }
+  },
+  {
+   "shape": "6656x9984",
+   "m": 1024,
+   "fp16": 1291.5814208984375,
+   "i8zp": 977.5923156738281,
+   "i8zp_gemm": 888.9446258544922,
+   "i8nozp": 1043.8349151611328,
+   "i8nozp_gemm": 779.4585418701172,
+   "quant": 90.28608322143555,
+   "corr": 93.25568199157715,
+   "i8zp_intscale_gemm": 788.2035064697266,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   }
+  },
+  {
+   "shape": "6656x9984",
+   "m": 2048,
+   "fp16": 2602.6699829101562,
+   "i8zp": 1885.2455139160156,
+   "i8zp_gemm": 1606.2748718261719,
+   "i8nozp": 1875.36376953125,
+   "i8nozp_gemm": 1546.2911987304688,
+   "quant": 161.36192321777344,
+   "corr": 163.03104400634766,
+   "i8zp_intscale_gemm": 1541.6729736328125,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   }
+  },
+  {
+   "shape": "6656x9984",
+   "m": 4096,
+   "fp16": 5095.985658707157,
+   "i8zp": 3828.4167004870133,
+   "i8zp_gemm": 3225.060575751848,
+   "i8nozp": 3614.343957055973,
+   "i8nozp_gemm": 3110.3169966717155,
+   "quant": 310.2207946777344,
+   "corr": 305.35680770874023,
+   "i8zp_intscale_gemm": 3106.7532909159754,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   }
+  },
+  {
+   "shape": "6656x9984",
+   "m": 8192,
+   "fp16": 10238.414149130545,
+   "i8zp": 7604.801275791267,
+   "i8zp_gemm": 6466.136766516644,
+   "i8nozp": 7229.3121337890625,
+   "i8nozp_gemm": 6172.755650111607,
+   "quant": 582.1235275268555,
+   "corr": 616.8166351318359,
+   "i8zp_intscale_gemm": 6258.0821757413905,
+   "heur_fp16": {
+    "block_shape": [
+     128,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "heur_i8zp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   },
+   "heur_i8nozp": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     32,
+     128
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 7
+   }
+  }
+ ]
+}

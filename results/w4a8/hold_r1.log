@@ -1,0 +1,22 @@
+=== BF16 reference 23:11:26
+  rc=1     ) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {} 
+no BF16 reference: skipping kl
+=== r1_base [general] (VLLM_EXTRA=--enable-scale-out MAXLEN=300000 OVERLAYS=hostar_ce,hostll,lmhead4,embed4,pov,gqa_attn,draftopt) modes='ttft2 greedyrec ' 23:12:27
+booted 23:13:18
+GPU KV cache size: 1,502,453 tokens
+Model loading took 8.05 GiB memory and 6.122517 seconds
+Model loading took 8.05 GiB memory and 6.123145 seconds
+0, 21130 MiB, 1740 MHz 1, 21130 MiB, 1740 MHz 
+[16k] warmup 1/1 done
+[16k] rep 1/2: cold ttft=5129ms prefill=3234 tok/s; warm ttft=198ms hits=16384 decode=318.8 tok/s AL=5.375
+[16k] rep 2/2: cold ttft=5138ms prefill=3229 tok/s; warm ttft=200ms hits=16384 decode=210.0 tok/s AL=3.6666666666666665
+[64k] warmup 1/1 done
+[64k] rep 1/2: cold ttft=22230ms prefill=2943 tok/s; warm ttft=249ms hits=65280 decode=238.2 tok/s AL=4.290322580645162
+[64k] rep 2/2: cold ttft=22344ms prefill=2928 tok/s; warm ttft=227ms hits=65280 decode=238.4 tok/s AL=4.290322580645162
+wrote baseline results/w4a8/r1_base/greedy.json
+done 23:14:59
+=== r1_w4a8 [general] (VLLM_EXTRA=--enable-scale-out MAXLEN=300000 OVERLAYS=hostar_ce,hostll,lmhead4,embed4,pov,gqa_attn,draftopt,w4a8) modes='ttft2 greedycmp  needle nll lp tool stats' 23:14:59
+BOOT FAILED
+=== r1_g1_w4a8 [onegpu] (OVERLAYS=lmhead4,embed4,gqa_attn,draftopt,pov,w4a8 EXTRA_ENV=-e,MUSE_POV_SPLITS=1) modes='ttft2 needle16 nll lp tool stats' 23:16:05
+BOOT FAILED
+W4A8_HOLD_DONE 23:17:06

@@ -1,0 +1,3 @@
+# <file in patches/hostar/> <absolute path in the container image>
+cuda_communicator.py /usr/local/lib/python3.14/dist-packages/vllm/distributed/device_communicators/cuda_communicator.py
+hostar.py /hostar/hostar.py

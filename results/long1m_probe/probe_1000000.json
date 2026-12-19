@@ -1,0 +1,133 @@
+{
+ "seed": 1586445465,
+ "model_limit": 1048576,
+ "build": {
+  "fractions": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "cut_chars": 3964276,
+  "positions_chars": [
+   396427,
+   1982138,
+   3567848
+  ],
+  "tokens": 999549,
+  "target": 1000000,
+  "error_frac": 0.000451
+ },
+ "codes": {
+  "ALPHA": "olive-raven-8162",
+  "BRAVO": "cobalt-raven-8329",
+  "CHARLIE": "crimson-otter-9343"
+ },
+ "gpu_mem_before": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21106,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21106,
+   "memory_total_mib": 24576
+  }
+ ],
+ "turn1": {
+  "prompt_tokens": 999700,
+  "ttft_s": 970.7065398240011,
+  "wall_s": 971.3127508230027,
+  "prefill_tok_s": 1029.8684092323676,
+  "recall": "3/3",
+  "found": [
+   "ALPHA",
+   "BRAVO",
+   "CHARLIE"
+  ],
+  "answer": "ALPHA: olive-raven-8162\nBRAVO: cobalt-raven-8329\nCHARLIE: crimson-otter-9343",
+  "spec": {
+   "drafts": 27.0,
+   "draft_tokens": 189.0,
+   "accepted_tokens": 125.0,
+   "mean_acceptance_length": 5.62962962962963,
+   "accept_rate": 0.6613756613756614,
+   "accepted_per_pos": {
+    "0": 25.0,
+    "1": 23.0,
+    "2": 19.0,
+    "3": 18.0,
+    "4": 16.0,
+    "5": 13.0,
+    "6": 11.0
+   },
+   "per_pos_accept_rate": {
+    "0": 0.9259259259259259,
+    "1": 0.8518518518518519,
+    "2": 0.7037037037037037,
+    "3": 0.6666666666666666,
+    "4": 0.5925925925925926,
+    "5": 0.48148148148148145,
+    "6": 0.4074074074074074
+   },
+   "enabled": true
+  },
+  "prefix_hits": {
+   "queries": 999699.9999997616,
+   "hits": 0.0
+  }
+ },
+ "turn2": {
+  "prompt_tokens": 999803,
+  "ttft_s": 1.5976687370057334,
+  "decode_tok_s": 195.91778885935523,
+  "completion_tokens": 512,
+  "spec": {
+   "drafts": 101.0,
+   "draft_tokens": 707.0,
+   "accepted_tokens": 416.0,
+   "mean_acceptance_length": 5.118811881188119,
+   "accept_rate": 0.5884016973125884,
+   "accepted_per_pos": {
+    "0": 86.0,
+    "1": 76.0,
+    "2": 66.0,
+    "3": 57.0,
+    "4": 47.0,
+    "5": 43.0,
+    "6": 41.0
+   },
+   "per_pos_accept_rate": {
+    "0": 0.8514851485148515,
+    "1": 0.7524752475247525,
+    "2": 0.6534653465346535,
+    "3": 0.5643564356435643,
+    "4": 0.46534653465346537,
+    "5": 0.42574257425742573,
+    "6": 0.40594059405940597
+   },
+   "enabled": true
+  },
+  "prefix_hits": {
+   "queries": 999802.9999997616,
+   "hits": 999680.0
+  },
+  "text_head": "import re\n\n\ndef parse_codes(text):\n    pattern = re.compile(r\"vault code\\s+([A-Za-z]+)\\s+is\\s+([A-Za-z]+-[A-Za-z]+-\\d+)\")\n    return {name: code for name, code in pattern.findall(text)}\n\n\ndef test_alpha():\n    text = \"DEPLOY NOTE: vault code ALPHA is olive-raven-8162.\"\n    assert parse_codes(text) == {\"ALPHA\": \"olive-raven-8162\"}\n\n\ndef test_bravo():\n    text = \"DEPLOY NOTE: vault code BRAVO is cob"
+ },
+ "gpu_mem_after": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21820,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21820,
+   "memory_total_mib": 24576
+  }
+ ]
+}

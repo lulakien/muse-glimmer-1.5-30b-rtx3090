@@ -1,0 +1,3 @@
+# [mgfuse] A/B with the same mounts: EXTRA_ENV=-e,MUSE_FUSE_NORM=0 (later -e wins in docker run)
+MUSE_FUSE_NORM=0
+MUSE_FUSE_QKVG=0

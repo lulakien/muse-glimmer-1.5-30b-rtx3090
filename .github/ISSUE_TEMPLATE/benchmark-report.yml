@@ -1,0 +1,57 @@
+name: Benchmark report (your hardware)
+description: Share numbers from your cards. Other GPUs, other power limits, with or without gpu-unlock all help.
+title: "[report] <GPU> x<count>, <profile>"
+labels: ["benchmark-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Numbers from other setups are the most useful thing you can send. With a profile running, run the suite:
+        ```
+        bash bench/run_suite.sh myrun
+        ```
+        A partial run is fine too: `python3 bench/decode_ab.py --label myrun --out decode.json` and
+        `python3 bench/agent_stream.py --contexts short,16k,64k --out agent.json`.
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Output of `bash tools/env_report.sh`
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Profile
+      options:
+        - launch/general.sh
+        - launch/agent.sh
+        - launch/long1m.sh
+        - launch/onegpu.sh
+        - custom (describe below)
+    validations:
+      required: true
+  - type: dropdown
+    id: unlock
+    attributes:
+      label: gpu-unlock
+      options:
+        - active
+        - not installed (stock cards)
+        - not applicable (not a GeForce card)
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Paste `results/<label>/summary.md`, or attach the results/<label> folder as a zip.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Cooling, NVLink/P2P, other processes on the GPU, changed switches, surprises.

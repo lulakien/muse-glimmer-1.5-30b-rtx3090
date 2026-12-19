@@ -1,0 +1,49 @@
+skipping kl (no BF16 reference or NOKL=1)
+=== r2_base [general] (VLLM_EXTRA=--enable-scale-out MAXLEN=300000 OVERLAYS=hostar_ce,hostll,lmhead4,embed4,pov,gqa_attn,draftopt) modes='ttft2 greedyrec ' 23:37:34
+booted 23:38:30
+GPU KV cache size: 1,502,453 tokens
+Model loading took 8.05 GiB memory and 3.115794 seconds
+Model loading took 8.05 GiB memory and 3.115900 seconds
+0, 21130 MiB, 1740 MHz 1, 21130 MiB, 1740 MHz 
+[16k] warmup 1/1 done
+[16k] rep 1/2: cold ttft=5216ms prefill=3180 tok/s; warm ttft=200ms hits=16384 decode=220.7 tok/s AL=3.735294117647059
+[16k] rep 2/2: cold ttft=5226ms prefill=3174 tok/s; warm ttft=201ms hits=16384 decode=207.6 tok/s AL=3.6666666666666665
+[64k] warmup 1/1 done
+[64k] rep 1/2: cold ttft=22490ms prefill=2909 tok/s; warm ttft=231ms hits=65280 decode=236.2 tok/s AL=4.290322580645162
+[64k] rep 2/2: cold ttft=22558ms prefill=2900 tok/s; warm ttft=232ms hits=65280 decode=252.9 tok/s AL=4.551724137931035
+wrote baseline results/w4a8/r2_base/greedy.json
+done 23:40:11
+=== r2_w4a8 [general] (VLLM_EXTRA=--enable-scale-out MAXLEN=300000 OVERLAYS=hostar_ce,hostll,lmhead4,embed4,pov,gqa_attn,draftopt,w4a8) modes='ttft2 greedycmp  needle nll lp tool stats' 23:40:11
+booted 23:41:02
+GPU KV cache size: 1,463,197 tokens
+Model loading took 8.07 GiB memory and 3.464187 seconds
+Model loading took 8.07 GiB memory and 3.465108 seconds
+[w4a8] INT8-activation prefill enabled (min rows 512, zero point int), first layer model.layers.0.self_attn.qkv_proj [2304x6656]
+[w4a8] INT8 GEMM calls 1, rows 640 (this call 640 rows, 2304x6656)
+0, 21186 MiB, 1740 MHz 1, 21186 MiB, 1740 MHz 
+[16k] warmup 1/1 done
+[16k] rep 1/2: cold ttft=6926ms prefill=2395 tok/s; warm ttft=202ms hits=16384 decode=286.8 tok/s AL=5.038461538461538
+[16k] rep 2/2: cold ttft=6936ms prefill=2392 tok/s; warm ttft=200ms hits=16384 decode=221.0 tok/s AL=3.8823529411764706
+[64k] warmup 1/1 done
+[64k] rep 1/2: cold ttft=29415ms prefill=2224 tok/s; warm ttft=232ms hits=65280 decode=252.7 tok/s AL=4.517241379310345
+[64k] rep 2/2: cold ttft=29468ms prefill=2220 tok/s; warm ttft=236ms hits=65280 decode=252.7 tok/s AL=4.482758620689655
+tcp_explain: 256 tokens forced=True
+{"tokens_compared": 2048, "exact_match_rate": 1.0, "mean_abs_dlogprob": 0.0, "identical_prompts": 8, "prompts": 8}
+wrote results/w4a8/r2_w4a8/greedy_cmp.json
+  rep 1: recall=3/3 prompt=16222 ttft=6.8072703680009 total=7.210313766001491 hits=0
+  rep 1: recall=3/3 prompt=64096 ttft=28.86302568099927 total=29.369337135001842 hits=0
+  rep 1: recall=3/3 prompt=128566 ttft=63.327397437999025 total=63.830205206002574 hits=0
+overall: tokens=840 mean_nll=0.9408 ppl=2.562 (recipe published 0.979)
+wrote results/w4a8/r2_w4a8/nll.json
+{"tokens": 3916, "mean_abs_dlogprob": 0.01797622310739949, "p99_abs_dlogprob": 0.3480548858642578, "top1_agreement": 0.992849846782431, "nll_ref": 0.4580957583128297, "nll_new": 0.4558856998136423}
+weather thinking=True: ok=True checks={'one_call_each': True, 'name_identical': True, 'arguments_identical': True, 'arguments_valid_json': True, 'nonstream_finish_tool_calls': True, 'stream_finish_tool_calls': True, 'no_tool_text_in_content': True}
+{"weather": true, "shell": true, "weather_think": true} -> PASS
+(Worker_TP0 pid=154) INFO 12-19 20:40:50 [humming.py:1013] [w4a8] INT8 GEMM calls 1, rows 640 (this call 640 rows, 2304x6656)
+(Worker_TP0 pid=154) INFO 12-19 20:41:02 [muse_pov.py:391] [pov] prefill overlap: n=2048 parts=[(0, 640), (640, 1408), (1408, 2048)] copy-engine=True split-attention layers: 39 FlashAttention + 0 FlashInfer of 52
+(Worker_TP1 pid=155) INFO 12-19 20:41:02 [muse_pov.py:391] [pov] prefill overlap: n=2048 parts=[(0, 640), (640, 1408), (1408, 2048)] copy-engine=True split-attention layers: 39 FlashAttention + 0 FlashInfer of 52
+(Worker_TP0 pid=154) INFO 12-19 20:43:15 [humming.py:1013] [w4a8] INT8 GEMM calls 100000, rows 68172238 (this call 640 rows, 19968x6656)
+(Worker_TP1 pid=155) INFO 12-19 20:43:15 [humming.py:1013] [w4a8] INT8 GEMM calls 100000, rows 68172238 (this call 640 rows, 19968x6656)
+done 23:44:57
+=== r2_g1_w4a8 [onegpu] (OVERLAYS=lmhead4,embed4,gqa_attn,draftopt,pov,w4a8 EXTRA_ENV=-e,MUSE_POV_SPLITS=1) modes='ttft2 needle16 nll lp tool stats' 23:44:57
+BOOT FAILED
+W4A8_HOLD_DONE 23:46:13

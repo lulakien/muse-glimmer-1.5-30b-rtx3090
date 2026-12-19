@@ -1,0 +1,124 @@
+=== sweep
+  super().capture_end_pre()
+  super().capture_end_pre()
+W1219 18:56:38.044000 1 torch/multiprocessing/spawn.py:165] Terminating process 81 via signal SIGTERM
+Traceback (most recent call last):
+  File "/hostar/test_pipe_sweep.py", line 207, in <module>
+    mp.spawn(run, args=(2, 29561), nprocs=2, join=True)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+  File "/usr/local/lib/python3.14/dist-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/dist-packages/torch/multiprocessing/spawn.py", line 211, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 1 terminated with the following error:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/dist-packages/torch/multiprocessing/spawn.py", line 87, in _wrap
+    fn(i, *args)
+    ~~^^^^^^^^^^
+  File "/hostar/test_pipe_sweep.py", line 139, in run
+    bench("pipe", cfg)
+    ~~~~~^^^^^^^^^^^^^
+  File "/hostar/test_pipe_sweep.py", line 116, in bench
+    ar.all_reduce(x, out=o)
+    ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/hostar/hostar.py", line 755, in all_reduce
+    self.pipe_blocks, self.pipe_nsub(nbytes), self.pipe_wthreads, self.pipe_threads,
+                      ~~~~~~~~~~~~~~^^^^^^^^
+  File "/hostar/hostar.py", line 738, in pipe_nsub
+    return max(1, min(13 if self.pipe_version % 10 == 2 else 63, -(-per_cta // self.pipe_sub)))
+                                                                   ~~~~~~~~~^^~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+
+=== lgreedy
+greedy_argmax torch.float16: OK (0 rows differ)
+greedy_argmax torch.float32: OK (0 rows differ)
+rejection_sample trial 0 nreq 1: OK num_sampled [5] vs [5]
+rejection_sample trial 1 nreq 2: OK num_sampled [2, 5] vs [2, 5]
+rejection_sample trial 2 nreq 3: OK num_sampled [1, 6, 4] vs [1, 6, 4]
+ALL OK
+=== l2pf
+
+qkv [2304x6656] M=8: weight (416, 4608) torch.int32 7.31 MB, weight_scale (26, 2304) torch.float16 0.11 MB, zero_point (26, 2304) torch.float16 0.11 MB, locks (2048,) torch.int32 0.01 MB
+  none                           GEMM  14.34 us
+  first 2MB                      GEMM  13.31 us
+  first 4MB                      GEMM  14.34 us
+  first 5MB                      GEMM  14.34 us
+  last 4MB                       GEMM  14.34 us
+  whole weight                   GEMM  13.31 us
+  first 4MB + largest extra      GEMM  12.29 us
+  warm (GEMM twice, no flush)    GEMM  13.31 us
+
+gate [2048x6656] M=8: weight (416, 4096) torch.int32 6.50 MB, weight_scale (26, 2048) torch.float16 0.10 MB, zero_point (26, 2048) torch.float16 0.10 MB, locks (2048,) torch.int32 0.01 MB
+  none                           GEMM  12.29 us
+  first 2MB                      GEMM  12.29 us
+  first 4MB                      GEMM  12.29 us
+  first 5MB                      GEMM  12.29 us
+  last 4MB                       GEMM  12.29 us
+  whole weight                   GEMM  11.26 us
+  first 4MB + largest extra      GEMM  12.29 us
+  warm (GEMM twice, no flush)    GEMM  13.31 us
+
+gate_up [19968x6656] M=8: weight (416, 39936) torch.int32 63.38 MB, weight_scale (26, 19968) torch.float16 0.99 MB, zero_point (26, 19968) torch.float16 0.99 MB, locks (2048,) torch.int32 0.01 MB
+  none                           GEMM  80.90 us
+  first 2MB                      GEMM  80.90 us
+  first 4MB                      GEMM  80.90 us
+  first 5MB                      GEMM  80.90 us
+  last 4MB                       GEMM  81.92 us
+  whole weight                   GEMM  81.92 us
+  first 4MB + largest extra      GEMM  80.90 us
+  warm (GEMM twice, no flush)    GEMM  81.92 us
+
+down [6656x9984] M=8: weight (624, 13312) torch.int32 31.69 MB, weight_scale (39, 6656) torch.float16 0.50 MB, zero_point (39, 6656) torch.float16 0.50 MB, locks (2048,) torch.int32 0.01 MB
+  none                           GEMM  46.08 us
+  first 2MB                      GEMM  45.06 us
+  first 4MB                      GEMM  45.06 us
+  first 5MB                      GEMM  46.08 us
+  last 4MB                       GEMM  45.06 us
+  whole weight                   GEMM  44.03 us
+  first 4MB + largest extra      GEMM  45.06 us
+  warm (GEMM twice, no flush)    GEMM  45.06 us
+
+o_proj [6656x2048] M=8: weight (128, 13312) torch.int32 6.50 MB, weight_scale (8, 6656) torch.float16 0.10 MB, zero_point (8, 6656) torch.float16 0.10 MB, locks (2048,) torch.int32 0.01 MB
+  none                           GEMM  12.29 us
+  first 2MB                      GEMM  12.29 us
+  first 4MB                      GEMM  12.29 us
+  first 5MB                      GEMM  12.29 us
+  last 4MB                       GEMM  11.26 us
+  whole weight                   GEMM  10.24 us
+  first 4MB + largest extra      GEMM  11.26 us
+  warm (GEMM twice, no flush)    GEMM  12.29 us
+=== arpf
+6 layers, M=8; per-variant: graph us (best of 3 medians) vs no-prefetch graph measured right after
+  no prefetch                        1350.7 us  (base   1352.7, d    -2.0 us =  -0.34 us/layer)
+  2 MB +scale 16 CTAs 0 ns           1328.1 us  (base   1353.7, d   -25.6 us =  -4.27 us/layer)
+  2 MB +scale 16 CTAs 1500 ns        1352.7 us  (base   1351.7, d    +1.0 us =  +0.17 us/layer)
+  2 MB +scale 16 CTAs 4000 ns        1348.6 us  (base   1352.7, d    -4.1 us =  -0.68 us/layer)
+  2 MB +scale 16 CTAs 10000 ns       1345.5 us  (base   1359.9, d   -14.3 us =  -2.39 us/layer)
+  2 MB +scale 32 CTAs 0 ns           1341.4 us  (base   1355.8, d   -14.3 us =  -2.39 us/layer)
+  2 MB +scale 32 CTAs 1500 ns        1347.6 us  (base   1355.8, d    -8.2 us =  -1.37 us/layer)
+  2 MB +scale 32 CTAs 4000 ns        1349.6 us  (base   1354.8, d    -5.1 us =  -0.85 us/layer)
+  2 MB +scale 32 CTAs 10000 ns       1347.6 us  (base   1355.8, d    -8.2 us =  -1.37 us/layer)
+  4 MB +scale 16 CTAs 0 ns           1334.3 us  (base   1357.8, d   -23.6 us =  -3.93 us/layer)
+  4 MB +scale 16 CTAs 1500 ns        1343.5 us  (base   1356.8, d   -13.3 us =  -2.22 us/layer)
+  4 MB +scale 16 CTAs 4000 ns        1344.5 us  (base   1355.8, d   -11.3 us =  -1.88 us/layer)
+  4 MB +scale 16 CTAs 10000 ns       1346.6 us  (base   1354.8, d    -8.2 us =  -1.37 us/layer)
+  4 MB +scale 32 CTAs 0 ns           1335.3 us  (base   1355.8, d   -20.5 us =  -3.41 us/layer)
+  4 MB +scale 32 CTAs 1500 ns        1341.4 us  (base   1356.8, d   -15.4 us =  -2.56 us/layer)
+  4 MB +scale 32 CTAs 4000 ns        1346.6 us  (base   1355.8, d    -9.2 us =  -1.54 us/layer)
+  4 MB +scale 32 CTAs 10000 ns       1346.6 us  (base   1354.8, d    -8.2 us =  -1.37 us/layer)
+  5 MB +scale 16 CTAs 0 ns           1332.2 us  (base   1356.8, d   -24.6 us =  -4.10 us/layer)
+  5 MB +scale 16 CTAs 1500 ns        1343.5 us  (base   1355.8, d   -12.3 us =  -2.05 us/layer)
+  5 MB +scale 16 CTAs 4000 ns        1337.3 us  (base   1357.8, d   -20.5 us =  -3.41 us/layer)
+  5 MB +scale 16 CTAs 10000 ns       1343.5 us  (base   1357.8, d   -14.3 us =  -2.39 us/layer)
+  5 MB +scale 32 CTAs 0 ns           1335.3 us  (base   1354.8, d   -19.5 us =  -3.24 us/layer)
+  5 MB +scale 32 CTAs 1500 ns        1345.5 us  (base   1355.8, d   -10.2 us =  -1.71 us/layer)
+  5 MB +scale 32 CTAs 4000 ns        1343.5 us  (base   1356.8, d   -13.3 us =  -2.22 us/layer)
+  5 MB +scale 32 CTAs 10000 ns       1345.5 us  (base   1355.8, d   -10.2 us =  -1.71 us/layer)
+  4 MB 16 CTAs 1500 ns               1337.3 us  (base   1357.8, d   -20.5 us =  -3.41 us/layer)
+  8 MB +scale 32 CTAs 1500 ns        1338.4 us  (base   1355.8, d   -17.4 us =  -2.90 us/layer)
+FAILURES: none

@@ -1,0 +1,35 @@
+(Worker pid=192) WARNING 12-19 18:58:56 [speculator.py:231] [draftopt] skip null-slot context rows: tail 2062 (prompt tail True)
+(Worker pid=193) WARNING 12-19 18:58:56 [speculator.py:231] [draftopt] skip null-slot context rows: tail 2062 (prompt tail True)
+(Worker_TP0 pid=192) INFO 12-19 18:58:56 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 16.96 GiB. Available RAM: 43.01 GiB.
+(Worker_TP1 pid=193) WARNING 12-19 18:58:59 [qwen3_dflash2.py:97] [draftopt] kernel_projection: online humming int8 {'dtype': 'uint8', 'group_size': 0, 'has_zero_point': True, 'is_fp_zero_point': True}
+(Worker_TP1 pid=193) WARNING 12-19 18:58:59 [qwen3_dflash2.py:663] [draftopt] fc column-parallel over 2 ranks + all-gather
+(Worker_TP1 pid=193) WARNING 12-19 18:58:59 [qwen3_dflash2.py:670] [draftopt] context K/V: one GEMM over the K/V rows only
+(Worker_TP1 pid=193) WARNING 12-19 18:58:59 [qwen3_dflash2.py:726] [draftopt] draft vocab: 67584 of 202048 ids (top 65536 + specials), 33792 rows per rank
+(Worker_TP0 pid=192) WARNING 12-19 18:58:59 [qwen3_dflash2.py:97] [draftopt] kernel_projection: online humming int8 {'dtype': 'uint8', 'group_size': 0, 'has_zero_point': True, 'is_fp_zero_point': True}
+(Worker_TP0 pid=192) WARNING 12-19 18:58:59 [qwen3_dflash2.py:663] [draftopt] fc column-parallel over 2 ranks + all-gather
+(Worker_TP0 pid=192) WARNING 12-19 18:58:59 [qwen3_dflash2.py:670] [draftopt] context K/V: one GEMM over the K/V rows only
+(Worker_TP0 pid=192) WARNING 12-19 18:58:59 [qwen3_dflash2.py:726] [draftopt] draft vocab: 67584 of 202048 ids (top 65536 + specials), 33792 rows per rank
+(Worker_TP0 pid=192) INFO 12-19 18:58:59 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 1.63 GiB. Available RAM: 42.00 GiB.
+(Worker_TP1 pid=193) INFO 12-19 18:59:00 [model_runner.py:462] Model loading took 8.06 GiB memory and 4.293634 seconds
+(Worker_TP0 pid=192) INFO 12-19 18:59:00 [model_runner.py:462] Model loading took 8.06 GiB memory and 4.298579 seconds
+(Worker_TP0 pid=192) INFO 12-19 18:59:17 [gpu_worker.py:862] Available KV cache memory: 13.41 GiB
+(EngineCore pid=143) INFO 12-19 18:59:17 [kv_cache_utils.py:908] kv cache group sizes (256, 256, 256, 256, 64)
+(Worker_TP1 pid=193) INFO 12-19 18:59:21 [model_runner.py:1248] Graph capturing finished in 2 secs, took 0.58 GiB
+(Worker_TP1 pid=193) INFO 12-19 18:59:21 [gpu_worker.py:1233] Free memory on device (23.12/23.58 GiB) on startup. Desired GPU memory utilization is (0.94, 22.16 GiB). Actual usage is 8.42 GiB for consumed memory (weights + non-torch), 0.33 GiB for peak activation, and 0.58 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13613925069` (12.68 GiB) to fit into requested memory, or `--kv-cache-memory=14645278208` (13.64 GiB) to fully utilize gpu memory. Current kv cache memory in use is 13.41 GiB.
+(Worker_TP0 pid=192) INFO 12-19 18:59:21 [model_runner.py:1248] Graph capturing finished in 2 secs, took 0.58 GiB
+(Worker_TP0 pid=192) INFO 12-19 18:59:21 [gpu_worker.py:1233] Free memory on device (23.12/23.58 GiB) on startup. Desired GPU memory utilization is (0.94, 22.16 GiB). Actual usage is 8.42 GiB for consumed memory (weights + non-torch), 0.33 GiB for peak activation, and 0.58 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13613925069` (12.68 GiB) to fit into requested memory, or `--kv-cache-memory=14645278208` (13.64 GiB) to fully utilize gpu memory. Current kv cache memory in use is 13.41 GiB.
+(Worker_TP1 pid=193) INFO 12-19 18:59:22 [extensible_kv_cache.py:700] Memory after warmup: 13.6 GiB free, 0.03 GiB committed to the KV cache, 1.97 GiB kept for transient activations (1.31 GiB allocated at peak, 1.97 GiB of torch reservation growth); 6704 KV cache blocks (10.64 GiB) fit within the requested 22.16 GiB. Torch may reserve up to 11.65 GiB.
+(Worker_TP0 pid=192) INFO 12-19 18:59:22 [extensible_kv_cache.py:700] Memory after warmup: 13.6 GiB free, 0.03 GiB committed to the KV cache, 1.97 GiB kept for transient activations (1.31 GiB allocated at peak, 1.97 GiB of torch reservation growth); 6704 KV cache blocks (10.64 GiB) fit within the requested 22.16 GiB. Torch may reserve up to 11.65 GiB.
+(Worker_TP1 pid=193) INFO 12-19 18:59:22 [extensible_kv_cache.py:536] Extended KV cache to 6704 blocks (10.64 GiB).
+(Worker_TP0 pid=192) INFO 12-19 18:59:22 [extensible_kv_cache.py:536] Extended KV cache to 6704 blocks (10.64 GiB).
+(EngineCore pid=143) INFO 12-19 18:59:22 [core.py:445] init engine (profile, create kv cache, warmup model) took 21.12 s (compilation: 2.13 s)
+(Worker_TP0 pid=192) WARNING 12-19 18:59:26 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP1 pid=193) WARNING 12-19 18:59:26 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP1 pid=193) WARNING 12-19 18:59:26 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP0 pid=192) WARNING 12-19 18:59:26 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP1 pid=193) WARNING 12-19 18:59:27 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP0 pid=192) WARNING 12-19 18:59:27 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP1 pid=193) WARNING 12-19 18:59:28 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP0 pid=192) WARNING 12-19 18:59:28 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP1 pid=193) WARNING 12-19 18:59:28 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 1600 rows skipped, all PAD
+(Worker_TP0 pid=192) WARNING 12-19 18:59:28 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 1600 rows skipped, all PAD

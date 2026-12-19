@@ -1,0 +1,11 @@
+# [pov] prefill all-reduce overlap (A/B: MUSE_PREFILL_OVERLAP=0 keeps the stock path with the same mounts)
+MUSE_PREFILL_OVERLAP=1
+MUSE_POV_SPLITS=3
+MUSE_POV_ATTN_SPLIT=1
+MUSE_POV_MIN_TOKENS=1024
+# opt-in: per-part attention on the 13 FlashInfer global layers too (measured ~0 gain, changes the global attention's
+# rounding; notes/pov.md round 2)
+# MUSE_POV_ATTN_SPLIT_FI=1
+# cear.py: plain all-reduces above VLLM_CE_ALLREDUCE_MAX_BYTES run as up to N cap-sized ceAR calls (bit-identical;
+# 1 = old behaviour, NCCL above the cap)
+MUSE_POV_CE_CHUNKS=4

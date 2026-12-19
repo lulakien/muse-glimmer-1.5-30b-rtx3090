@@ -1,0 +1,3 @@
+target=64000 built=64059 err=0.09% limit=262144
+  rep 1: recall=3/3 prompt=64210 ttft=22.122604575000878 total=22.63234656900022 hits=0
+wrote results/combined/smoke/agent/needle.json

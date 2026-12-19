@@ -1,0 +1,426 @@
+--- stock/qwen3_dflash2.py	2026-12-19 21:13:43.447427971 +0300
++++ qwen3_dflash2.py	2026-12-19 21:29:25.631867771 +0300
+@@ -1,6 +1,12 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
++import json
++import logging
++import os
++
++import numpy as np
++import regex as re
+ import torch
+ import torch.nn.functional as F
+ from torch import nn
+@@ -8,7 +14,16 @@
+ from vllm.compilation.backends import set_model_tag
+ from vllm.compilation.decorators import support_torch_compile
+ from vllm.config import CacheConfig, VllmConfig
+-from vllm.model_executor.layers.linear import ReplicatedLinear
++from vllm.distributed import (
++    get_tensor_model_parallel_rank,
++    get_tensor_model_parallel_world_size,
++    tensor_model_parallel_all_gather,
++)
++from vllm.model_executor.layers.linear import (
++    ColumnParallelLinear,
++    LinearBase,
++    ReplicatedLinear,
++)
+ from vllm.model_executor.layers.logits_processor import LogitsProcessor
+ from vllm.model_executor.layers.quantization.base_config import QuantizationConfig
+ from vllm.triton_utils import tl, triton
+@@ -22,6 +37,93 @@
+ )
+ from .utils import maybe_prefix
+ 
++# [draftopt] Muse Glimmer DFlash-2 drafter options (opt-in, drafter only: the target verifies every token, so
++# target outputs are unchanged by construction; only proposals / acceptance can move).
++#   MUSE_DRAFT_KPROJ   ""|int8|int8g256|int4|int4g128|int4g64  online humming quant of the grouped-conv
++#                      kernel_projection (bf16 in Meta's QAT drafter, served as fp16 cuBLAS GEMMs)
++#   MUSE_DRAFT_VOCAB   <.npy token order, most frequent first> trimmed draft vocabulary: the candidate head scores
++#                      only the top MUSE_DRAFT_VOCAB_K (default 65536) ids + every added/special token
++#                      (<order>_special.txt) through Meta's INT4 lm_head rows, TP-sharded; one all-gather
++#   MUSE_DRAFT_FC_TP   1: fc (aux hidden states -> hidden) column-parallel + all-gather instead of replicated
++#   MUSE_DRAFT_CTXKV   1: context K/V projected by one GEMM over the K/V rows only (stock runs every layer's
++#                      full qkv_proj on the context rows and drops q, 2/3 of the work)
++_log = logging.getLogger(__name__)
++_KPROJ = os.environ.get("MUSE_DRAFT_KPROJ", "").strip().lower()
++_VOCAB = os.environ.get("MUSE_DRAFT_VOCAB", "").strip()
++_VOCAB_K = int(os.environ.get("MUSE_DRAFT_VOCAB_K", "65536"))
++_FC_TP = os.environ.get("MUSE_DRAFT_FC_TP", "0") == "1"
++_CTXKV = os.environ.get("MUSE_DRAFT_CTXKV", "0") == "1"
++
++_KPROJ_SCHEMAS = {
++    "int8": {"dtype": "uint8", "group_size": 0, "has_zero_point": True, "is_fp_zero_point": True},
++    "int8izp": {"dtype": "uint8", "group_size": 0, "has_zero_point": True, "is_fp_zero_point": False},
++    "int8g256": {"dtype": "uint8", "group_size": 256, "has_zero_point": True, "is_fp_zero_point": True},
++    "int4": {"dtype": "uint4", "group_size": 256, "has_zero_point": True, "is_fp_zero_point": True},
++    "int4g128": {"dtype": "uint4", "group_size": 128, "has_zero_point": True, "is_fp_zero_point": True},
++    "int4g64": {"dtype": "uint4", "group_size": 64, "has_zero_point": True, "is_fp_zero_point": True},
++}
++
++
++def _online_humming_config(spec: dict):
++    """A quant config whose linear layers quantize their unquantized checkpoint weight at load time with humming's
++    own RTN quantizer (HummingLinearMethod's online-quant path), in the given humming weight schema."""
++    from vllm.model_executor.layers.quantization.humming import (
++        HummingConfig,
++        HummingLayerQuantizationConfig,
++        HummingLinearMethod,
++    )
++    from vllm.utils import humming as _hm
++
++    schema = _hm.BaseWeightSchema.from_config({"quant_method": "humming", **spec})
++    layer_cfg = HummingLayerQuantizationConfig(weight_schema=schema, is_online_quant=True)
++
++    class _OnlineHummingConfig(HummingConfig):
++        def get_quant_method(self, layer, prefix):
++            return HummingLinearMethod(layer_cfg) if isinstance(layer, LinearBase) else None
++
++    return _OnlineHummingConfig(full_config={"quant_method": "humming", **spec})
++
++
++_KPROJ_QCFG: list = []
++
++
++def _kproj_quant_config(default):
++    if not _KPROJ:
++        return default
++    if _KPROJ not in _KPROJ_SCHEMAS:
++        raise ValueError(f"MUSE_DRAFT_KPROJ={_KPROJ!r}: one of {sorted(_KPROJ_SCHEMAS)}")
++    if not _KPROJ_QCFG:
++        _KPROJ_QCFG.append(_online_humming_config(_KPROJ_SCHEMAS[_KPROJ]))
++        _log.warning("[draftopt] kernel_projection: online humming %s %s", _KPROJ, _KPROJ_SCHEMAS[_KPROJ])
++    return _KPROJ_QCFG[0]
++
++
++def _draft_vocab_ids(path: str, k: int, vocab: int, world: int) -> np.ndarray:
++    """Ascending ids of the trimmed draft vocabulary: the top-k of the frequency order plus every added/special
++    token, topped up with the next most frequent ids to a multiple of world * 256 rows (humming pads N to 256)."""
++    order = np.load(path).astype(np.int64)
++    order = order[(order >= 0) & (order < vocab)]
++    keep = set(order[:k].tolist())
++    side = os.path.splitext(path)[0] + "_special.txt"
++    if os.path.exists(side):
++        keep |= {int(t) for t in open(side).read().replace("\n", ",").split(",")
++                 if t.strip() and 0 <= int(t) < vocab}
++    nxt, fill = k, 0
++    while len(keep) % (world * 256):
++        if nxt < len(order):
++            keep.add(int(order[nxt]))
++            nxt += 1
++        else:
++            while fill in keep:
++                fill += 1
++            keep.add(fill)
++    return np.array(sorted(keep), dtype=np.int64)
++
++
++_CTX_KV_PARAM = re.compile(
++    r"^layers\.(\d+)\.self_attn\.qkv_proj\.(weight|weight_scale|zero_point|bias)$"
++)
++
+ 
+ @triton.jit
+ def _dflash2_grouped_conv_kernel(
+@@ -197,7 +299,7 @@
+             2 * taps * self.num_groups,
+             bias=False,
+             params_dtype=params_dtype,
+-            quant_config=quant_config,
++            quant_config=_kproj_quant_config(quant_config),  # [draftopt] MUSE_DRAFT_KPROJ
+             prefix=maybe_prefix(prefix, "kernel_projection"),
+             return_bias=False,
+         )
+@@ -542,6 +644,41 @@
+                 prefix=maybe_prefix(prefix, "candidate_selector"),
+             )
+ 
++        tp = get_tensor_model_parallel_world_size()
++        if _FC_TP and self.use_aux_hidden_state and tp > 1:
++            # [draftopt] MUSE_DRAFT_FC_TP: each rank computes its half of the output columns, then all-gather
++            # (replicated fc reads the whole INT4 [6656, 33280] matrix on both GPUs every step / chunk).
++            old = self.fc
++            self.fc = ColumnParallelLinear(
++                old.input_size,
++                old.output_size,
++                bias=False,
++                gather_output=True,
++                params_dtype=vllm_config.model_config.dtype,
++                quant_config=self.quant_config,
++                prefix=maybe_prefix(prefix, "fc"),
++                return_bias=False,
++            )
++            del old
++            _log.warning("[draftopt] fc column-parallel over %d ranks + all-gather", tp)
++        if _CTXKV and self._context_kv_proj is None:
++            # [draftopt] MUSE_DRAFT_CTXKV: the stock MXFP8 context-K/V projection, reused for humming: one GEMM over
++            # every layer's (this rank's) K/V rows, loaded from the k_proj/v_proj tensors (_tee_context_kv).
++            self._context_kv_proj = self._make_mxfp8_context_kv_proj(
++                [layer.self_attn for layer in self.layers]
++            )
++            _log.warning("[draftopt] context K/V: one GEMM over the K/V rows only")
++
++    def _tee_context_kv(self, weights):
++        # [draftopt] stock matches weight|weight_scale|bias only (MXFP8); humming also has zero_point
++        for name, weight in weights:
++            mapped = self.hf_to_vllm_mapper._map_name_with_shard(name)
++            if mapped is not None and mapped[1] in ("k", "v"):
++                match = _CTX_KV_PARAM.match(mapped[0])
++                if match is not None:
++                    self._load_context_kv(int(match[1]), str(mapped[1]), match[2], weight)
++            yield name, weight
++
+     def embed_input_ids(self, input_ids: torch.Tensor) -> torch.Tensor:
+         return super().embed_input_ids(input_ids) * self.input_embedding_scale
+ 
+@@ -563,13 +700,96 @@
+             scale=float(draft_config.get("output_multiplier", 1.0)),
+             soft_cap=softcap if softcap > 0 else None,
+         )
++        # [draftopt] MUSE_DRAFT_VOCAB: trimmed candidate head (Meta's INT4 lm_head rows of the kept ids)
++        self._dv_tp = get_tensor_model_parallel_world_size()
++        self._dv_rank = get_tensor_model_parallel_rank()
++        self._dv_target_dir = vllm_config.model_config.model
++        self.draft_head = None
++        if _VOCAB:
++            vocab = self.candidate_logits_processor.org_vocab_size
++            ids = _draft_vocab_ids(_VOCAB, _VOCAB_K, vocab, self._dv_tp)
++            self._dv_ids_np = ids
++            self.draft_head = ColumnParallelLinear(
++                self.config.hidden_size,
++                len(ids),
++                bias=False,
++                gather_output=False,
++                params_dtype=vllm_config.model_config.dtype,
++                quant_config=self.model.quant_config,
++                prefix=maybe_prefix(prefix, "draft_head"),
++                return_bias=False,
++            )
++            # torch.tensor follows the model-init device context (from_numpy would stay on the CPU)
++            self.register_buffer(
++                "draft_head_ids", torch.tensor(ids, dtype=torch.int64), persistent=False
++            )
++            _log.warning(
++                "[draftopt] draft vocab: %d of %d ids (top %d + specials), %d rows per rank",
++                len(ids), vocab, _VOCAB_K, len(ids) // self._dv_tp,
++            )
++        if (draft_config.get("output_multiplier", 1.0) != 1.0 or softcap > 0) and _VOCAB:
++            raise ValueError("[draftopt] draft vocab assumes output_multiplier 1 and no softcap")
++
++    def load_weights(self, weights):
++        super().load_weights(weights)
++        if self.draft_head is not None:
++            self._load_draft_head()
++
++    def _load_draft_head(self) -> None:
++        """This rank's slice of the kept ids, read from the target checkpoint's packed INT4 lm_head (lmhead4):
++        Meta's trained codes, scales and zero points, exactly the rows the full head would score."""
++        from safetensors import safe_open
++
++        root = self._dv_target_dir
++        with open(os.path.join(root, "model.safetensors.index.json")) as fh:
++            wmap = json.load(fh)["weight_map"]
++        names = {p: wmap.get(f"lm_head.{p}") for p in ("weight", "weight_scale", "zero_point")}
++        if None in names.values():
++            raise ValueError(
++                f"[draftopt] MUSE_DRAFT_VOCAB needs the packed INT4 lm_head (lmhead4 checkpoint) in {root}"
++            )
++        ids = self._dv_ids_np
++        nl = len(ids) // self._dv_tp
++        mine = ids[self._dv_rank * nl : (self._dv_rank + 1) * nl]
++        lo, hi = int(mine[0]), int(mine[-1]) + 1
++        sel = torch.from_numpy(mine - lo)
++        for pname, fname in names.items():
++            with safe_open(os.path.join(root, fname), "pt", device="cpu") as f:
++                rows = f.get_slice(f"lm_head.{pname}")[lo:hi].index_select(0, sel)
++            param = getattr(self.draft_head, pname)
++            if tuple(param.shape) != tuple(rows.shape) or param.dtype != rows.dtype:
++                raise ValueError(
++                    f"[draftopt] draft_head.{pname} {tuple(param.shape)} {param.dtype} vs lm_head rows "
++                    f"{tuple(rows.shape)} {rows.dtype}"
++                )
++            param.data.copy_(rows)
++        self.draft_head_ids = self.draft_head_ids.to(self.draft_head.weight.device)
+ 
+     def compute_candidates(
+         self, hidden_states: torch.Tensor
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+-        return self.candidate_logits_processor.get_top_k_tokens(
+-            self.lm_head, hidden_states, self.model.candidate_selector.top_k
+-        )
++        if self.draft_head is None:
++            return self.candidate_logits_processor.get_top_k_tokens(
++                self.lm_head, hidden_states, self.model.candidate_selector.top_k
++            )
++        # [draftopt] trimmed vocab: local top-k over this rank's slice of the ascending kept ids, then ONE
++        # all-gather of (value, index) pairs (fp32: indices < 2^24 are exact) and a top-k over the tp*k
++        # pairs; rank order = id order, so ties resolve to the lowest id as over the full vocabulary.
++        from vllm.model_executor.layers.logits_processor import _topk
++
++        k = self.model.candidate_selector.top_k
++        logits = self.draft_head(hidden_states)  # [M, rows_per_rank]
++        values, idx = _topk(logits, k)
++        idx = idx.to(torch.int64) + self._dv_rank * logits.shape[-1]
++        if self._dv_tp > 1:
++            m = values.shape[0]
++            pairs = torch.cat([values.float(), idx.float()], dim=-1)
++            pairs = tensor_model_parallel_all_gather(pairs, dim=-1).view(m, self._dv_tp, 2, k)
++            values = pairs[:, :, 0].reshape(m, self._dv_tp * k).to(logits.dtype)
++            idx = pairs[:, :, 1].reshape(m, self._dv_tp * k).to(torch.int64)
++            values, sel = _topk(values, k)
++            idx = idx.gather(-1, sel.to(torch.int64))
++        return self.draft_head_ids[idx], values.float()
+ 
+ 
+ EntryClass = DFlash2Qwen3ForCausalLM
+--- stock/dflash2_speculator.py	2026-12-19 21:13:43.447874035 +0300
++++ dflash2_speculator.py	2026-12-19 21:17:25.019248349 +0300
+@@ -1,6 +1,8 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
++import logging
++import os
+ from typing import Any
+ 
+ import torch
+@@ -193,6 +195,18 @@
+         )
+ 
+ 
++# [draftopt] MUSE_DRAFT_SKIP_PAD=1: skip the context-row work (fc + K/V projection) for prefill rows whose drafter
++# KV slots are null (unbacked) anyway: the DFlash sliding-window KV manager backs only the last
++# `sliding_window + k * in_flight` positions of each step (vLLM's DFlashSlidingWindowManager), so a prefill
++# chunk longer than that writes only its tail; with MUSE_DRAFT_TAIL=1 (scheduler hook, draftopt_hook.py) nothing
++# below the prompt's own tail is backed. The rows skipped here are a conservative subset (2 blocks of margin) of
++# the null rows: their K/V would have been dropped (PAD slot), so the drafter's cache is bit-identical.
++_SKIP_PAD = os.environ.get("MUSE_DRAFT_SKIP_PAD", "0") == "1"
++_PROMPT_TAIL = os.environ.get("MUSE_DRAFT_TAIL", "0") == "1"
++_CHECK = os.environ.get("MUSE_DRAFT_SKIP_PAD_CHECK", "0") == "1"  # debug: verify skipped rows are PAD (syncs)
++_log = logging.getLogger(__name__)
++
++
+ class DFlash2Speculator(DFlashSpeculator):
+     _speculator_name = "DFlash2"
+     _candidate_top_k_key = "selector_top_k"
+@@ -204,6 +218,117 @@
+         self.candidate_sampler = CandidateSampler(
+             self.max_num_reqs, self.num_speculative_steps, self.top_k, device
+         )
++        self._ctx_keep: list[tuple[int, int]] | None = None
++        self._ctx_tail = 0
++        if _SKIP_PAD:
++            hf = self.draft_model_config.hf_config
++            window = int((getattr(hf, "dflash_config", None) or {}).get("swa_window_size", 0)
++                         or getattr(hf, "sliding_window", 0) or 0)
++            layer_types = getattr(hf, "layer_types", None) or []
++            if window and layer_types and all(t == "sliding_attention" for t in layer_types):
++                in_flight = int(getattr(vllm_config, "max_concurrent_batches", 1) or 1)
++                self._ctx_tail = window + self.num_speculative_steps * max(in_flight, 2)
++            _log.warning("[draftopt] skip null-slot context rows: tail %d (prompt tail %s)",
++                         self._ctx_tail, _PROMPT_TAIL)
++        self.ctx_rows_skipped = 0
++
++    def _context_keep_ranges(self, input_batch) -> list[tuple[int, int]] | None:
++        """Row ranges of this step's context whose drafter KV can be backed; None = every row (stock)."""
++        bs = self.block_tables.block_sizes[self.draft_kv_cache_group_id]
++        margin = self._ctx_tail + 2 * bs
++        qsl = input_batch.query_start_loc_np
++        keep: list[tuple[int, int]] = []
++        total = 0
++        for i in range(input_batch.num_reqs):
++            a, b = int(qsl[i]), int(qsl[i + 1])
++            if b > a and input_batch.is_prefilling_np[i]:
++                s = int(input_batch.num_computed_tokens_np[i])
++                e = s + (b - a)
++                first = e - margin  # stock DFlash manager: blocks below (e - tail) // bs are null
++                if _PROMPT_TAIL:  # draftopt_hook: below the prompt's tail too (scheduler prefill_end >= P - 1)
++                    first = max(first, int(input_batch.prefill_len_np[i]) - 1 - margin)
++                first = max(first, 0) // bs * bs
++                a += min(max(first - s, 0), b - a)
++            if a < b:
++                if keep and keep[-1][1] == a:
++                    keep[-1] = (keep[-1][0], b)
++                else:
++                    keep.append((a, b))
++                total += b - a
++        if total == input_batch.num_tokens:
++            return None
++        self.ctx_rows_skipped += input_batch.num_tokens - total
++        return keep
++
++    def propose(self, input_batch, *args, dummy_run: bool = False, **kwargs):
++        self._ctx_keep = None
++        if self._ctx_tail and not dummy_run and input_batch.has_prefill:
++            self._ctx_keep = self._context_keep_ranges(input_batch)
++        try:
++            return super().propose(input_batch, *args, dummy_run=dummy_run, **kwargs)
++        finally:
++            self._ctx_keep = None
++
++    def _store_hidden_states(
++        self,
++        num_tokens: int,
++        last_hidden_states: torch.Tensor,
++        aux_hidden_states: list[torch.Tensor] | None,
++        num_graph_tokens: int = 0,
++    ) -> None:
++        keep = self._ctx_keep
++        if keep is None:
++            return super()._store_hidden_states(
++                num_tokens, last_hidden_states, aux_hidden_states, num_graph_tokens
++            )
++        # Graph rows are staged as stock (the FULL graph combines them); eager rows only where kept.
++        start = 0
++        if num_graph_tokens and self._aux_staging is not None:
++            assert aux_hidden_states
++            start = min(num_tokens, num_graph_tokens)
++            torch.cat(
++                [h[:start] for h in aux_hidden_states],
++                dim=-1,
++                out=self._aux_staging[:start],
++            )
++        for a, b in keep:
++            a, b = max(a, start), min(b, num_tokens)
++            if a >= b:
++                continue
++            if aux_hidden_states:
++                hidden_states = self.model.combine_hidden_states(
++                    torch.cat([h[a:b] for h in aux_hidden_states], dim=-1)
++                )
++            else:
++                hidden_states = last_hidden_states[a:b]
++            self.hidden_states[a:b].copy_(hidden_states)
++
++    def _precompute_context_kv(
++        self, start: int, end: int, dummy_run: bool = False
++    ) -> None:
++        keep = self._ctx_keep
++        if keep is None or dummy_run:
++            return super()._precompute_context_kv(start, end, dummy_run)
++        if _CHECK:
++            from vllm.v1.attention.backends.utils import PAD_SLOT_ID
++
++            mask = torch.ones(end - start, dtype=torch.bool)
++            for a, b in keep:
++                a, b = max(a, start), min(b, end)
++                if a < b:
++                    mask[a - start : b - start] = False
++            rows = torch.nonzero(mask).flatten() + start
++            if rows.numel():
++                slots = self._context_slot_mappings[:, rows.to(self.device)]
++                bad = int((slots != PAD_SLOT_ID).sum())
++                if bad:
++                    _log.error("[draftopt] SKIP_PAD_CHECK: %d skipped context rows have a backed slot", bad)
++                else:
++                    _log.warning("[draftopt] SKIP_PAD_CHECK ok: %d rows skipped, all PAD", rows.numel())
++        for a, b in keep:
++            a, b = max(a, start), min(b, end)
++            if a < b:
++                super()._precompute_context_kv(a, b, dummy_run)
+ 
+     def draft_logits_spec(self, vllm_config: VllmConfig) -> tuple[torch.dtype, float]:
+         # fp32 so the walk and the rejection that checks it read the same

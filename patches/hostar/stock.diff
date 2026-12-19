@@ -1,0 +1,127 @@
+--- a/vllm/distributed/device_communicators/cuda_communicator.py
++++ b/vllm/distributed/device_communicators/cuda_communicator.py
+@@ -2,6 +2,8 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
+ 
++import os
++
+ import torch
+ from torch.distributed import ProcessGroup
+ 
+@@ -27,6 +29,55 @@
+ 
+ logger = init_logger(__name__)
+ 
++
++def _init_host_collective(cpu_group, ranks, rank_in_group, device, cap=None, blocks=None,
++                          what="all-reduce"):
++    """sm8x patch: set up the TP2 host-memory all-reduce / all-gather (/hostar/hostar.py).
++
++    Opt-in through VLLM_HOST_ALLREDUCE=1. Both ranks mmap the same zeroed /dev/shm file,
++    cudaHostRegister it (mapped) and look rows up through UVA; the file is unlinked once both
++    maps exist, so nothing is left behind.
++    """
++    import sys
++    import uuid
++
++    import torch.distributed as dist
++
++    sys.path.insert(0, os.environ.get("VLLM_HOST_ALLREDUCE_DIR", "/hostar"))
++    # Build (or load) the kernel before any collective: a failure on one rank must not leave the
++    # peer inside a barrier, so both ranks exchange a MIN flag first and fall back to NCCL
++    # together if either could not build.
++    ok = True
++    try:
++        from hostar import HostAllReduce, create_shm, ext as _hostar_build
++
++        _hostar_build()
++    except Exception:
++        logger.exception("hostar unavailable; keeping NCCL for this collective")
++        ok = False
++    flag = torch.tensor([1 if ok else 0], dtype=torch.int32)
++    dist.all_reduce(flag, op=dist.ReduceOp.MIN, group=cpu_group)
++    if int(flag.item()) == 0:
++        return None
++
++    if cap is None:
++        cap = int(os.environ.get("VLLM_HOST_ALLREDUCE_MAX_BYTES", str(256 << 10)))
++    if blocks is None:
++        blocks = int(os.environ.get("VLLM_HOST_ALLREDUCE_BLOCKS", "4"))
++    name = [f"vllm_hostar_{uuid.uuid4().hex[:12]}" if rank_in_group == 0 else None]
++    dist.broadcast_object_list(name, src=ranks[0], group=cpu_group)
++    if rank_in_group == 0:
++        create_shm(name[0], cap)
++    dist.barrier(group=cpu_group)
++    torch.cuda.set_device(device)
++    har = HostAllReduce(name[0], rank_in_group, cap, device, blocks=blocks)
++    dist.barrier(group=cpu_group)
++    if rank_in_group == 0:
++        os.unlink(f"/dev/shm/{name[0]}")
++    logger.info("Host-memory TP2 %s enabled (max %d bytes, %d CTAs)", what, cap, blocks)
++    return har
++
++
+ # Since NCCL 2.29.2, ncclSymkPickKernel accepts registered input with
+ # non-registered output for ReduceScatter (ncclSymSendRegRecvNonreg).
+ NCCL_DIRECT_SYMM_RS_OUTPUT_MIN_VERSION = 22902
+@@ -210,6 +261,30 @@
+         if self.world_size > 1:
+             self._log_all_reduce_backend_selection()
+ 
++        # sm8x patch: TP2 all-reduce through mapped pinned host memory for GPUs without P2P
++        # (RTX 3090 / PHB). Small (decode / spec-verify) tensors only; bit-identical to NCCL's
++        # two-rank sum; falls back to NCCL above the size cap. Opt-in: VLLM_HOST_ALLREDUCE=1.
++        self.host_ar = None
++        self.host_ag = None
++        if (
++            os.environ.get("VLLM_HOST_ALLREDUCE", "0") == "1"
++            and unique_name.split(":")[0] == "tp"
++            and self.world_size == 2
++        ):
++            self.host_ar = _init_host_collective(
++                self.cpu_group, self.ranks, self.rank_in_group, self.device
++            )
++            # Same mechanism for the per-step all-gathers (vocab-parallel logits, MTP fc
++            # projections): separate buffer/counters. Byte copy, so bit-identical to NCCL.
++            # VLLM_HOST_ALLGATHER_MAX_BYTES=0 disables.
++            ag_cap = int(os.environ.get("VLLM_HOST_ALLGATHER_MAX_BYTES", str(512 << 10)))
++            if ag_cap > 0:
++                self.host_ag = _init_host_collective(
++                    self.cpu_group, self.ranks, self.rank_in_group, self.device, cap=ag_cap,
++                    blocks=int(os.environ.get("VLLM_HOST_ALLGATHER_BLOCKS", "4")),
++                    what="all-gather",
++                )
++
+         if self.use_all2all:
+             if self.all2all_backend in ("naive", "allgather_reducescatter"):
+                 from .all2all import AgRsAll2AllManager
+@@ -387,6 +462,9 @@
+         )
+ 
+     def all_reduce(self, input_):
++        host_ar = getattr(self, "host_ar", None)
++        if host_ar is not None and host_ar.eligible(input_):
++            return host_ar.all_reduce(input_)
+         fi_ar_comm = self.fi_ar_comm
+         use_fi_ar = (
+             fi_ar_comm is not None
+@@ -491,6 +569,18 @@
+         # gather-before-GEMM uses dim=0 with tp-aligned (uniform) shards.
+         if dim < 0:
+             dim += input_.dim()
++        host_ag = getattr(self, "host_ag", None)
++        if host_ag is not None:
++            ag_in = input_.contiguous()
++            if host_ag.eligible_gather(ag_in):
++                input_size = ag_in.size()
++                out = host_ag.all_gather(ag_in)
++                out = out.reshape((self.world_size,) + input_size).movedim(0, dim)
++                return out.reshape(
++                    input_size[:dim]
++                    + (self.world_size * input_size[dim],)
++                    + input_size[dim + 1 :]
++                )
+         if dim == 0 and should_nccl_symm_mem_ag_rs():
+             return self._all_gather_symm_mem(input_.contiguous())
+ 

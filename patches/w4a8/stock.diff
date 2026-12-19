@@ -1,0 +1,222 @@
+61a62,75
+> # [w4a8] opt-in INT8-activation prefill (Meta's trained W4A8 semantics) for large eager batches; see
+> # patches/w4a8/muse_w4a8.py. MUSE_W4A8_PREFILL=1 enables it, MUSE_W4A8_MIN_M is the smallest row count per GEMM
+> # call, MUSE_W4A8_ZP=int|none selects the in-kernel integer zero point (or uint4 offset 8 + larger correction).
+> import os as _os  # noqa: E402
+> 
+> from vllm.logger import init_logger  # noqa: E402
+> 
+> _w4a8_logger = init_logger(__name__)
+> _W4A8 = _os.environ.get("MUSE_W4A8_PREFILL", "0") == "1"
+> _W4A8_MIN_M = int(_os.environ.get("MUSE_W4A8_MIN_M", "512"))
+> _W4A8_INT_ZP = _os.environ.get("MUSE_W4A8_ZP", "int") == "int"
+> _W4A8_SKIP = tuple(x for x in _os.environ.get("MUSE_W4A8_SKIP", "").split(",") if x)  # prefix substrings
+> _W4A8_STATS = {"layers": 0, "calls": 0, "rows": 0}
+> 
+218,219c232,233
+<         if "lm_head" in prefix:
+<             return True
+---
+>         if "lm_head" in prefix and not config.get("lm_head_quantized", False):
+>             return True  # [lmhead4] a checkpoint with lm_head_quantized=true keeps its packed lm_head
+338c352,358
+<             return HummingLinearMethod(quant_config)
+---
+>             method = HummingLinearMethod(quant_config)
+>             # [w4a8] only the target model's decoder linears (Meta trained its INT4 for INT8 activations; the
+>             # DFlash-2 assistant was trained W4A16 and keeps it)
+>             method._w4a8_prefix = prefix
+>             method._w4a8_ok = (_W4A8 and "assistant" not in str(self.full_config.get("source", ""))
+>                                and not any(x in prefix for x in _W4A8_SKIP))
+>             return method
+340a361,370
+>         else:
+>             # [lmhead4] quantized lm_head: ParallelLMHead is not a LinearBase; the logits processor calls
+>             # lm_head.quant_method.apply(lm_head, hidden_states)
+>             from vllm.model_executor.layers.vocab_parallel_embedding import (
+>                 ParallelLMHead, VocabParallelEmbedding)
+>             if isinstance(layer, ParallelLMHead):
+>                 return HummingLinearMethod(quant_config)
+>             # [embed4] INT4 embedding table (Meta's trained codes), dequantized per looked-up row
+>             if isinstance(layer, VocabParallelEmbedding) and self.full_config.get("embed_quantized", False):
+>                 return Int4EmbeddingMethod(int(self.full_config.get("group_size", 256)))
+597a628,630
+>         self.w4a8 = None
+>         if getattr(self, "_w4a8_ok", False):
+>             self.w4a8 = _W4A8Linear.build(self, layer, source_tensors)
+605a639,643
+>         w4a8 = getattr(self, "w4a8", None)
+>         if (w4a8 is not None and bias is None and flatten_inputs.shape[0] >= _W4A8_MIN_M
+>                 and not torch.compiler.is_compiling() and not torch.cuda.is_current_stream_capturing()):
+>             output = w4a8.forward(layer, flatten_inputs)
+>             return output.view(*x.shape[:-1], output.size(-1))
+855a894,993
+> 
+> 
+> class Int4EmbeddingMethod(QuantizeMethodBase):
+>     """[embed4] VocabParallelEmbedding with packed uint4 rows (humming nibble order), fp16 group scales and fp
+>     zero points: row = (q - zp) * s, dequantized in fp32 for the looked-up ids only."""
+> 
+>     def __init__(self, group_size: int):
+>         self.group_size = group_size
+> 
+>     def create_weights(self, layer, input_size_per_partition, output_partition_sizes, input_size, output_size,
+>                        params_dtype, **extra_weight_attrs):
+>         n, k, g = sum(output_partition_sizes), input_size_per_partition, self.group_size
+>         self.out_dtype = params_dtype
+>         for name, shape, dt in (("weight", (n, k // 8), torch.int32),
+>                                 ("weight_scale", (n, k // g), torch.float16),
+>                                 ("zero_point", (n, k // g), torch.float16)):
+>             p = torch.nn.Parameter(torch.empty(shape, dtype=dt), requires_grad=False)
+>             set_weight_attrs(p, {"output_dim": 0, "input_dim": 1})
+>             set_weight_attrs(p, extra_weight_attrs)
+>             layer.register_parameter(name, p)
+> 
+>     def embedding(self, layer, input_: torch.Tensor) -> torch.Tensor:
+>         flat = input_.reshape(-1)
+>         b = layer.weight[flat].view(torch.uint8)  # [T, K/2], low nibble = even column
+>         t, k = b.shape[0], b.shape[1] * 2
+>         g = self.group_size
+>         q = torch.stack([b & 0xF, b >> 4], -1).view(t, k // g, g).float()
+>         w = (q - layer.zero_point[flat].float()[..., None]) * layer.weight_scale[flat].float()[..., None]
+>         return w.view(*input_.shape, k).to(self.out_dtype)
+> 
+>     def apply(self, layer, x, bias=None):
+>         raise NotImplementedError("Int4EmbeddingMethod is only for input embeddings")
+> 
+> 
+> class _W4A8Linear:
+>     """[w4a8] INT8-activation path of one HummingLinearMethod layer, sharing the fp16 kernel's tensors."""
+> 
+>     _quant_cache: tuple = (None, -1, None)  # (weakref to the last quantized input, its _version, (q, gs, s))
+> 
+>     @classmethod
+>     def build(cls, method, layer, source_tensors):
+>         try:
+>             import muse_w4a8 as M
+>         except Exception as e:  # noqa: BLE001
+>             _w4a8_logger.warning("[w4a8] muse_w4a8 unavailable (%s); INT8 prefill disabled", e)
+>             return None
+>         cfg16 = method.layer_config
+>         from humming import dtypes
+>         zp_t = getattr(layer, "zero_point", None)  # transformed fp zero point [G, N] (fp16)
+>         ok = (cfg16.a_dtype == dtypes.float16 and cfg16.b_dtype == dtypes.uint4 and cfg16.has_zero_point
+>               and cfg16.is_fp_zero_point and cfg16.weight_scale_group_size == M.GS and cfg16.pad_shape_k == 0
+>               and cfg16.pad_shape_n == 0 and not cfg16.has_bias and cfg16.shape_k % M.GS == 0
+>               and cfg16.num_experts == 0 and zp_t is not None and zp_t.dtype == torch.float16
+>               and layer.weight_scale.dtype == torch.float16)
+>         if not ok:
+>             return None
+>         self = cls()
+>         self.M = M
+>         self.int_zp = _W4A8_INT_ZP
+>         self.cfg = M.make_int8_config(cfg16, self.int_zp)
+>         self.k, self.n = cfg16.shape_k, cfg16.shape_n
+>         self.zp_int = M.int_zero_point(M.untransform_cols(zp_t).t())[1] if self.int_zp else None
+>         self.tuning = M.tuning_for(self.cfg)
+>         self.compute_config = method.compute_config
+>         self.locks = method.locks
+>         if self.tuning is not None:  # compile the int8 kernels now, not on the first long prompt
+>             from humming.kernel.humming import HummingKernel
+>             HummingKernel.prepare_kernels(self.cfg.to_str(), self.compute_config, self.tuning, layer.weight.device)
+>         _W4A8_STATS["layers"] += 1
+>         if _W4A8_STATS["layers"] == 1:
+>             _w4a8_logger.info("[w4a8] INT8-activation prefill enabled (min rows %d, zero point %s), first layer %s "
+>                               "[%dx%d]", _W4A8_MIN_M, "int" if self.int_zp else "offset 8",
+>                               getattr(method, "_w4a8_prefix", "?"), self.n, self.k)
+>         return self
+> 
+>     def quantize(self, x):
+>         import weakref
+>         ref, ver, val = _W4A8Linear._quant_cache
+>         if ref is not None and ref() is x and ver == x._version and val[0].shape == x.shape:
+>             return val  # qkv_proj and output_gate_proj read the same normed input
+>         val = self.M.quant_rows(x if x.is_contiguous() else x.contiguous(), True)
+>         _W4A8Linear._quant_cache = (weakref.ref(x), x._version, val)
+>         return val
+> 
+>     def forward(self, layer, x):
+>         q, gs, s = self.quantize(x)
+>         y = _hm.humming_forward(
+>             self.cfg,
+>             inputs=q,
+>             weight=layer.weight.view(self.k // 32, self.n * 4),
+>             weight_scale=layer.weight_scale,
+>             zero_point=self.zp_int,
+>             input_scale=s.view(-1, 1),
+>             locks=self.locks,
+>             compute_config=self.compute_config,
+>             tuning_config=self.tuning,
+>         )
+>         _W4A8_STATS["calls"] += 1
+>         _W4A8_STATS["rows"] += x.shape[0]
+>         return self.M.correct_tf_(y, gs, layer.weight_scale, layer.zero_point, self.int_zp)
+=== humming/config/config.py
+67a68,72
+>     # [w4a8] int8 activations reading the 16-bit-activation uint4 weight layout (k16 rows) of the same tensor, so
+>     # one resident weight copy serves the fp16 (decode) and the int8 (prefill) kernels; the activation columns are
+>     # permuted within every 32-wide K block by the caller (see patches/w4a8/muse_w4a8.py)
+>     use_f16_weight_layout: bool = False
+> 
+137a143,144
+>         if self.use_f16_weight_layout:  # [w4a8]
+>             return False
+=== g2s_loader/loader_b.cuh
+29c29,30
+<   static constexpr uint32_t kPackSizeK = Ctx::kUsePackedKLayout ? 64 : (256 / ElementA::kBits);
+---
+>   // [w4a8] kUseF16WeightLayout: int8 activations reading the 16-bit-activation layout (k16 rows)
+>   static constexpr uint32_t kPackSizeK = Ctx::kUsePackedKLayout ? 64 : (Ctx::kUseF16WeightLayout ? 16 : (256 / ElementA::kBits));
+=== s2r_loader/loader_b.cuh
+113a114,137
+>   // [w4a8] int8 activations reading the 16-bit-activation weight layout: the stage holds k16 rows of
+>   // [N/64 blocks][32 lanes][int4]; a lane's int4 holds 4 words, word i = columns 16i + lane/4 (+8) of its 64-block
+>   // at k = 2t, 2t+1, 2t+8, 2t+9 (t = lane % 4). One k32 part = two consecutive k16 rows: regs[0, W) = row 2j,
+>   // regs[W, 2W) = row 2j + 1, W = WarpShape::N / 16 words (a 32-wide warp takes one half of the int4).
+>   CUDA_INLINE
+>   void load_f16_layout(const int4 *smem_ptr, uint32_t *regs_ptr, uint32_t iter_id) {
+>     static_assert(ElementA::kBits == 8 && ElementQB::kBits == 4);
+>     static_assert(WarpShape::N == 32 || WarpShape::N == 64);
+>     constexpr uint32_t kRowInt4s = BlockShape::N / 2;
+>     uint32_t n_warp_id = ctx.n_warp_id();
+>     uint32_t block = WarpShape::N == 64 ? n_warp_id : n_warp_id / 2;
+>     uint32_t idx = block * 32 + ctx.lane_id();
+>     if constexpr (K_WARPS > 1) idx += BlockShape::N * Ctx::kWarpIters * ctx.k_warp_id();
+>     const int4 *row0 = smem_ptr + BlockShape::N * iter_id + idx;
+>     if constexpr (WarpShape::N == 64) {
+>       reinterpret_cast<int4 *>(regs_ptr)[0] = row0[0];
+>       reinterpret_cast<int4 *>(regs_ptr)[1] = row0[kRowInt4s];
+>     } else {
+>       uint32_t half = n_warp_id % 2;
+>       reinterpret_cast<uint2 *>(regs_ptr)[0] = reinterpret_cast<const uint2 *>(row0)[half];
+>       reinterpret_cast<uint2 *>(regs_ptr)[1] = reinterpret_cast<const uint2 *>(row0 + kRowInt4s)[half];
+>     }
+>   }
+> 
+115a140
+>     if constexpr (Ctx::kUseF16WeightLayout) return load_f16_layout(smem_ptr, regs_ptr, iter_id);
+=== mma/wmma.cuh
+60a61,83
+>     } else if constexpr (Ctx::kUseF16WeightLayout) {
+>       // [w4a8] words loaded by S2RMemoryLoaderB::load_f16_layout. For 16-column group i, nibbles of the k16 word
+>       // (0, 4, 1, 5) are column 16i + lane/4 at k = 2t, 2t+1, 2t+8, 2t+9 and nibbles (2, 6, 3, 7) are column +8.
+>       // They fill the int8 m16n8k32 B registers whose bytes the MMA takes as k = 4t..4t+3 (row 2j) and
+>       // 16 + 4t..4t+3 (row 2j + 1); the caller permutes the activation columns to match:
+>       //   x_kernel[32c + 4t + j] = x[32c + 2t + (0, 1, 8, 9)[j]],  x_kernel[32c + 16 + p] = x[32c + 16 + perm(p)].
+>       static_assert(ElementA::kBits == 8 && ElementQB::kBits == 4 && MmaShape::N == 8 && MmaShape::K == 32);
+>       constexpr uint32_t kWords = WarpShape::N / 16;
+>       PRAGMA_UNROLL
+>       for (uint32_t i = 0; i < kWords; i++) {
+>         uint32_t *regs_b_ptr = reinterpret_cast<uint32_t *>(regs_b[buffer_id][i * 16 / MmaShape::N]);
+>         uint4 zp_vals = arith.prepare_zp_for_dequant(buffer_id, i);
+>         const uint32_t *zp = reinterpret_cast<const uint32_t *>(&zp_vals);
+>         uint32_t w0 = regs_qb[buffer_id][i];
+>         uint32_t w1 = regs_qb[buffer_id][kWords + i];
+>         uint32_t e0 = w0 & 0x0F0F0F0Fu, o0 = (w0 >> 4) & 0x0F0F0F0Fu;
+>         uint32_t e1 = w1 & 0x0F0F0F0Fu, o1 = (w1 >> 4) & 0x0F0F0F0Fu;
+>         regs_b_ptr[0] = uint_to_int<ElementQB, ElementB, kHasZeroPoint>(__byte_perm(e0, o0, 0x6420), zp[0]);
+>         regs_b_ptr[1] = uint_to_int<ElementQB, ElementB, kHasZeroPoint>(__byte_perm(e1, o1, 0x6420), zp[1]);
+>         regs_b_ptr[2] = uint_to_int<ElementQB, ElementB, kHasZeroPoint>(__byte_perm(e0, o0, 0x7531), zp[2]);
+>         regs_b_ptr[3] = uint_to_int<ElementQB, ElementB, kHasZeroPoint>(__byte_perm(e1, o1, 0x7531), zp[3]);
+>         arith.may_apply_bs_and_zp_on_b(regs_b_ptr, i, buffer_id);
+>       }

@@ -1,0 +1,240 @@
+{
+ "seed": 1136436044,
+ "model_limit": 262144,
+ "sizes": [
+  64000
+ ],
+ "built_tokens": [
+  64320
+ ],
+ "gpu_mem_before": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21164,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21164,
+   "memory_total_mib": 24576
+  }
+ ],
+ "agents": [
+  {
+   "idx": 0,
+   "start_s": 0.0,
+   "turns": [
+    {
+     "turn": 1,
+     "at_s": 22.6,
+     "prompt_tokens": 64471,
+     "ttft_s": 22.206795400001283,
+     "decode_tok_s": 292.0231383620961,
+     "recall": "3/3",
+     "answer": "ALPHA: azure-raven-3756\nBRAVO: jade-raven-6078\nCHARLIE: rust-heron-7253"
+    },
+    {
+     "turn": 2,
+     "at_s": 26.8,
+     "prompt_tokens": 72581,
+     "ttft_s": 3.402486144004797,
+     "decode_tok_s": 314.3506733301103,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 3,
+     "at_s": 31.6,
+     "prompt_tokens": 80756,
+     "ttft_s": 3.4700631910018274,
+     "decode_tok_s": 199.46153754458214,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 4,
+     "at_s": 36.5,
+     "prompt_tokens": 88961,
+     "ttft_s": 3.5736164010013454,
+     "decode_tok_s": 181.71247413269867,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 5,
+     "at_s": 41.2,
+     "prompt_tokens": 97199,
+     "ttft_s": 3.6820496790023753,
+     "decode_tok_s": 267.22194030526526,
+     "max_gap_ms": null
+    }
+   ],
+   "end_s": 41.2
+  }
+ ],
+ "timeline": [
+  {
+   "t": 0.0,
+   "kv_usage": 0.0,
+   "running": 0.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 2.0,
+   "kv_usage": 0.030803906836964656,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 4.0,
+   "kv_usage": 0.03441021788129228,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 6.0,
+   "kv_usage": 0.0380165289256198,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 8.0,
+   "kv_usage": 0.04162283996994742,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 10.0,
+   "kv_usage": 0.04522915101427494,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 12.0,
+   "kv_usage": 0.04883546205860256,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 14.0,
+   "kv_usage": 0.05123966942148761,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 16.1,
+   "kv_usage": 0.054845980465815125,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 18.1,
+   "kv_usage": 0.05845229151014275,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 20.1,
+   "kv_usage": 0.0608564988730278,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 22.1,
+   "kv_usage": 0.058903080390683704,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429539.8563385
+  },
+  {
+   "t": 24.1,
+   "kv_usage": 0.06130728775356875,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429548.8563385
+  },
+  {
+   "t": 26.1,
+   "kv_usage": 0.051690458302028564,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429548.8563385
+  },
+  {
+   "t": 28.1,
+   "kv_usage": 0.06611570247933884,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429557.8563385
+  },
+  {
+   "t": 30.1,
+   "kv_usage": 0.07332832456799399,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429557.8563385
+  },
+  {
+   "t": 32.1,
+   "kv_usage": 0.0,
+   "running": 0.0,
+   "waiting": 0.0,
+   "preemptions": 3595429566.8563385
+  },
+  {
+   "t": 34.1,
+   "kv_usage": 0.07693463561232161,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429566.8563385
+  },
+  {
+   "t": 36.1,
+   "kv_usage": 0.061607813673929424,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429566.8563385
+  },
+  {
+   "t": 38.1,
+   "kv_usage": 0.07573253193087903,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429575.8563385
+  },
+  {
+   "t": 40.1,
+   "kv_usage": 0.07483095416979713,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 3595429575.8563385
+  }
+ ],
+ "wall_s": 41.2,
+ "gpu_mem_after": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21878,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21878,
+   "memory_total_mib": 24576
+  }
+ ],
+ "peak_kv_usage": 0.07693463561232161,
+ "preemptions": 36.0
+}

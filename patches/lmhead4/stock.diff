@@ -1,0 +1,50 @@
+218,219c218,219
+<         if "lm_head" in prefix:
+<             return True
+---
+>         if "lm_head" in prefix and not config.get("lm_head_quantized", False):
+>             return True  # [lmhead4] a checkpoint with lm_head_quantized=true keeps its packed lm_head
+340a341,350
+>         else:
+>             # [lmhead4] quantized lm_head: ParallelLMHead is not a LinearBase; the logits processor calls
+>             # lm_head.quant_method.apply(lm_head, hidden_states)
+>             from vllm.model_executor.layers.vocab_parallel_embedding import (
+>                 ParallelLMHead, VocabParallelEmbedding)
+>             if isinstance(layer, ParallelLMHead):
+>                 return HummingLinearMethod(quant_config)
+>             # [embed4] INT4 embedding table (Meta's trained codes), dequantized per looked-up row
+>             if isinstance(layer, VocabParallelEmbedding) and self.full_config.get("embed_quantized", False):
+>                 return Int4EmbeddingMethod(int(self.full_config.get("group_size", 256)))
+855a866,897
+> 
+> 
+> class Int4EmbeddingMethod(QuantizeMethodBase):
+>     """[embed4] VocabParallelEmbedding with packed uint4 rows (humming nibble order), fp16 group scales and fp
+>     zero points: row = (q - zp) * s, dequantized in fp32 for the looked-up ids only."""
+> 
+>     def __init__(self, group_size: int):
+>         self.group_size = group_size
+> 
+>     def create_weights(self, layer, input_size_per_partition, output_partition_sizes, input_size, output_size,
+>                        params_dtype, **extra_weight_attrs):
+>         n, k, g = sum(output_partition_sizes), input_size_per_partition, self.group_size
+>         self.out_dtype = params_dtype
+>         for name, shape, dt in (("weight", (n, k // 8), torch.int32),
+>                                 ("weight_scale", (n, k // g), torch.float16),
+>                                 ("zero_point", (n, k // g), torch.float16)):
+>             p = torch.nn.Parameter(torch.empty(shape, dtype=dt), requires_grad=False)
+>             set_weight_attrs(p, {"output_dim": 0, "input_dim": 1})
+>             set_weight_attrs(p, extra_weight_attrs)
+>             layer.register_parameter(name, p)
+> 
+>     def embedding(self, layer, input_: torch.Tensor) -> torch.Tensor:
+>         flat = input_.reshape(-1)
+>         b = layer.weight[flat].view(torch.uint8)  # [T, K/2], low nibble = even column
+>         t, k = b.shape[0], b.shape[1] * 2
+>         g = self.group_size
+>         q = torch.stack([b & 0xF, b >> 4], -1).view(t, k // g, g).float()
+>         w = (q - layer.zero_point[flat].float()[..., None]) * layer.weight_scale[flat].float()[..., None]
+>         return w.view(*input_.shape, k).to(self.out_dtype)
+> 
+>     def apply(self, layer, x, bias=None):
+>         raise NotImplementedError("Int4EmbeddingMethod is only for input embeddings")

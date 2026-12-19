@@ -1,0 +1,7 @@
+system prompt 442 tokens; model_limit=300000
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/3: cold ttft=5214ms prefill=3182 tok/s; warm ttft=265ms hits=16384 decode=233.4 tok/s AL=4.015384615384615
+[16k] rep 2/3: cold ttft=5232ms prefill=3171 tok/s; warm ttft=265ms hits=16384 decode=240.5 tok/s AL=4.0476190476190474
+[16k] rep 3/3: cold ttft=5215ms prefill=3181 tok/s; warm ttft=265ms hits=16384 decode=236.9 tok/s AL=4.078125
+wrote results/combined/b2/d_ctxkv_off/agent_stream.json

@@ -1,0 +1,21 @@
+=== agent 23:17:06
+  GPU KV cache size: 1,457,669 tokens
+  Maximum concurrency for 262,144 tokens per request: 5.56x
+  greedy: {"tokens_compared": 2048, "exact_match_rate": 1.0, "mean_abs_dlogprob": 0.0006466810011644467, "identical_prompts": 8, "prompts": 8}
+  [16k] rep 1/2: cold ttft=5172ms prefill=3208 tok/s; warm ttft=268ms hits=16384 decode=380.2 tok/s AL=6.918918918918919
+  [16k] rep 2/2: cold ttft=5166ms prefill=3211 tok/s; warm ttft=265ms hits=16384 decode=333.6 tok/s AL=6.190476190476191
+  [64k] rep 1/2: cold ttft=22393ms prefill=2922 tok/s; warm ttft=312ms hits=65280 decode=341.1 tok/s AL=6.589743589743589
+  [64k] rep 2/2: cold ttft=22429ms prefill=2917 tok/s; warm ttft=313ms hits=65280 decode=340.9 tok/s AL=6.589743589743589
+  needle:   rep 1: recall=3/3 prompt=64210 ttft=22.122604575000878 total=22.63234656900022 hits=0
+  error-ish lines: 0
+=== long1m 23:20:24
+  GPU KV cache size: 1,717,414 tokens
+  Maximum concurrency for 1,048,576 tokens per request: 1.64x
+  greedy: {"tokens_compared": 2048, "exact_match_rate": 0.94775390625, "mean_abs_dlogprob": 0.02000849833558898, "identical_prompts": 7, "prompts": 8}
+  [16k] rep 1/2: cold ttft=5177ms prefill=3204 tok/s; warm ttft=266ms hits=16384 decode=313.5 tok/s AL=5.354166666666667
+  [16k] rep 2/2: cold ttft=5187ms prefill=3198 tok/s; warm ttft=264ms hits=16384 decode=320.5 tok/s AL=5.468085106382978
+  [64k] rep 1/2: cold ttft=22424ms prefill=2918 tok/s; warm ttft=318ms hits=65280 decode=290.7 tok/s AL=5.18
+  [64k] rep 2/2: cold ttft=22484ms prefill=2910 tok/s; warm ttft=310ms hits=65280 decode=297.3 tok/s AL=5.285714285714286
+  needle:   rep 1: recall=3/3 prompt=64192 ttft=22.143582858006994 total=22.6599342490008 hits=0
+  error-ish lines: 0
+SMOKE_DONE 23:23:33

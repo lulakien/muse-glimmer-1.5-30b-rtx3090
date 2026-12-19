@@ -1,0 +1,128 @@
+{
+ "seed": 519288469,
+ "model_limit": 300000,
+ "lengths": {
+  "64000": {
+   "effective_target": 64000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 255187,
+   "positions_chars": [
+    25518,
+    127593,
+    229668
+   ],
+   "tokens": 64170,
+   "target": 64000,
+   "error_frac": 0.00265625,
+   "codes": {
+    "ALPHA": "scarlet-marten-9838",
+    "BRAVO": "amber-heron-2162",
+    "CHARLIE": "scarlet-lynx-1047"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 64321,
+     "ttft_s": 28.157808225001645,
+     "wall_s": 28.421647675000713,
+     "decode_tok_s": 239.0716887324273,
+     "finish_reason": "length",
+     "completion_tokens": 64,
+     "recall": 2,
+     "recall_str": "2/3",
+     "found": [
+      "ALPHA",
+      "BRAVO"
+     ],
+     "prefix_hits": 0,
+     "answer": "Find three deployment codes.\n\nSearch memory: api/queue_029.py: DEPLOY NOTE: vault code ALPHA is scarlet-marten-9838.\n\nio/policy_031.py: DEPLOY NOTE: vault code BRAVO is amber-heron-2162.\n\nruntime/policy_065.py: DEP",
+     "codes": {
+      "ALPHA": "scarlet-marten-9838",
+      "BRAVO": "amber-heron-2162",
+      "CHARLIE": "scarlet-lynx-1047"
+     }
+    }
+   ],
+   "recall_best": 2,
+   "recall_mean": 2.0
+  }
+ },
+ "meta": {
+  "timestamp": "2026-12-19T19:08:04+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 278.43,
+    "clocks_sm": 1725,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21396,
+    "temperature_gpu": 68.59,
+    "utilization_gpu": 98
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 278.42,
+    "clocks_sm": 1695,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21396,
+    "temperature_gpu": 63.31,
+    "utilization_gpu": 98
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61399,
+   "available_mib": 43173,
+   "used_mib": 18225
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1797696484,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 300000,
+     "permission": [
+      {
+       "id": "modelperm-a3d76ac761381ccc",
+       "object": "model_permission",
+       "created": 1797696484,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "lengths_pos": [],
+   "lengths": "64000",
+   "reps": 1,
+   "max_tokens": 64,
+   "seed": 519288469,
+   "out": "results/pov/baseneedle300/needle_519288469.json"
+  }
+ }
+}

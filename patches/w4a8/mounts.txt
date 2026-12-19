@@ -1,0 +1,6 @@
+humming.py /usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/quantization/humming.py
+muse_w4a8.py /usr/local/lib/python3.14/dist-packages/muse_w4a8.py
+humming_config.py /usr/local/lib/python3.14/dist-packages/humming/config/config.py
+g2s_loader_b.cuh /usr/local/lib/python3.14/dist-packages/humming/include/humming/memory/g2s_loader/loader_b.cuh
+s2r_loader_b.cuh /usr/local/lib/python3.14/dist-packages/humming/include/humming/memory/s2r_loader/loader_b.cuh
+wmma.cuh /usr/local/lib/python3.14/dist-packages/humming/include/humming/mma/wmma.cuh

@@ -1,0 +1,10 @@
+system prompt 442 tokens; model_limit=262144
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/2: cold ttft=5172ms prefill=3208 tok/s; warm ttft=268ms hits=16384 decode=380.2 tok/s AL=6.918918918918919
+[16k] rep 2/2: cold ttft=5166ms prefill=3211 tok/s; warm ttft=265ms hits=16384 decode=333.6 tok/s AL=6.190476190476191
+[64k] target=65536 user~64819 err=0.40%
+[64k] warmup 1/1 done
+[64k] rep 1/2: cold ttft=22393ms prefill=2922 tok/s; warm ttft=312ms hits=65280 decode=341.1 tok/s AL=6.589743589743589
+[64k] rep 2/2: cold ttft=22429ms prefill=2917 tok/s; warm ttft=313ms hits=65280 decode=340.9 tok/s AL=6.589743589743589
+wrote results/combined/smoke/agent/agent_stream.json

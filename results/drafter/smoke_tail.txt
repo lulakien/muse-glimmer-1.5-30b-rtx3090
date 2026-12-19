@@ -1,0 +1,40 @@
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/responses, Methods: POST
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/completions, Methods: POST
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/messages, Methods: POST
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /generative_scoring, Methods: POST
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/messages/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/responses/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /v1/completions/derender, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /inference/v1/generate, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-19 18:59:23 [launcher.py:199] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     172.17.0.1:59110 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     172.17.0.1:59116 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:59120 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:59136 - "POST /detokenize HTTP/1.1" 200 OK
+(Worker_TP1 pid=193) INFO 12-19 18:59:25 [muse_pov.py:391] [pov] prefill overlap: n=2048 parts=[(0, 640), (640, 1408), (1408, 2048)] copy-engine=True split-attention layers: 39 FlashAttention + 0 FlashInfer of 52
+(Worker_TP0 pid=192) INFO 12-19 18:59:25 [muse_pov.py:391] [pov] prefill overlap: n=2048 parts=[(0, 640), (640, 1408), (1408, 2048)] copy-engine=True split-attention layers: 39 FlashAttention + 0 FlashInfer of 52
+(Worker_TP0 pid=192) WARNING 12-19 18:59:26 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP1 pid=193) WARNING 12-19 18:59:26 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP1 pid=193) WARNING 12-19 18:59:26 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP0 pid=192) WARNING 12-19 18:59:26 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP1 pid=193) WARNING 12-19 18:59:27 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP0 pid=192) WARNING 12-19 18:59:27 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP1 pid=193) WARNING 12-19 18:59:28 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP0 pid=192) WARNING 12-19 18:59:28 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 2048 rows skipped, all PAD
+(Worker_TP1 pid=193) WARNING 12-19 18:59:28 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 1600 rows skipped, all PAD
+(Worker_TP0 pid=192) WARNING 12-19 18:59:28 [speculator.py:327] [draftopt] SKIP_PAD_CHECK ok: 1600 rows skipped, all PAD
+INFO:     172.17.0.1:59148 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37630 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37646 - "GET /metrics HTTP/1.1" 200 OK

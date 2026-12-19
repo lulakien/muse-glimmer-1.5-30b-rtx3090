@@ -1,0 +1,10 @@
+# hostar2: superset of patches/hostll/hostar.py; list AFTER hostll (and hostar_ce) in OVERLAYS (same /hostar/hostar.py).
+# Defaults keep hostll's behaviour exactly; opt-in env switches (see ./env and notes/comms.md):
+#   HOSTAR_PIPE=1|2|11|12  pipelined raw all-reduce (experimental, slower on this box; off)
+#   HOSTAR_PF_BLOCKS>0 + MUSE_HOSTPF=1  per-call-site L2 prefetch of the next GEMM's weights during decode all-reduces
+#     (muse_hostpf.pth imports muse_hostpf_hook at interpreter start; it wraps the model forwards when vLLM imports
+#     the model modules; the model files are not replaced)
+hostar.py /hostar/hostar.py
+muse_hostpf.py /usr/local/lib/python3.14/dist-packages/muse_hostpf.py
+muse_hostpf_hook.py /usr/local/lib/python3.14/dist-packages/muse_hostpf_hook.py
+muse_hostpf.pth /usr/local/lib/python3.14/dist-packages/muse_hostpf.pth

@@ -1,0 +1,5 @@
+1062a1063
+>         # [embed4] pass the quant config so a checkpoint with embed_quantized=true keeps Meta's INT4 embedding
+1065a1067,1068
+>             quant_config=quant_config,
+>             prefix=f"{prefix}.embed_tokens",

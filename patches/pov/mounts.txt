@@ -1,0 +1,11 @@
+# pov: prefill all-reduce overlap for Muse Glimmer (eager prefill >= MUSE_POV_MIN_TOKENS tokens only; decode untouched).
+# List AFTER hostar_ce (and hostll) in OVERLAYS: cear.py replaces hostar_ce's with a superset (async start/finish,
+# 2 * parts host slots). The model file is NOT replaced: muse_pov.pth (site-packages, runs at interpreter start)
+# imports muse_pov_hook, which wraps MuseGlimmerForCausalLM.forward with muse_pov.install() when vLLM imports the
+# model module (only if MUSE_PREFILL_OVERLAP=1). So it composes with any overlay that replaces muse_glimmer.py
+# (e.g. embed4) in either order, and the torch.compile cache/decode graphs are those of that model file.
+# Notes: notes/pov.md. Tests: patches/pov/test_pov_kernels.py (kernels), patches/pov/test_ce_chunk.py (ceAR above the cap).
+cear.py /hostar/cear.py
+muse_pov.py /usr/local/lib/python3.14/dist-packages/muse_pov.py
+muse_pov_hook.py /usr/local/lib/python3.14/dist-packages/muse_pov_hook.py
+muse_pov.pth /usr/local/lib/python3.14/dist-packages/muse_pov.pth

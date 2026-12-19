@@ -1,0 +1,166 @@
+=== decode_ab ===
+warmup...
+prose_c1_greedy {'n': 3, 'decode_tok_s': {'median': 134.38292177300266, 'min': 128.3917300164449, 'max': 140.52241030897153}, 'ttft_s': {'median': 0.12733757199748652, 'min': 0.12165870100216125, 'max': 0.1369690379979147}, 'wall_s': {'median': 3.939975178996974, 'min': 3.7584388079994824, 'max': 4.107719001000078}, 'accept_len': {'median': 2.291479820627803, 'min': 2.201716738197425, 'max': 2.408450704225352}, 'accept_rate': {'median': 0.18449711723254325, 'min': 0.17167381974248927, 'max': 0.2012072434607646}, 'prompt_tokens': {'median': 198, 'min': 198, 'max': 199}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'greedy'}
+prose_c4_greedy {'mode': 'greedy', 'wall_s': 6.632968627000082, 'tokens': 2048, 'aggregate_tok_s': 308.76069451971114, 'decode_tok_s': 84.13025546089872, 'per_stream_decode_tok_s': [83.43, 81.75, 87.29, 84.83], 'ttft_s': 0.38139732499985257, 'accept_len': 2.4884568651275822, 'accept_rate': 0.212636695018226, 'forced_ok': True, 'errors': []}
+prose_c1_sampled {'n': 3, 'decode_tok_s': {'median': 132.18994043074505, 'min': 129.97972993337285, 'max': 150.41854510635952}, 'ttft_s': {'median': 0.12866745400242507, 'min': 0.12555951199828996, 'max': 0.12973244200111367}, 'wall_s': {'median': 3.991609939999762, 'min': 3.527303719001793, 'max': 4.0604424650009605}, 'accept_len': {'median': 2.271111111111111, 'min': 2.2314410480349345, 'max': 2.580808080808081}, 'accept_rate': {'median': 0.18158730158730158, 'min': 0.17592014971927636, 'max': 0.22582972582972582}, 'prompt_tokens': {'median': 199, 'min': 198, 'max': 202}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+prose_c4_sampled {'mode': 'sampled', 'wall_s': 7.266630023001198, 'tokens': 2048, 'aggregate_tok_s': 281.8362836029119, 'decode_tok_s': 76.44211120078351, 'per_stream_decode_tok_s': [80.35, 75.98, 74.23, 76.91], 'ttft_s': 0.3813705190004839, 'accept_len': 2.299441340782123, 'accept_rate': 0.18563447725458898, 'forced_ok': True, 'errors': []}
+code_c1_greedy {'n': 3, 'decode_tok_s': {'median': 265.58526376209056, 'min': 265.4151683223733, 'max': 265.82221790410154}, 'ttft_s': {'median': 0.13119425200056867, 'min': 0.1298166480009968, 'max': 0.13134483200337854}, 'wall_s': {'median': 2.0554910949977057, 'min': 2.0524532470008126, 'max': 2.056884113000706}, 'accept_len': {'median': 4.539823008849558, 'min': 4.539823008849558, 'max': 4.539823008849558}, 'accept_rate': {'median': 0.5056890012642224, 'min': 0.5056890012642224, 'max': 0.5056890012642224}, 'prompt_tokens': {'median': 203, 'min': 202, 'max': 205}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'greedy'}
+code_c4_greedy {'mode': 'greedy', 'wall_s': 4.2152036580009735, 'tokens': 2048, 'aggregate_tok_s': 485.8602729936061, 'decode_tok_s': 152.69089830967775, 'per_stream_decode_tok_s': [167.47, 154.54, 133.48, 150.84], 'ttft_s': 0.3859164525001688, 'accept_len': 4.370762711864407, 'accept_rate': 0.4815375302663438, 'forced_ok': True, 'errors': []}
+code_c1_sampled {'n': 3, 'decode_tok_s': {'median': 278.6923051529432, 'min': 207.3519370717066, 'max': 314.76274878530864}, 'ttft_s': {'median': 0.13148898299914435, 'min': 0.1250093589987955, 'max': 0.1316340429984848}, 'wall_s': {'median': 1.9654791909997584, 'min': 1.755170165997697, 'max': 2.58970827200028}, 'accept_len': {'median': 4.785046728971963, 'min': 3.548611111111111, 'max': 5.4}, 'accept_rate': {'median': 0.540720961281709, 'min': 0.36408730158730157, 'max': 0.6285714285714286}, 'prompt_tokens': {'median': 205, 'min': 203, 'max': 205}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+code_c4_sampled {'mode': 'sampled', 'wall_s': 3.9761293360024865, 'tokens': 2048, 'aggregate_tok_s': 515.0737883338107, 'decode_tok_s': 152.57632614085423, 'per_stream_decode_tok_s': [163.0, 154.45, 150.7, 142.46], 'ttft_s': 0.388309471998582, 'accept_len': 4.496717724288841, 'accept_rate': 0.4995311034698343, 'forced_ok': True, 'errors': []}
+wrote /home/eren/ai/muse-glimmer-3090/results/general_r1/decode_ab.json
+=== agent_stream ===
+system prompt 442 tokens; model_limit=262144
+[short] target=2048 user~1595 err=0.31%
+[short] warmup 1/1 done
+[short] rep 1/3: cold ttft=915ms prefill=2405 tok/s; warm ttft=242ms hits=2048 decode=357.4 tok/s AL=6.972972972972973
+[short] rep 2/3: cold ttft=917ms prefill=2400 tok/s; warm ttft=240ms hits=2048 decode=338.8 tok/s AL=6.666666666666667
+[short] rep 3/3: cold ttft=915ms prefill=2405 tok/s; warm ttft=240ms hits=2048 decode=338.4 tok/s AL=6.666666666666667
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/3: cold ttft=6745ms prefill=2460 tok/s; warm ttft=276ms hits=16384 decode=227.6 tok/s AL=5.553191489361702
+[16k] rep 2/3: cold ttft=6748ms prefill=2458 tok/s; warm ttft=275ms hits=16384 decode=232.6 tok/s AL=5.6521739130434785
+[16k] rep 3/3: cold ttft=6753ms prefill=2456 tok/s; warm ttft=271ms hits=16384 decode=227.5 tok/s AL=5.468085106382978
+[64k] target=65536 user~64819 err=0.40%
+[64k] warmup 1/1 done
+[64k] rep 1/2: cold ttft=28650ms prefill=2284 tok/s; warm ttft=360ms hits=65280 decode=150.2 tok/s AL=5.954545454545454
+[64k] rep 2/2: cold ttft=28625ms prefill=2286 tok/s; warm ttft=359ms hits=65280 decode=131.9 tok/s AL=5.18
+[131k] target=131072 user~130268 err=0.26%
+[131k] warmup 1/1 done
+[131k] rep 1/1: cold ttft=62981ms prefill=2078 tok/s; warm ttft=449ms hits=130816 decode=101.4 tok/s AL=6.023255813953488
+[262k] target=262144 user~262557 err=0.44%
+Traceback (most recent call last):
+  File "/home/eren/ai/muse-glimmer-3090/bench/agent_stream.py", line 306, in <module>
+    main()
+    ~~~~^^
+  File "/home/eren/ai/muse-glimmer-3090/bench/agent_stream.py", line 261, in main
+    run, res = measure(msgs, args)
+               ~~~~~~~^^^^^^^^^^^^
+  File "/home/eren/ai/muse-glimmer-3090/bench/agent_stream.py", line 165, in measure
+    res = C.stream_chat(
+        messages, max_tokens=args.max_tokens, min_tokens=args.max_tokens,
+        ignore_eos=True, thinking=False, timeout=7200, **common)
+  File "/home/eren/ai/muse-glimmer-3090/bench/common.py", line 272, in stream_chat
+    t_sent, events = _sse_events("/v1/chat/completions", body, "chat", timeout=timeout, base=base)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eren/ai/muse-glimmer-3090/bench/common.py", line 160, in _sse_events
+    raise RuntimeError(f"POST {path} -> HTTP {resp.status}: {detail}")
+RuntimeError: POST /v1/chat/completions -> HTTP 400: {"error":{"message":"This model's maximum context length is 262144 tokens. However, your prompt contains at least 262145 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=262145)","type":"BadRequestError","param":"input_tokens","code":400}}
+=== toolcall_parity ===
+weather thinking=False: ok=True checks={'one_call_each': True, 'name_identical': True, 'arguments_identical': True, 'arguments_valid_json': True, 'nonstream_finish_tool_calls': True, 'stream_finish_tool_calls': True, 'no_tool_text_in_content': True}
+shell thinking=False: ok=True checks={'one_call_each': True, 'name_identical': True, 'arguments_identical': True, 'arguments_valid_json': True, 'nonstream_finish_tool_calls': True, 'stream_finish_tool_calls': True, 'no_tool_text_in_content': True}
+weather thinking=True: ok=True checks={'one_call_each': True, 'name_identical': True, 'arguments_identical': True, 'arguments_valid_json': True, 'nonstream_finish_tool_calls': True, 'stream_finish_tool_calls': True, 'no_tool_text_in_content': True}
+{"weather": true, "shell": true, "weather_think": true} -> PASS
+=== needle ===
+target=16000 built=15961 err=0.24% limit=262144
+  rep 1: recall=3/3 prompt=16112 ttft=6.532018563000747 total=7.037366247997852 hits=0
+target=64000 built=64179 err=0.28% limit=262144
+  rep 1: recall=3/3 prompt=64330 ttft=28.114863116999913 total=29.288248264001595 hits=0
+target=128000 built=127594 err=0.32% limit=262144
+  rep 1: recall=3/3 prompt=127745 ttft=61.291306139999506 total=62.43156816800183 hits=0
+target=250000 built=249344 err=0.26% limit=262144
+  rep 1: recall=3/3 prompt=249495 ttft=140.60984230699978 total=143.20245855900066 hits=0
+wrote /home/eren/ai/muse-glimmer-3090/results/general_r1/needle.json
+=== greedy_record ===
+merge_lists: 256 tokens forced=True
+lru_cache: 256 tokens forced=True
+pipe_problem: 256 tokens forced=True
+lighthouse: 256 tokens forced=True
+order_json: 256 tokens forced=True
+weather_call: 256 tokens forced=True
+top_customers: 256 tokens forced=True
+tcp_explain: 256 tokens forced=True
+wrote baseline /home/eren/ai/muse-glimmer-3090/results/greedy_ref_baseline.json
+=== nll ===
+prose: tokens=168 nll=1.3842 ppl=3.992
+code: tokens=179 nll=0.2365 ppl=1.267
+math: tokens=192 nll=0.5585 ppl=1.748
+news: tokens=92 nll=1.6022 ppl=4.964
+json: tokens=141 nll=0.9604 ppl=2.613
+spanish: tokens=68 nll=1.8440 ppl=6.322
+overall: tokens=840 mean_nll=0.9409 ppl=2.562 (recipe published 0.979)
+wrote /home/eren/ai/muse-glimmer-3090/results/general_r1/nll.json
+=== summary ===
+wrote /home/eren/ai/muse-glimmer-3090/results/general_r1/summary.md
+# Bench summary: general_r1
+
+Generated: 2026-12-19T17:35:36+03:00
+
+Aggregate tok/s (c4 batch wall) and single-stream decode tok/s use different denominators; do not compare them directly.
+
+| metric | value |
+|---|---|
+| `decode.prose_c1_greedy.decode_tok_s` | 134.4 |
+| `decode.prose_c1_greedy.ttft_s` | 0.1273 |
+| `decode.prose_c1_greedy.accept_len` | 2.291 |
+| `decode.prose_c1_greedy.forced_ok` | yes |
+| `decode.prose_c4_greedy.decode_tok_s` | 84.130 |
+| `decode.prose_c4_greedy.aggregate_tok_s` | 308.8 |
+| `decode.prose_c4_greedy.ttft_s` | 0.3814 |
+| `decode.prose_c4_greedy.accept_len` | 2.488 |
+| `decode.prose_c4_greedy.forced_ok` | yes |
+| `decode.prose_c1_sampled.decode_tok_s` | 132.2 |
+| `decode.prose_c1_sampled.ttft_s` | 0.1287 |
+| `decode.prose_c1_sampled.accept_len` | 2.271 |
+| `decode.prose_c1_sampled.forced_ok` | yes |
+| `decode.prose_c4_sampled.decode_tok_s` | 76.442 |
+| `decode.prose_c4_sampled.aggregate_tok_s` | 281.8 |
+| `decode.prose_c4_sampled.ttft_s` | 0.3814 |
+| `decode.prose_c4_sampled.accept_len` | 2.299 |
+| `decode.prose_c4_sampled.forced_ok` | yes |
+| `decode.code_c1_greedy.decode_tok_s` | 265.6 |
+| `decode.code_c1_greedy.ttft_s` | 0.1312 |
+| `decode.code_c1_greedy.accept_len` | 4.540 |
+| `decode.code_c1_greedy.forced_ok` | yes |
+| `decode.code_c4_greedy.decode_tok_s` | 152.7 |
+| `decode.code_c4_greedy.aggregate_tok_s` | 485.9 |
+| `decode.code_c4_greedy.ttft_s` | 0.3859 |
+| `decode.code_c4_greedy.accept_len` | 4.371 |
+| `decode.code_c4_greedy.forced_ok` | yes |
+| `decode.code_c1_sampled.decode_tok_s` | 278.7 |
+| `decode.code_c1_sampled.ttft_s` | 0.1315 |
+| `decode.code_c1_sampled.accept_len` | 4.785 |
+| `decode.code_c1_sampled.forced_ok` | yes |
+| `decode.code_c4_sampled.decode_tok_s` | 152.6 |
+| `decode.code_c4_sampled.aggregate_tok_s` | 515.1 |
+| `decode.code_c4_sampled.ttft_s` | 0.3883 |
+| `decode.code_c4_sampled.accept_len` | 4.497 |
+| `decode.code_c4_sampled.forced_ok` | yes |
+| `toolcall.ok` | yes |
+| `toolcall.weather.ok` | yes |
+| `toolcall.shell.ok` | yes |
+| `toolcall.weather_think.ok` | yes |
+| `needle.16000.recall_k` | 3 |
+| `needle.16000.ttft_s` | 6.532 |
+| `needle.16000.total_s` | 7.037 |
+| `needle.16000.prompt_tokens` | 16112 |
+| `needle.64000.recall_k` | 3 |
+| `needle.64000.ttft_s` | 28.115 |
+| `needle.64000.total_s` | 29.288 |
+| `needle.64000.prompt_tokens` | 64330 |
+| `needle.128000.recall_k` | 3 |
+| `needle.128000.ttft_s` | 61.291 |
+| `needle.128000.total_s` | 62.432 |
+| `needle.128000.prompt_tokens` | 127745 |
+| `needle.250000.recall_k` | 3 |
+| `needle.250000.ttft_s` | 140.6 |
+| `needle.250000.total_s` | 143.2 |
+| `needle.250000.prompt_tokens` | 249495 |
+| `nll.mean_nll` | 0.9409 |
+| `nll.ppl` | 2.562 |
+| `nll.tokens` | 840 |
+| `nll.prose.nll` | 1.384 |
+| `nll.code.nll` | 0.2365 |
+| `nll.math.nll` | 0.5585 |
+| `nll.news.nll` | 1.602 |
+| `nll.json.nll` | 0.9604 |
+| `nll.spanish.nll` | 1.844 |
+| `greedy.baseline_prompts` | 8 |
+| `greedy.baseline_n` | 256 |
+| `gpu0.peak_mem_mib` | 21,516.0 |
+| `gpu0.peak_power_w` | 279.7 |
+| `gpu0.peak_temp_c` | 72.470 |
+| `gpu1.peak_mem_mib` | 21,516.0 |
+| `gpu1.peak_power_w` | 279.9 |
+| `gpu1.peak_temp_c` | 67.910 |
+| `host.peak_ram_mib` | 18893 |

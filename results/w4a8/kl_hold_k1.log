@@ -1,0 +1,84 @@
+=== BF16 reference OFF=3,1 23:23:33
+[23:23:33] MemAvailable 50 GiB; GPU 1 MiB 1 MiB 
+  boot failed; root cause candidates:
+  | 7:(APIServer pid=1) INFO 12-19 20:23:38 [startup.py:96] non-default args: {'model_tag': '/models/model', 'enable_auto_tool_choice': True, 'tool_call_parser': 'muse_glimmer', 'enable_prompt_tokens_details': True, 'enable_scale_out': True, 'm
+  | 61:(Worker_TP1 pid=190) INFO 12-19 20:24:17 [model_runner.py:462] Model loading took 18.62 GiB memory and 24.016110 seconds
+  | 62:(Worker_TP0 pid=189) INFO 12-19 20:24:17 [model_runner.py:462] Model loading took 18.62 GiB memory and 24.018483 seconds
+  | 64:(Worker_TP0 pid=189) INFO 12-19 20:24:17 [prefetch.py:381] [PrefetchOffloader] Initialized 17 modules. Total GPU memory saved: 8.2275 GB, Static buffer pool: 0.4840 GB (group_size=3, num_in_group=1, prefetch_step=1, mode=cpu)
+  | 68:(Worker_TP0 pid=189) INFO 12-19 20:24:20 [gpu_worker.py:862] Available KV cache memory: 2.05 GiB
+  | 71:(Worker_TP0 pid=189) INFO 12-19 20:24:25 [gpu_worker.py:1233] Free memory on device (23.13/23.58 GiB) on startup. Desired GPU memory utilization is (0.92, 21.69 GiB). Actual usage is 19.11 GiB for consumed memory (weights + non-torch), 0
+  | 72:(Worker_TP1 pid=190) INFO 12-19 20:24:25 [gpu_worker.py:1233] Free memory on device (23.13/23.58 GiB) on startup. Desired GPU memory utilization is (0.92, 21.69 GiB). Actual usage is 19.11 GiB for consumed memory (weights + non-torch), 0
+  | 120:    _check_enough_kv_cache_memory(
+=== BF16 reference OFF=2,1 23:24:40
+[23:24:40] MemAvailable 51 GiB; GPU 1 MiB 1 MiB 
+  (Worker pid=154) INFO 12-19 20:24:57 [base.py:139] Offloader set to PrefetchOffloader
+  (Worker_TP1 pid=155) INFO 12-19 20:25:22 [model_runner.py:462] Model loading took 14.54 GiB memory and 25.236007 seconds
+  (Worker_TP0 pid=154) INFO 12-19 20:25:22 [model_runner.py:462] Model loading took 14.54 GiB memory and 25.271816 seconds
+  (Worker_TP0 pid=154) INFO 12-19 20:25:24 [prefetch.py:381] [PrefetchOffloader] Initialized 26 modules. Total GPU memory saved: 12.5832 GB, Static buffer pool: 0.4840 GB (group_size=2, num_in_group=1, prefetch_step=1, mode=cpu)
+  (EngineCore pid=105) INFO 12-19 20:25:40 [kv_cache_utils.py:1218] GPU KV cache size: 157,499 tokens, Maximum concurrency for 16,384 tokens per request: 9.61x
+  record rc=0 recorded 125 docs, 293824 rows, K=64 in 304s -> data/quality/ref_bf16.npz
+[23:30:54] MemAvailable 1 GiB; GPU 21874 MiB 21874 MiB 
+=== k1_base [general] (VLLM_EXTRA=--enable-scale-out MAXLEN=300000 OVERLAYS=hostar_ce,hostll,lmhead4,embed4,pov,gqa_attn,draftopt) modes='kl' 23:30:57
+booted 23:32:03
+GPU KV cache size: 1,502,453 tokens
+Model loading took 8.05 GiB memory and 6.305649 seconds
+Model loading took 8.05 GiB memory and 6.307299 seconds
+0, 21130 MiB, 1740 MHz 1, 21130 MiB, 1740 MHz 
+
+### sys  (48008 tokens, reference mass in top-K support 0.9230)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref |
+|---|---|---|---|---|---|
+| w4a8_k1_base | 367.17 [333.75, 394.07] | 0.8993 [0.8729, 0.9262] | 75.53 [74.72, 76.48] | 4.1916 | 4.4166 |
+done 23:34:09
+=== k1_w4a8 [general] (VLLM_EXTRA=--enable-scale-out MAXLEN=300000 OVERLAYS=hostar_ce,hostll,lmhead4,embed4,pov,gqa_attn,draftopt,w4a8) modes='kl stats' 23:34:09
+booted 23:34:59
+GPU KV cache size: 1,463,197 tokens
+Model loading took 8.07 GiB memory and 3.103951 seconds
+Model loading took 8.07 GiB memory and 3.105102 seconds
+[w4a8] INT8-activation prefill enabled (min rows 512, zero point int), first layer model.layers.0.self_attn.qkv_proj [2304x6656]
+[w4a8] INT8 GEMM calls 1, rows 640 (this call 640 rows, 2304x6656)
+0, 21186 MiB, 1740 MHz 1, 21186 MiB, 1740 MHz 
+
+### sys  (48008 tokens, reference mass in top-K support 0.9230)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref |
+|---|---|---|---|---|---|
+| w4a8_k1_w4a8 | 397.71 [358.71, 430.85] | 0.9411 [0.9076, 0.9748] | 74.12 [73.08, 75.32] | 4.1815 | 4.4166 |
+(Worker_TP1 pid=155) INFO 12-19 20:34:47 [muse_pov.py:391] [pov] prefill overlap: n=2048 parts=[(0, 640), (640, 1408), (1408, 2048)] copy-engine=True split-attention layers: 0 FlashAttention + 0 FlashInfer of 52
+(Worker_TP1 pid=155) INFO 12-19 20:34:47 [humming.py:1013] [w4a8] INT8 GEMM calls 1, rows 640 (this call 640 rows, 2304x6656)
+(Worker_TP0 pid=154) INFO 12-19 20:34:47 [humming.py:1013] [w4a8] INT8 GEMM calls 1, rows 640 (this call 640 rows, 2304x6656)
+(Worker_TP0 pid=154) INFO 12-19 20:35:00 [muse_pov.py:391] [pov] prefill overlap: n=2030 parts=[(0, 640), (640, 1408), (1408, 2030)] copy-engine=True split-attention layers: 39 FlashAttention + 0 FlashInfer of 52
+(Worker_TP1 pid=155) INFO 12-19 20:35:00 [muse_pov.py:391] [pov] prefill overlap: n=2030 parts=[(0, 640), (640, 1408), (1408, 2030)] copy-engine=True split-attention layers: 39 FlashAttention + 0 FlashInfer of 52
+done 23:37:34
+| w4a8_k1_base | 365.86 [312.78, 412.60] | 0.6964 [0.6269, 0.7592] | 80.83 [79.20, 82.50] | 2.4617 | 2.5351 | (base) | | |
+| w4a8_k1_w4a8 | 382.17 [328.02, 429.42] | 0.7219 [0.6510, 0.7843] | 80.03 [78.43, 81.70] | 2.4416 | 2.5351 | 16.304 [12.911, 19.146] | -0.80 [-0.92, -0.65] | -20.05 [-26.28, -12.91] |
+
+### prose  (60501 tokens, reference mass in top-K support 0.9721)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref | ΔKL vs w4a8_k1_base x1e3 | Δtop-1 pp | ΔNLL x1e3 |
+|---|---|---|---|---|---|---|---|---|
+| w4a8_k1_base | 55.08 [48.17, 62.00] | 0.2196 [0.1994, 0.2428] | 91.97 [91.24, 92.69] | 1.4052 | 1.4625 | (base) | | |
+| w4a8_k1_w4a8 | 62.10 [53.54, 70.44] | 0.2325 [0.2116, 0.2553] | 91.35 [90.48, 92.20] | 1.4098 | 1.4625 | 7.017 [4.708, 9.147] | -0.62 [-0.83, -0.41] | 4.56 [2.03, 7.34] |
+
+### gen  (98346 tokens, reference mass in top-K support 0.9971)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref | ΔKL vs w4a8_k1_base x1e3 | Δtop-1 pp | ΔNLL x1e3 |
+|---|---|---|---|---|---|---|---|---|
+| w4a8_k1_base | 33.42 [28.99, 38.32] | 0.1052 [0.0934, 0.1173] | 94.56 [93.93, 95.17] | 0.3989 | 0.4304 | (base) | | |
+| w4a8_k1_w4a8 | 40.47 [34.75, 46.60] | 0.1149 [0.1019, 0.1279] | 93.98 [93.25, 94.71] | 0.4103 | 0.4304 | 7.058 [5.491, 8.443] | -0.57 [-0.71, -0.42] | 11.46 [9.50, 13.28] |
+
+### ctx  (147470 tokens, reference mass in top-K support 0.9453)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref | ΔKL vs w4a8_k1_base x1e3 | Δtop-1 pp | ΔNLL x1e3 |
+|---|---|---|---|---|---|---|---|---|
+| w4a8_k1_base | 248.45 [168.84, 324.41] | 0.4720 [0.3547, 0.5827] | 86.52 [83.78, 89.38] | 1.7856 | 1.7888 | (base) | | |
+| w4a8_k1_w4a8 | 258.27 [178.02, 334.79] | 0.4919 [0.3727, 0.6053] | 85.86 [83.11, 88.73] | 1.7695 | 1.7888 | 9.820 [7.654, 12.108] | -0.66 [-0.77, -0.55] | -16.13 [-25.47, -6.66] |
+
+### sys  (48008 tokens, reference mass in top-K support 0.9230)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref | ΔKL vs w4a8_k1_base x1e3 | Δtop-1 pp | ΔNLL x1e3 |
+|---|---|---|---|---|---|---|---|---|
+| w4a8_k1_base | 367.17 [333.75, 394.07] | 0.8993 [0.8729, 0.9262] | 75.53 [74.72, 76.48] | 4.1916 | 4.4166 | (base) | | |
+| w4a8_k1_w4a8 | 397.71 [358.71, 430.85] | 0.9411 [0.9076, 0.9748] | 74.12 [73.08, 75.32] | 4.1815 | 4.4166 | 30.540 [22.841, 37.648] | -1.41 [-1.74, -1.08] | -10.12 [-17.79, -3.05] |
+KL_HOLD_DONE 23:37:34

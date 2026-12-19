@@ -1,0 +1,7 @@
+label: onegpu_r1b
+date: 2026-12-19T19:59:42+03:00
+base: http://127.0.0.1:8031
+model: muse-glimmer-1.5-30b (default)
+contexts: short,16k,64k,131k
+needles: 16000,64000,120000
+decode_tokens: 512

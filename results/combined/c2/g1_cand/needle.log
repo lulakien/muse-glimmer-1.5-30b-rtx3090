@@ -1,0 +1,5 @@
+target=16000 built=16031 err=0.19% limit=196608
+  rep 1: recall=3/3 prompt=16182 ttft=8.783051701000659 total=9.323421282002528 hits=0
+target=64000 built=63923 err=0.12% limit=196608
+  rep 1: recall=3/3 prompt=64074 ttft=38.195090234003146 total=38.90920370999811 hits=0
+wrote results/combined/c2/g1_cand/needle.json

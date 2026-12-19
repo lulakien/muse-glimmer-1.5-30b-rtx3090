@@ -1,0 +1,7 @@
+# lgreedy: greedy target sampling from per-rank local maxima instead of the full-vocab logits all-gather.
+# Opt-in (MUSE_LOCAL_GREEDY=1 in ./env, A/B with EXTRA_ENV=-e,MUSE_LOCAL_GREEDY=0 on the same mounts). No stock file is
+# replaced: muse_lgreedy.pth (site-packages, runs at interpreter start) imports muse_lgreedy_hook, which wraps
+# GPUModelRunner.sample when vLLM imports vllm.v1.worker.gpu.model_runner. Notes: notes/comms.md.
+muse_lgreedy.py /usr/local/lib/python3.14/dist-packages/muse_lgreedy.py
+muse_lgreedy_hook.py /usr/local/lib/python3.14/dist-packages/muse_lgreedy_hook.py
+muse_lgreedy.pth /usr/local/lib/python3.14/dist-packages/muse_lgreedy.pth

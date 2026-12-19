@@ -1,0 +1,18 @@
+=== gqa_nodraft (-e,MUSE_GQA_KINDS=swa,full) 22:30:48
+  BOOT FAILED
+=== draftopt_off (-e,MUSE_DRAFT_VOCAB=,-e,MUSE_DRAFT_CTXKV=0,-e,MUSE_DRAFT_FC_TP=0,-e,MUSE_DRAFT_SKIP_PAD=0) 22:30:54
+  [16k] rep 1/3: cold ttft=5211ms prefill=3183 tok/s; warm ttft=266ms hits=16384 decode=330.6 tok/s AL=5.586956521739131
+  [16k] rep 2/3: cold ttft=5196ms prefill=3193 tok/s; warm ttft=264ms hits=16384 decode=346.1 tok/s AL=5.795454545454546
+  [16k] rep 3/3: cold ttft=5189ms prefill=3197 tok/s; warm ttft=264ms hits=16384 decode=330.3 tok/s AL=5.586956521739131
+  greedy: {"tokens_compared": 2048, "exact_match_rate": 0.572265625, "mean_abs_dlogprob": 0.2314965509176865, "identical_prompts": 2, "prompts": 8}
+=== gqa_off (-e,MUSE_GQA_ATTN=0) 22:32:14
+  [16k] rep 1/3: cold ttft=5172ms prefill=3207 tok/s; warm ttft=265ms hits=16384 decode=212.0 tok/s AL=3.923076923076923
+  [16k] rep 2/3: cold ttft=5181ms prefill=3202 tok/s; warm ttft=265ms hits=16384 decode=218.6 tok/s AL=4.079365079365079
+  [16k] rep 3/3: cold ttft=5195ms prefill=3193 tok/s; warm ttft=263ms hits=16384 decode=214.6 tok/s AL=4.015625
+  greedy: {"tokens_compared": 2048, "exact_match_rate": 0.57568359375, "mean_abs_dlogprob": 0.22292359755695634, "identical_prompts": 2, "prompts": 8}
+=== finosync_off (-e,MUSE_FI_NOSYNC=0) 22:33:38
+  [16k] rep 1/3: cold ttft=5188ms prefill=3198 tok/s; warm ttft=264ms hits=16384 decode=239.1 tok/s AL=4.078125
+  [16k] rep 2/3: cold ttft=5203ms prefill=3188 tok/s; warm ttft=263ms hits=16384 decode=235.5 tok/s AL=3.923076923076923
+  [16k] rep 3/3: cold ttft=5202ms prefill=3189 tok/s; warm ttft=265ms hits=16384 decode=239.1 tok/s AL=4.078125
+  greedy: {"tokens_compared": 2048, "exact_match_rate": 1.0, "mean_abs_dlogprob": 0.0006397902740411972, "identical_prompts": 8, "prompts": 8}
+ALL_DONE 22:35:00

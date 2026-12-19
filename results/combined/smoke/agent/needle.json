@@ -1,0 +1,129 @@
+{
+ "seed": 587182227,
+ "model_limit": 262144,
+ "lengths": {
+  "64000": {
+   "effective_target": 64000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 254276,
+   "positions_chars": [
+    25427,
+    127138,
+    228848
+   ],
+   "tokens": 64059,
+   "target": 64000,
+   "error_frac": 0.000921875,
+   "codes": {
+    "ALPHA": "indigo-puma-3199",
+    "BRAVO": "scarlet-marten-9404",
+    "CHARLIE": "olive-gecko-7124"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 64210,
+     "ttft_s": 22.122604575000878,
+     "wall_s": 22.63234656900022,
+     "decode_tok_s": 296.4162081042923,
+     "finish_reason": "stop",
+     "completion_tokens": 152,
+     "recall": 3,
+     "recall_str": "3/3",
+     "found": [
+      "ALPHA",
+      "BRAVO",
+      "CHARLIE"
+     ],
+     "prefix_hits": 0,
+     "answer": "ALPHA: indigo-puma-3199\nBRAVO: scarlet-marten-9404\nCHARLIE: olive-gecko-7124",
+     "codes": {
+      "ALPHA": "indigo-puma-3199",
+      "BRAVO": "scarlet-marten-9404",
+      "CHARLIE": "olive-gecko-7124"
+     }
+    }
+   ],
+   "recall_best": 3,
+   "recall_mean": 3.0
+  }
+ },
+ "meta": {
+  "timestamp": "2026-12-19T23:20:23+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 279.32,
+    "clocks_sm": 1590,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21882,
+    "temperature_gpu": 70.06,
+    "utilization_gpu": 99
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 278.64,
+    "clocks_sm": 1500,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21882,
+    "temperature_gpu": 66.56,
+    "utilization_gpu": 99
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61399,
+   "available_mib": 41296,
+   "used_mib": 20103
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1797711623,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 262144,
+     "permission": [
+      {
+       "id": "modelperm-a45dd97dcb367a84",
+       "object": "model_permission",
+       "created": 1797711623,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "lengths_pos": [],
+   "lengths": "64000",
+   "reps": 1,
+   "max_tokens": 1024,
+   "seed": null,
+   "out": "results/combined/smoke/agent/needle.json"
+  }
+ }
+}

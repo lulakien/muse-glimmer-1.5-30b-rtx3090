@@ -1,0 +1,81 @@
+{
+ "tokens": 20232,
+ "mean_abs_dlogprob": 0.0020349384798088823,
+ "p99_abs_dlogprob": 0.032216548919677734,
+ "top1_agreement": 0.9989126136812969,
+ "nll_ref": 0.21161160133711476,
+ "nll_new": 0.21194847136883693,
+ "meta": {
+  "timestamp": "2026-12-19T22:00:48+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 251.07,
+    "clocks_sm": 1950,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 23080,
+    "temperature_gpu": 62.69,
+    "utilization_gpu": 0
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 252.66,
+    "clocks_sm": 1920,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 23080,
+    "temperature_gpu": 57.59,
+    "utilization_gpu": 0
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61399,
+   "available_mib": 41484,
+   "used_mib": 19915
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1797706848,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 262144,
+     "permission": [
+      {
+       "id": "modelperm-b8ccb7d2cff0b395",
+       "object": "model_permission",
+       "created": 1797706848,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "mode": "compare",
+   "ref": "results/pov/lp0/lplong80000.json",
+   "out": "results/pov/r2/fin_lmh4/lplong80000_cmp.json",
+   "long": 80000
+  }
+ }
+}

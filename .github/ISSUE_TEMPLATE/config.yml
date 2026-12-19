@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Model questions (not about this recipe)
+    url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/discussions
+    about: Questions about the model itself go to its Hugging Face page.

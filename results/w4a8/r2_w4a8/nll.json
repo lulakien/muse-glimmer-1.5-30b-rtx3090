@@ -1,0 +1,108 @@
+{
+ "texts": {
+  "prose": {
+   "tokens": 168,
+   "nll": 1.3841362055923236,
+   "ppl": 3.9913766864626408
+  },
+  "code": {
+   "tokens": 179,
+   "nll": 0.2365474229250624,
+   "ppl": 1.2668676327644184
+  },
+  "math": {
+   "tokens": 192,
+   "nll": 0.5582347900338315,
+   "ppl": 1.7475849216650992
+  },
+  "news": {
+   "tokens": 92,
+   "nll": 1.6026499554467908,
+   "ppl": 4.966175145768346
+  },
+  "json": {
+   "tokens": 141,
+   "nll": 0.9605173840079408,
+   "ppl": 2.6130480730299226
+  },
+  "spanish": {
+   "tokens": 68,
+   "nll": 1.8435940336321972,
+   "ppl": 6.319208946502991
+  }
+ },
+ "tokens": 840,
+ "mean_nll": 0.9408322526938167,
+ "ppl": 2.5621128565853843,
+ "reference_published_mean_nll": 0.979,
+ "meta": {
+  "timestamp": "2026-12-19T23:44:52+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 273.42,
+    "clocks_sm": 1740,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 22266,
+    "temperature_gpu": 72.59,
+    "utilization_gpu": 92
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 273.02,
+    "clocks_sm": 1710,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 22266,
+    "temperature_gpu": 67.22,
+    "utilization_gpu": 91
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61399,
+   "available_mib": 40926,
+   "used_mib": 20472
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1797713092,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 300000,
+     "permission": [
+      {
+       "id": "modelperm-ad460c8d52c85dda",
+       "object": "model_permission",
+       "created": 1797713092,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "out": "results/w4a8/r2_w4a8/nll.json"
+  }
+ }
+}

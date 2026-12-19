@@ -1,0 +1,12 @@
+# [draftopt] defaults proposed for the combined run (drafter only; target outputs unchanged by construction).
+# Validated 2026-12-19 in results/combined/b2: CTXKV+FC_TP+SKIP_PAD keep greedy 8/8 identical and AL; ~0.2 ms/step.
+# A/B with the same mounts: EXTRA_ENV=-e,MUSE_DRAFT_VOCAB= (off) etc. (EXTRA_ENV is applied after this file).
+# MUSE_DRAFT_VOCAB is OFF: in the combined test (results/combined/b2) it cut the long-context acceptance length
+# from ~5.6 to ~4.0 (the drafter can no longer propose rare identifiers copied from the context), net -25% decode.
+# MUSE_DRAFT_VOCAB=/draftopt/draft_vocab_order.npy
+# MUSE_DRAFT_VOCAB_K=65536
+MUSE_DRAFT_CTXKV=1
+MUSE_DRAFT_FC_TP=1
+MUSE_DRAFT_SKIP_PAD=1
+# opt-in only (not default): MUSE_DRAFT_KPROJ=int8g256 (AL unmeasured, proj rel err 6.6e-3),
+# MUSE_DRAFT_TAIL=1 (scheduler hook: changes prefix-hit lengths for divergent prefixes, see notes/drafter.md)

@@ -1,0 +1,4 @@
+ctx4096: prompt=4221 out=256
+ctx16384: prompt=16440 out=256
+ctx4096 {"first_divergence": null, "n": 256, "pre_div_mean_abs_dlp": 0.0003065770417496061, "pre_div_max_abs_dlp": 0.015625, "ref_lp_at_div": null, "new_lp_at_div": null, "ref_tok": null, "new_tok": null}
+ctx16384 {"first_divergence": null, "n": 256, "pre_div_mean_abs_dlp": 0.0002502127571903934, "pre_div_max_abs_dlp": 0.015625, "ref_lp_at_div": null, "new_lp_at_div": null, "ref_tok": null, "new_tok": null}

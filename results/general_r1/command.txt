@@ -1,0 +1,7 @@
+label: general_r1
+date: 2026-12-19T17:25:32+03:00
+base: http://127.0.0.1:8030 (default)
+model: muse-glimmer-1.5-30b (default)
+contexts: short,16k,64k,131k,262k
+needles: 16000,64000,128000,250000
+decode_tokens: 512

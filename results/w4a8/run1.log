@@ -1,0 +1,79 @@
+== fp16 act, fp zp: weight (32, 256) flat=False ldmatrix=False
+  int4 vec 0: (0,0) (0,8) (8,0) (8,8) (0,1) (0,9) (8,1) (8,9) (16,0) (16,8) (24,0) (24,8) (16,1) (16,9) (24,1) (24,9) (32,0) (32,8) (40,0) (40,8) (32,1) (32,9) (40,1) (40,9) (48,0) (48,8) (56,0) (56,8) (48,1) (48,9) (56,1) (56,9)
+  int4 vec 1: (0,2) (0,10) (8,2) (8,10) (0,3) (0,11) (8,3) (8,11) (16,2) (16,10) (24,2) (24,10) (16,3) (16,11) (24,3) (24,11) (32,2) (32,10) (40,2) (40,10) (32,3) (32,11) (40,3) (40,11) (48,2) (48,10) (56,2) (56,10) (48,3) (48,11) (56,3) (56,11)
+  int4 vec 2: (0,4) (0,12) (8,4) (8,12) (0,5) (0,13) (8,5) (8,13) (16,4) (16,12) (24,4) (24,12) (16,5) (16,13) (24,5) (24,13) (32,4) (32,12) (40,4) (40,12) (32,5) (32,13) (40,5) (40,13) (48,4) (48,12) (56,4) (56,12) (48,5) (48,13) (56,5) (56,13)
+  int4 vec 3: (0,6) (0,14) (8,6) (8,14) (0,7) (0,15) (8,7) (8,15) (16,6) (16,14) (24,6) (24,14) (16,7) (16,15) (24,7) (24,15) (32,6) (32,14) (40,6) (40,14) (32,7) (32,15) (40,7) (40,15) (48,6) (48,14) (56,6) (56,14) (48,7) (48,15) (56,7) (56,15)
+  int4 vec 4: (1,0) (1,8) (9,0) (9,8) (1,1) (1,9) (9,1) (9,9) (17,0) (17,8) (25,0) (25,8) (17,1) (17,9) (25,1) (25,9) (33,0) (33,8) (41,0) (41,8) (33,1) (33,9) (41,1) (41,9) (49,0) (49,8) (57,0) (57,8) (49,1) (49,9) (57,1) (57,9)
+  int4 vec 5: (1,2) (1,10) (9,2) (9,10) (1,3) (1,11) (9,3) (9,11) (17,2) (17,10) (25,2) (25,10) (17,3) (17,11) (25,3) (25,11) (33,2) (33,10) (41,2) (41,10) (33,3) (33,11) (41,3) (41,11) (49,2) (49,10) (57,2) (57,10) (49,3) (49,11) (57,3) (57,11)
+== int8 act, int zp: weight (16, 512) flat=False ldmatrix=False
+  int4 vec 0: (0,0) (0,16) (0,1) (0,17) (0,2) (0,18) (0,3) (0,19) (8,0) (8,16) (8,1) (8,17) (8,2) (8,18) (8,3) (8,19) (16,0) (16,16) (16,1) (16,17) (16,2) (16,18) (16,3) (16,19) (24,0) (24,16) (24,1) (24,17) (24,2) (24,18) (24,3) (24,19)
+  int4 vec 1: (0,4) (0,20) (0,5) (0,21) (0,6) (0,22) (0,7) (0,23) (8,4) (8,20) (8,5) (8,21) (8,6) (8,22) (8,7) (8,23) (16,4) (16,20) (16,5) (16,21) (16,6) (16,22) (16,7) (16,23) (24,4) (24,20) (24,5) (24,21) (24,6) (24,22) (24,7) (24,23)
+  int4 vec 2: (0,8) (0,24) (0,9) (0,25) (0,10) (0,26) (0,11) (0,27) (8,8) (8,24) (8,9) (8,25) (8,10) (8,26) (8,11) (8,27) (16,8) (16,24) (16,9) (16,25) (16,10) (16,26) (16,11) (16,27) (24,8) (24,24) (24,9) (24,25) (24,10) (24,26) (24,11) (24,27)
+  int4 vec 3: (0,12) (0,28) (0,13) (0,29) (0,14) (0,30) (0,15) (0,31) (8,12) (8,28) (8,13) (8,29) (8,14) (8,30) (8,15) (8,31) (16,12) (16,28) (16,13) (16,29) (16,14) (16,30) (16,15) (16,31) (24,12) (24,28) (24,13) (24,29) (24,14) (24,30) (24,15) (24,31)
+  int4 vec 4: (1,0) (1,16) (1,1) (1,17) (1,2) (1,18) (1,3) (1,19) (9,0) (9,16) (9,1) (9,17) (9,2) (9,18) (9,3) (9,19) (17,0) (17,16) (17,1) (17,17) (17,2) (17,18) (17,3) (17,19) (25,0) (25,16) (25,1) (25,17) (25,2) (25,18) (25,3) (25,19)
+  int4 vec 5: (1,4) (1,20) (1,5) (1,21) (1,6) (1,22) (1,7) (1,23) (9,4) (9,20) (9,5) (9,21) (9,6) (9,22) (9,7) (9,23) (17,4) (17,20) (17,5) (17,21) (17,6) (17,22) (17,7) (17,23) (25,4) (25,20) (25,5) (25,21) (25,6) (25,22) (25,7) (25,23)
+== int8 act, no zp (ldmatrix/flat): weight (128, 64) flat=True ldmatrix=True
+  int4 vec 0: (0,0) (0,1) (0,2) (0,3) (0,4) (0,5) (0,6) (0,7) (0,8) (0,9) (0,10) (0,11) (0,12) (0,13) (0,14) (0,15) (0,16) (0,17) (0,18) (0,19) (0,20) (0,21) (0,22) (0,23) (0,24) (0,25) (0,26) (0,27) (0,28) (0,29) (0,30) (0,31)
+  int4 vec 1: (1,0) (1,1) (1,2) (1,3) (1,4) (1,5) (1,6) (1,7) (1,8) (1,9) (1,10) (1,11) (1,12) (1,13) (1,14) (1,15) (1,16) (1,17) (1,18) (1,19) (1,20) (1,21) (1,22) (1,23) (1,24) (1,25) (1,26) (1,27) (1,28) (1,29) (1,30) (1,31)
+  int4 vec 2: (2,0) (2,1) (2,2) (2,3) (2,4) (2,5) (2,6) (2,7) (2,8) (2,9) (2,10) (2,11) (2,12) (2,13) (2,14) (2,15) (2,16) (2,17) (2,18) (2,19) (2,20) (2,21) (2,22) (2,23) (2,24) (2,25) (2,26) (2,27) (2,28) (2,29) (2,30) (2,31)
+  int4 vec 3: (3,0) (3,1) (3,2) (3,3) (3,4) (3,5) (3,6) (3,7) (3,8) (3,9) (3,10) (3,11) (3,12) (3,13) (3,14) (3,15) (3,16) (3,17) (3,18) (3,19) (3,20) (3,21) (3,22) (3,23) (3,24) (3,25) (3,26) (3,27) (3,28) (3,29) (3,30) (3,31)
+  int4 vec 4: (4,0) (4,1) (4,2) (4,3) (4,4) (4,5) (4,6) (4,7) (4,8) (4,9) (4,10) (4,11) (4,12) (4,13) (4,14) (4,15) (4,16) (4,17) (4,18) (4,19) (4,20) (4,21) (4,22) (4,23) (4,24) (4,25) (4,26) (4,27) (4,28) (4,29) (4,30) (4,31)
+  int4 vec 5: (5,0) (5,1) (5,2) (5,3) (5,4) (5,5) (5,6) (5,7) (5,8) (5,9) (5,10) (5,11) (5,12) (5,13) (5,14) (5,15) (5,16) (5,17) (5,18) (5,19) (5,20) (5,21) (5,22) (5,23) (5,24) (5,25) (5,26) (5,27) (5,28) (5,29) (5,30) (5,31)
+NVIDIA GeForce RTX 3090 sm (8, 6)
+== quantizer check (M=512, K=6656)
+  ours vs torch Meta-spec: q mismatches 0, scale mismatches 0
+  humming scale == fp16-rounded Meta scale: 1.0% of rows; max rel diff 4.50e-04 (humming keeps fp32 amax/127)
+  humming q != Meta q: 0.041% of elements, max |dq| 1
+  model.language_model.layers.10.mlp.up_proj: offset range [-12.23, -2.38]
+  model.language_model.layers.10.mlp.down_proj: offset range [-12.49, -2.39]
+  model.language_model.layers.10.self_attn.o_proj: offset range [-12.55, -2.66]
+  model.language_model.layers.10.self_attn.q_proj: offset range [-12.32, -2.38]
+== accuracy (rel RMS). ref_a: fp32 exact-dequant GEMM, fp16 x; ref_b: same with Meta-spec int8 x
+  up_proj@10 [19968x6656] M=64: int8-x vs fp16-x (ref_b vs ref_a) 5.67e-02 | fp16: vs_a 2.96e-04 vs_b 5.66e-02 | i8zp: vs_a 5.67e-02 vs_b 3.65e-04 | i8nozp: vs_a 5.67e-02 vs_b 3.79e-04 |
+  down_proj@10 [6656x19968] M=64: int8-x vs fp16-x (ref_b vs ref_a) 6.41e-02 | fp16: vs_a 3.95e-04 vs_b 6.39e-02 | i8zp: vs_a 6.41e-02 vs_b 3.95e-04 | i8nozp: vs_a 6.41e-02 vs_b 4.16e-04 |
+  o_proj@10 [6656x4096] M=64: int8-x vs fp16-x (ref_b vs ref_a) 5.34e-02 | fp16: vs_a 3.70e-04 vs_b 5.33e-02 | i8zp: vs_a 5.34e-02 vs_b 3.69e-04 | i8nozp: vs_a 5.34e-02 vs_b 3.85e-04 |
+  q_proj@10 [4096x6656] M=64: int8-x vs fp16-x (ref_b vs ref_a) 5.68e-02 | fp16: vs_a 3.80e-04 vs_b 5.67e-02 | i8zp: vs_a 5.68e-02 vs_b 3.80e-04 | i8nozp: vs_a 5.68e-02 vs_b 3.98e-04 |
+NVIDIA GeForce RTX 3090 sm (8, 6)
+== speed (us; CUDA events; i8 = quant + gemm + correction; parts listed)
+       shape     M      fp16      i8zp    (gemm  quant  corr)    i8nozp   (gemm)  speedup zp/nozp
+Traceback (most recent call last):
+  File "/w/tests/w4a8_bench.py", line 385, in <module>
+    main()
+    ~~~~^^
+  File "/w/tests/w4a8_bench.py", line 376, in main
+    res["speed"] = speed(a.shapes.split(","), [int(x) for x in a.ms.split(",")])
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/w/tests/w4a8_bench.py", line 284, in speed
+    tis_g = timeit(lambda: Lis.gemm(xq, input_scale=sx.view(-1, 1)))
+  File "/w/tests/w4a8_bench.py", line 194, in timeit
+    fn()
+    ~~^^
+  File "/w/tests/w4a8_bench.py", line 284, in <lambda>
+    tis_g = timeit(lambda: Lis.gemm(xq, input_scale=sx.view(-1, 1)))
+                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/w/tests/w4a8_bench.py", line 174, in gemm
+    return humming_forward(self.cfg, inputs=x, weight=self.t["weight"], weight_scale=self.t["weight_scale"],
+                           zero_point=self.t.get("zero_point"), input_scale=input_scale, locks=self.locks,
+                           tuning_config=tuning)
+  File "/usr/local/lib/python3.14/dist-packages/humming/forward.py", line 188, in humming_forward
+    return ops.humming_gemm(
+           ~~~~~~~~~~~~~~~~^
+        layer_config=config.to_str(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<17 lines>...
+        valid_shape_m=valid_shape_m,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/humming/ops/gemm.py", line 82, in humming_gemm
+    return launch_kernel(
+        configs=configs,
+    ...<15 lines>...
+        valid_shape_m=valid_shape_m,
+    )
+  File "/usr/local/lib/python3.14/dist-packages/humming/ops/launcher.py", line 68, in launch_kernel
+    returned_outputs = torch.ops.humming.launch_kernel.default(*launch_args)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+RuntimeError: check_tensor_bs2, /project/humming/csrc/launcher/./tensor.h:249, bs2 must not be none if is_tensor_weight_scale_2

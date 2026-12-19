@@ -1,0 +1,7 @@
+system prompt 442 tokens; model_limit=300000
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/3: cold ttft=5223ms prefill=3177 tok/s; warm ttft=266ms hits=16384 decode=240.1 tok/s AL=4.0476190476190474
+[16k] rep 2/3: cold ttft=5236ms prefill=3169 tok/s; warm ttft=265ms hits=16384 decode=236.9 tok/s AL=4.078125
+[16k] rep 3/3: cold ttft=5233ms prefill=3170 tok/s; warm ttft=267ms hits=16384 decode=233.4 tok/s AL=4.015384615384615
+wrote results/combined/b2/d_fctp_off/agent_stream.json

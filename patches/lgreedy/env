@@ -1,0 +1,4 @@
+# [lgreedy] all-greedy batches without logprobs/processing: gather per-rank (max, id) pairs, not full logits
+MUSE_LOCAL_GREEDY=1
+# log local/stock step counts every N sample() calls (0 = off)
+MUSE_LOCAL_GREEDY_REPORT=500

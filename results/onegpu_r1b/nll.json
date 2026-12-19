@@ -1,0 +1,108 @@
+{
+ "texts": {
+  "prose": {
+   "tokens": 168,
+   "nll": 1.384214117877177,
+   "ppl": 3.991687675854783
+  },
+  "code": {
+   "tokens": 179,
+   "nll": 0.23650465752446106,
+   "ppl": 1.266813455821052
+  },
+  "math": {
+   "tokens": 192,
+   "nll": 0.5585396605520904,
+   "ppl": 1.7481177900096654
+  },
+  "news": {
+   "tokens": 92,
+   "nll": 1.6029549504492024,
+   "ppl": 4.9676900353740425
+  },
+  "json": {
+   "tokens": 141,
+   "nll": 0.9601009410650883,
+   "ppl": 2.6119601141526965
+  },
+  "spanish": {
+   "tokens": 68,
+   "nll": 1.843979868108684,
+   "ppl": 6.321647585603944
+  }
+ },
+ "tokens": 840,
+ "mean_nll": 0.9409031422489764,
+ "ppl": 2.562294490063939,
+ "reference_published_mean_nll": 0.979,
+ "meta": {
+  "timestamp": "2026-12-19T20:06:43+03:00",
+  "base": "http://127.0.0.1:8031",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 270.84,
+    "clocks_sm": 1470,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 22052,
+    "temperature_gpu": 66.0,
+    "utilization_gpu": 97
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 28.33,
+    "clocks_sm": 210,
+    "clocks_mem": 405,
+    "memory_total": 24576,
+    "memory_used": 1,
+    "temperature_gpu": 35.41,
+    "utilization_gpu": 0
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61399,
+   "available_mib": 47525,
+   "used_mib": 13873
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1797700003,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 131072,
+     "permission": [
+      {
+       "id": "modelperm-a47113a61e4c6e34",
+       "object": "model_permission",
+       "created": 1797700003,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "out": "/home/eren/ai/muse-glimmer-3090/results/onegpu_r1b/nll.json"
+  }
+ }
+}

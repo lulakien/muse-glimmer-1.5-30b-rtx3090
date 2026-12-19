@@ -1,0 +1,10 @@
+=== long1m boot 23:49:43
+GPU KV cache size: 1,717,414 tokens
+Maximum concurrency for 1,048,576 tokens per request: 1.64x
+=== probe 1000000 tokens 23:50:23
+built 999549 tokens (target 1000000, limit 1048576)
+turn1: prompt=999700 cold ttft=970.7s recall=3/3 answer='ALPHA: olive-raven-8162\nBRAVO: cobalt-raven-8329\nCHARLIE: crimson-otter-9343'
+turn2: warm ttft=1.60s decode=195.9 tok/s spec={'drafts': 101.0, 'draft_tokens': 707.0, 'accepted_tokens': 416.0, 'mean_acceptance_length': 5.118811881188119, 'accept_rate': 0.5884016973125884, 'accepted_per_pos': {'0': 86.0, '1': 76.0, '2': 66.0, '3': 57.0, '4': 47.0, '5': 43.0, '6': 41.0}, 'per_pos_accept_rate': {'0': 0.8514851485148515, '1': 0.7524752475247525, '2': 0.6534653465346535, '3': 0.5643564356435643, '4': 0.46534653465346537, '5': 0.42574257425742573, '6': 0.40594059405940597}, 'enabled': True} hits={'queries': 999802.9999997616, 'hits': 999680.0}
+wrote results/long1m_probe/probe_1000000.json
+error-ish lines: 0
+DONE 00:06:50

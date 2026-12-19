@@ -1,0 +1,8 @@
+prose: tokens=168 nll=1.3841 ppl=3.991
+code: tokens=179 nll=0.2365 ppl=1.267
+math: tokens=192 nll=0.5582 ppl=1.748
+news: tokens=92 nll=1.6026 ppl=4.966
+json: tokens=141 nll=0.9605 ppl=2.613
+spanish: tokens=68 nll=1.8436 ppl=6.319
+overall: tokens=840 mean_nll=0.9408 ppl=2.562 (recipe published 0.979)
+wrote results/w4a8/r2_w4a8/nll.json

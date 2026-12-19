@@ -1,0 +1,14 @@
+=== agent -> results/final_agent 00:06:50
+code_c1_sampled {'n': 3, 'decode_tok_s': {'median': 269.505273272306, 'min': 259.9115946371101, 'max': 331.0728478355907}, 'ttft_s': {'median': 0.13555492699379101, 'min': 0.1337445730023319, 'max': 0.1357135330035817}, 'wall_s': {'median': 2.0318979719959316, 'min': 1.6793705060044886, 'max': 2.1000212260041735}, 'accept_len': {'median': 4.9423076923076925, 'min': 4.787037037037037, 'max': 6.023529411764706}, 'accept_rate': {'median': 0.3942307692307692, 'min': 0.3787037037037037, 'max': 0.5023529411764706}, 'prompt_tokens': {'median': 205, 'min': 204, 'max': 206}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+code_c4_sampled {'mode': 'sampled', 'wall_s': 4.711392230994534, 'tokens': 2048, 'aggregate_tok_s': 434.691042390178, 'decode_tok_s': 136.70715223119157, 'per_stream_decode_tok_s': [150.98, 145.27, 118.52, 128.14], 'ttft_s': 0.3990036510003847, 'accept_len': 4.618510158013544, 'accept_rate': 0.3618510158013544, 'forced_ok': True, 'errors': []}
+wrote results/final_agent/decode_ab.json
+[short] rep 1/3: cold ttft=732ms prefill=3006 tok/s; warm ttft=234ms hits=2048 decode=475.3 tok/s AL=8.633333333333333
+[short] rep 2/3: cold ttft=736ms prefill=2991 tok/s; warm ttft=234ms hits=2048 decode=473.1 tok/s AL=8.633333333333333
+[short] rep 3/3: cold ttft=734ms prefill=2997 tok/s; warm ttft=233ms hits=2048 decode=441.6 tok/s AL=8.28125
+[16k] rep 1/3: cold ttft=5238ms prefill=3167 tok/s; warm ttft=270ms hits=16384 decode=327.2 tok/s AL=6.190476190476191
+[16k] rep 2/3: cold ttft=5245ms prefill=3163 tok/s; warm ttft=269ms hits=16384 decode=376.7 tok/s AL=6.891891891891892
+[16k] rep 3/3: cold ttft=5246ms prefill=3162 tok/s; warm ttft=270ms hits=16384 decode=366.0 tok/s AL=6.7368421052631575
+[64k] rep 1/2: cold ttft=22590ms prefill=2896 tok/s; warm ttft=319ms hits=65280 decode=290.3 tok/s AL=5.888888888888889
+[64k] rep 2/2: cold ttft=22607ms prefill=2894 tok/s; warm ttft=319ms hits=65280 decode=338.1 tok/s AL=6.589743589743589
+[131k] rep 1/1: cold ttft=50864ms prefill=2573 tok/s; warm ttft=374ms hits=130816 decode=334.8 tok/s AL=6.918918918918919
+done 00:12:11

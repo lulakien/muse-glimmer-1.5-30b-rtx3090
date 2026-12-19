@@ -1,0 +1,220 @@
+=== decode_ab ===
+warmup...
+prose_c1_greedy {'n': 3, 'decode_tok_s': {'median': 131.6642442094797, 'min': 130.8610735955239, 'max': 141.8531136963275}, 'ttft_s': {'median': 0.12877135700182407, 'min': 0.1217116719999467, 'max': 0.13998060000085388}, 'wall_s': {'median': 4.021396791002189, 'min': 3.731375688999833, 'max': 4.026979165999364}, 'accept_len': {'median': 2.274336283185841, 'min': 2.255506607929515, 'max': 2.4333333333333336}, 'accept_rate': {'median': 0.1820480404551201, 'min': 0.17935808684707363, 'max': 0.20476190476190476}, 'prompt_tokens': {'median': 200, 'min': 200, 'max': 202}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'greedy'}
+prose_c4_greedy {'mode': 'greedy', 'wall_s': 6.642198350997205, 'tokens': 2048, 'aggregate_tok_s': 308.33165343406677, 'decode_tok_s': 81.78987815342799, 'per_stream_decode_tok_s': [81.97, 81.61, 85.82, 81.6], 'ttft_s': 0.3793466279985296, 'accept_len': 2.4806763285024154, 'accept_rate': 0.21152518978605936, 'forced_ok': True, 'errors': []}
+prose_c1_sampled {'n': 3, 'decode_tok_s': {'median': 135.85708039317905, 'min': 135.52567267868676, 'max': 138.59534269482685}, 'ttft_s': {'median': 0.1227932920010062, 'min': 0.12208089799969457, 'max': 0.12976579799942556}, 'wall_s': {'median': 3.8915093950017763, 'min': 3.809491504001926, 'max': 3.8937318170028448}, 'accept_len': {'median': 2.3577981651376145, 'min': 2.354838709677419, 'max': 2.403755868544601}, 'accept_rate': {'median': 0.19397116644823068, 'min': 0.1935483870967742, 'max': 0.2005365526492287}, 'prompt_tokens': {'median': 200, 'min': 199, 'max': 201}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+prose_c4_sampled {'mode': 'sampled', 'wall_s': 7.593122162998043, 'tokens': 2048, 'aggregate_tok_s': 269.71777301043375, 'decode_tok_s': 74.49974860061094, 'per_stream_decode_tok_s': [71.61, 74.41, 78.39, 74.59], 'ttft_s': 0.43945181899835006, 'accept_len': 2.2478070175438596, 'accept_rate': 0.17825814536340853, 'forced_ok': True, 'errors': []}
+code_c1_greedy {'n': 3, 'decode_tok_s': {'median': 263.95601573323887, 'min': 263.45318168646816, 'max': 264.472077299976}, 'ttft_s': {'median': 0.13204507900081808, 'min': 0.12822044800122967, 'max': 0.13343037699814886}, 'wall_s': {'median': 2.068136403002427, 'min': 2.0658304979988316, 'max': 2.0682146069993905}, 'accept_len': {'median': 4.539823008849558, 'min': 4.539823008849558, 'max': 4.580357142857142}, 'accept_rate': {'median': 0.5056890012642224, 'min': 0.5056890012642224, 'max': 0.5114795918367347}, 'prompt_tokens': {'median': 205, 'min': 204, 'max': 206}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'greedy'}
+code_c4_greedy {'mode': 'greedy', 'wall_s': 3.9252856169987353, 'tokens': 2048, 'aggregate_tok_s': 521.7454727704365, 'decode_tok_s': 152.55866870717682, 'per_stream_decode_tok_s': [167.0, 156.88, 144.44, 148.23], 'ttft_s': 0.38651884899991273, 'accept_len': 4.548672566371682, 'accept_rate': 0.506953223767383, 'forced_ok': True, 'errors': []}
+code_c1_sampled {'n': 3, 'decode_tok_s': {'median': 275.0750942491608, 'min': 200.76120618939902, 'max': 312.9363151696962}, 'ttft_s': {'median': 0.13098306599931675, 'min': 0.12473365500045475, 'max': 0.1349692049989244}, 'wall_s': {'median': 1.9826689460023772, 'min': 1.764183866998792, 'max': 2.680581164000614}, 'accept_len': {'median': 4.785046728971963, 'min': 3.506849315068493, 'max': 5.4}, 'accept_rate': {'median': 0.540720961281709, 'min': 0.35812133072407043, 'max': 0.6285714285714286}, 'prompt_tokens': {'median': 205, 'min': 204, 'max': 205}, 'completion_tokens': {'median': 512, 'min': 512, 'max': 512}, 'forced_ok': True, 'mode': 'sampled'}
+code_c4_sampled {'mode': 'sampled', 'wall_s': 3.837484277999465, 'tokens': 2048, 'aggregate_tok_s': 533.6829682251237, 'decode_tok_s': 155.25483468508082, 'per_stream_decode_tok_s': [148.6, 159.32, 151.19, 175.36], 'ttft_s': 0.43985516400061897, 'accept_len': 4.84037558685446, 'accept_rate': 0.5486250838363514, 'forced_ok': True, 'errors': []}
+wrote /home/eren/ai/muse-glimmer-3090/results/general_r1b/decode_ab.json
+=== agent_stream ===
+system prompt 442 tokens; model_limit=300000
+[short] target=2048 user~1595 err=0.31%
+[short] warmup 1/1 done
+[short] rep 1/3: cold ttft=924ms prefill=2379 tok/s; warm ttft=241ms hits=2048 decode=343.5 tok/s AL=6.564102564102564
+[short] rep 2/3: cold ttft=919ms prefill=2393 tok/s; warm ttft=241ms hits=2048 decode=346.7 tok/s AL=6.564102564102564
+[short] rep 3/3: cold ttft=915ms prefill=2406 tok/s; warm ttft=241ms hits=2048 decode=338.6 tok/s AL=6.5
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/3: cold ttft=6728ms prefill=2465 tok/s; warm ttft=267ms hits=16384 decode=281.7 tok/s AL=5.468085106382978
+[16k] rep 2/3: cold ttft=6734ms prefill=2464 tok/s; warm ttft=270ms hits=16384 decode=303.1 tok/s AL=5.931818181818182
+[16k] rep 3/3: cold ttft=6733ms prefill=2464 tok/s; warm ttft=270ms hits=16384 decode=303.4 tok/s AL=5.931818181818182
+[64k] target=65536 user~64819 err=0.40%
+[64k] warmup 1/1 done
+[64k] rep 1/2: cold ttft=28460ms prefill=2299 tok/s; warm ttft=320ms hits=65280 decode=259.4 tok/s AL=5.18
+[64k] rep 2/2: cold ttft=28503ms prefill=2295 tok/s; warm ttft=318ms hits=65280 decode=259.6 tok/s AL=5.18
+[131k] target=131072 user~130268 err=0.26%
+[131k] warmup 1/1 done
+[131k] rep 1/1: cold ttft=62528ms prefill=2093 tok/s; warm ttft=374ms hits=130816 decode=285.5 tok/s AL=5.886363636363637
+[262k] target=262144 user~261864 err=0.07%
+[262k] warmup 1/1 done
+[262k] rep 1/1: cold ttft=148547ms prefill=1767 tok/s; warm ttft=578ms hits=262400 decode=250.5 tok/s AL=5.354166666666667
+wrote /home/eren/ai/muse-glimmer-3090/results/general_r1b/agent_stream.json
+=== toolcall_parity ===
+weather thinking=False: ok=True checks={'one_call_each': True, 'name_identical': True, 'arguments_identical': True, 'arguments_valid_json': True, 'nonstream_finish_tool_calls': True, 'stream_finish_tool_calls': True, 'no_tool_text_in_content': True}
+shell thinking=False: ok=True checks={'one_call_each': True, 'name_identical': True, 'arguments_identical': True, 'arguments_valid_json': True, 'nonstream_finish_tool_calls': True, 'stream_finish_tool_calls': True, 'no_tool_text_in_content': True}
+weather thinking=True: ok=True checks={'one_call_each': True, 'name_identical': True, 'arguments_identical': True, 'arguments_valid_json': True, 'nonstream_finish_tool_calls': True, 'stream_finish_tool_calls': True, 'no_tool_text_in_content': True}
+{"weather": true, "shell": true, "weather_think": true} -> PASS
+=== needle ===
+target=16000 built=16062 err=0.39% limit=300000
+  rep 1: recall=3/3 prompt=16213 ttft=6.578511982999771 total=6.951207654998143 hits=0
+target=64000 built=63905 err=0.15% limit=300000
+  rep 1: recall=3/3 prompt=64056 ttft=27.879028608997032 total=28.419930153999303 hits=0
+target=128000 built=128141 err=0.11% limit=300000
+  rep 1: recall=3/3 prompt=128292 ttft=61.183892823999486 total=61.78292425499967 hits=0
+target=250000 built=251150 err=0.46% limit=300000
+  rep 1: recall=3/3 prompt=251301 ttft=140.394209615999 total=141.02125917900048 hits=0
+wrote /home/eren/ai/muse-glimmer-3090/results/general_r1b/needle.json
+=== greedy_compare ===
+merge_lists: 256 tokens forced=True
+lru_cache: 256 tokens forced=True
+pipe_problem: 256 tokens forced=True
+lighthouse: 256 tokens forced=True
+order_json: 256 tokens forced=True
+weather_call: 256 tokens forced=True
+top_customers: 256 tokens forced=True
+tcp_explain: 256 tokens forced=True
+{"tokens_compared": 2048, "exact_match_rate": 1.0, "mean_abs_dlogprob": 0.0006478746706217557, "identical_prompts": 8, "prompts": 8}
+wrote /home/eren/ai/muse-glimmer-3090/results/general_r1b/greedy_ref_compare.json
+=== nll ===
+prose: tokens=168 nll=1.3842 ppl=3.992
+code: tokens=179 nll=0.2367 ppl=1.267
+math: tokens=192 nll=0.5584 ppl=1.748
+news: tokens=92 nll=1.6013 ppl=4.960
+json: tokens=141 nll=0.9601 ppl=2.612
+spanish: tokens=68 nll=1.8432 ppl=6.317
+overall: tokens=840 mean_nll=0.9407 ppl=2.562 (recipe published 0.979)
+wrote /home/eren/ai/muse-glimmer-3090/results/general_r1b/nll.json
+=== summary ===
+wrote /home/eren/ai/muse-glimmer-3090/results/general_r1b/summary.md
+# Bench summary: general_r1b
+
+Generated: 2026-12-19T18:31:31+03:00
+
+Aggregate tok/s (c4 batch wall) and single-stream decode tok/s use different denominators; do not compare them directly.
+
+| metric | value |
+|---|---|
+| `meta.model` | muse-glimmer-1.5-30b |
+| `meta.base` | http://127.0.0.1:8030 |
+| `meta.timestamp` | 2026-12-19T18:27:16+03:00 |
+| `agent.short.cold_ttft_s` | 0.9190 |
+| `agent.short.warm_ttft_s` | 0.2415 |
+| `agent.short.cold_prefill_tok_s` | 2,392.9 |
+| `agent.short.warm_prefill_tok_s` | 1,851.2 |
+| `agent.short.cold_decode_tok_s` | 346.7 |
+| `agent.short.warm_decode_tok_s` | 343.5 |
+| `agent.short.warm_prefix_hits` | 2048 |
+| `agent.short.warm_uncached_tokens` | 447 |
+| `agent.short.warm_accept_len` | 6.564 |
+| `agent.short.warm_inter_chunk_p50_ms` | 19.285 |
+| `agent.short.prompt_tokens` | 2199 |
+| `agent.16k.cold_ttft_s` | 6.733 |
+| `agent.16k.warm_ttft_s` | 0.2697 |
+| `agent.16k.cold_prefill_tok_s` | 2,464.1 |
+| `agent.16k.warm_prefill_tok_s` | 1,831.9 |
+| `agent.16k.cold_decode_tok_s` | 334.7 |
+| `agent.16k.warm_decode_tok_s` | 303.1 |
+| `agent.16k.warm_prefix_hits` | 16384 |
+| `agent.16k.warm_uncached_tokens` | 494 |
+| `agent.16k.warm_accept_len` | 5.932 |
+| `agent.16k.warm_inter_chunk_p50_ms` | 19.545 |
+| `agent.16k.prompt_tokens` | 16590 |
+| `agent.64k.cold_ttft_s` | 28.482 |
+| `agent.64k.warm_ttft_s` | 0.3191 |
+| `agent.64k.cold_prefill_tok_s` | 2,297.2 |
+| `agent.64k.warm_prefill_tok_s` | 1,335.1 |
+| `agent.64k.cold_decode_tok_s` | 309.9 |
+| `agent.64k.warm_decode_tok_s` | 259.5 |
+| `agent.64k.warm_prefix_hits` | 65,280.0 |
+| `agent.64k.warm_uncached_tokens` | 426.0 |
+| `agent.64k.warm_accept_len` | 5.180 |
+| `agent.64k.warm_inter_chunk_p50_ms` | 20.019 |
+| `agent.64k.prompt_tokens` | 65,428.0 |
+| `agent.131k.cold_ttft_s` | 62.528 |
+| `agent.131k.warm_ttft_s` | 0.3744 |
+| `agent.131k.cold_prefill_tok_s` | 2,093.1 |
+| `agent.131k.warm_prefill_tok_s` | 889.5 |
+| `agent.131k.cold_decode_tok_s` | 299.8 |
+| `agent.131k.warm_decode_tok_s` | 285.5 |
+| `agent.131k.warm_prefix_hits` | 130816 |
+| `agent.131k.warm_uncached_tokens` | 333 |
+| `agent.131k.warm_accept_len` | 5.886 |
+| `agent.131k.warm_inter_chunk_p50_ms` | 20.749 |
+| `agent.131k.prompt_tokens` | 130875 |
+| `agent.262k.cold_ttft_s` | 148.5 |
+| `agent.262k.warm_ttft_s` | 0.5779 |
+| `agent.262k.cold_prefill_tok_s` | 1,766.9 |
+| `agent.262k.warm_prefill_tok_s` | 564.1 |
+| `agent.262k.cold_decode_tok_s` | 245.4 |
+| `agent.262k.warm_decode_tok_s` | 250.5 |
+| `agent.262k.warm_prefix_hits` | 262400 |
+| `agent.262k.warm_uncached_tokens` | 326 |
+| `agent.262k.warm_accept_len` | 5.354 |
+| `agent.262k.warm_inter_chunk_p50_ms` | 21.944 |
+| `agent.262k.prompt_tokens` | 262472 |
+| `decode.prose_c1_greedy.decode_tok_s` | 131.7 |
+| `decode.prose_c1_greedy.ttft_s` | 0.1288 |
+| `decode.prose_c1_greedy.accept_len` | 2.274 |
+| `decode.prose_c1_greedy.forced_ok` | yes |
+| `decode.prose_c4_greedy.decode_tok_s` | 81.790 |
+| `decode.prose_c4_greedy.aggregate_tok_s` | 308.3 |
+| `decode.prose_c4_greedy.ttft_s` | 0.3793 |
+| `decode.prose_c4_greedy.accept_len` | 2.481 |
+| `decode.prose_c4_greedy.forced_ok` | yes |
+| `decode.prose_c1_sampled.decode_tok_s` | 135.9 |
+| `decode.prose_c1_sampled.ttft_s` | 0.1228 |
+| `decode.prose_c1_sampled.accept_len` | 2.358 |
+| `decode.prose_c1_sampled.forced_ok` | yes |
+| `decode.prose_c4_sampled.decode_tok_s` | 74.500 |
+| `decode.prose_c4_sampled.aggregate_tok_s` | 269.7 |
+| `decode.prose_c4_sampled.ttft_s` | 0.4395 |
+| `decode.prose_c4_sampled.accept_len` | 2.248 |
+| `decode.prose_c4_sampled.forced_ok` | yes |
+| `decode.code_c1_greedy.decode_tok_s` | 264.0 |
+| `decode.code_c1_greedy.ttft_s` | 0.1320 |
+| `decode.code_c1_greedy.accept_len` | 4.540 |
+| `decode.code_c1_greedy.forced_ok` | yes |
+| `decode.code_c4_greedy.decode_tok_s` | 152.6 |
+| `decode.code_c4_greedy.aggregate_tok_s` | 521.7 |
+| `decode.code_c4_greedy.ttft_s` | 0.3865 |
+| `decode.code_c4_greedy.accept_len` | 4.549 |
+| `decode.code_c4_greedy.forced_ok` | yes |
+| `decode.code_c1_sampled.decode_tok_s` | 275.1 |
+| `decode.code_c1_sampled.ttft_s` | 0.1310 |
+| `decode.code_c1_sampled.accept_len` | 4.785 |
+| `decode.code_c1_sampled.forced_ok` | yes |
+| `decode.code_c4_sampled.decode_tok_s` | 155.3 |
+| `decode.code_c4_sampled.aggregate_tok_s` | 533.7 |
+| `decode.code_c4_sampled.ttft_s` | 0.4399 |
+| `decode.code_c4_sampled.accept_len` | 4.840 |
+| `decode.code_c4_sampled.forced_ok` | yes |
+| `toolcall.ok` | yes |
+| `toolcall.weather.ok` | yes |
+| `toolcall.shell.ok` | yes |
+| `toolcall.weather_think.ok` | yes |
+| `needle.16000.recall_k` | 3 |
+| `needle.16000.ttft_s` | 6.579 |
+| `needle.16000.total_s` | 6.951 |
+| `needle.16000.prompt_tokens` | 16213 |
+| `needle.64000.recall_k` | 3 |
+| `needle.64000.ttft_s` | 27.879 |
+| `needle.64000.total_s` | 28.420 |
+| `needle.64000.prompt_tokens` | 64056 |
+| `needle.128000.recall_k` | 3 |
+| `needle.128000.ttft_s` | 61.184 |
+| `needle.128000.total_s` | 61.783 |
+| `needle.128000.prompt_tokens` | 128292 |
+| `needle.250000.recall_k` | 3 |
+| `needle.250000.ttft_s` | 140.4 |
+| `needle.250000.total_s` | 141.0 |
+| `needle.250000.prompt_tokens` | 251301 |
+| `nll.mean_nll` | 0.9407 |
+| `nll.ppl` | 2.562 |
+| `nll.tokens` | 840 |
+| `nll.prose.nll` | 1.384 |
+| `nll.code.nll` | 0.2367 |
+| `nll.math.nll` | 0.5584 |
+| `nll.news.nll` | 1.601 |
+| `nll.json.nll` | 0.9601 |
+| `nll.spanish.nll` | 1.843 |
+| `greedy.exact_match_rate` | 1.000 |
+| `greedy.identical_prompts` | 8 |
+| `greedy.mean_abs_dlogprob` | 0.0006 |
+| `greedy.merge_lists.identical` | yes |
+| `greedy.lru_cache.identical` | yes |
+| `greedy.pipe_problem.identical` | yes |
+| `greedy.lighthouse.identical` | yes |
+| `greedy.order_json.identical` | yes |
+| `greedy.weather_call.identical` | yes |
+| `greedy.top_customers.identical` | yes |
+| `greedy.tcp_explain.identical` | yes |
+| `gpu0.peak_mem_mib` | 21,534.0 |
+| `gpu0.peak_power_w` | 281.9 |
+| `gpu0.peak_temp_c` | 71.840 |
+| `gpu1.peak_mem_mib` | 21,534.0 |
+| `gpu1.peak_power_w` | 282.1 |
+| `gpu1.peak_temp_c` | 67.660 |
+| `host.peak_ram_mib` | 18855 |

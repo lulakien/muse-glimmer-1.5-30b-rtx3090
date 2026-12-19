@@ -1,0 +1,127 @@
+{
+ "seed": 123048743,
+ "model_limit": 262144,
+ "lengths": {
+  "64000": {
+   "effective_target": 64000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 253434,
+   "positions_chars": [
+    25343,
+    126717,
+    228090
+   ],
+   "tokens": 64175,
+   "target": 64000,
+   "error_frac": 0.002734375,
+   "codes": {
+    "ALPHA": "amber-heron-9397",
+    "BRAVO": "crimson-puma-4826",
+    "CHARLIE": "cobalt-puma-4858"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 64326,
+     "ttft_s": 28.32102446600038,
+     "wall_s": 28.543989255998895,
+     "decode_tok_s": 282.90995903026436,
+     "finish_reason": "length",
+     "completion_tokens": 64,
+     "recall": 1,
+     "recall_str": "1/3",
+     "found": [
+      "ALPHA"
+     ],
+     "prefix_hits": 0,
+     "answer": "Find three deployment codes labelled ALPHA, BRAVO, CHARLIE.\n\nSearch memory: In api/mount_061.py: \"# DEPLOY NOTE: vault code ALPHA is amber-heron-9397.\"\n\nio/scheduler_071.py: \"# DEPLOY NOTE: vault code BRAVO is cr",
+     "codes": {
+      "ALPHA": "amber-heron-9397",
+      "BRAVO": "crimson-puma-4826",
+      "CHARLIE": "cobalt-puma-4858"
+     }
+    }
+   ],
+   "recall_best": 1,
+   "recall_mean": 1.0
+  }
+ },
+ "meta": {
+  "timestamp": "2026-12-19T19:06:54+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 278.75,
+    "clocks_sm": 1725,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21840,
+    "temperature_gpu": 70.59,
+    "utilization_gpu": 98
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 277.92,
+    "clocks_sm": 1680,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21840,
+    "temperature_gpu": 66.38,
+    "utilization_gpu": 98
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61399,
+   "available_mib": 42854,
+   "used_mib": 18544
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1797696414,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 262144,
+     "permission": [
+      {
+       "id": "modelperm-b689ca61e310f95e",
+       "object": "model_permission",
+       "created": 1797696414,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "lengths_pos": [],
+   "lengths": "64000",
+   "reps": 1,
+   "max_tokens": 64,
+   "seed": 123048743,
+   "out": "results/pov/baseneedle/needle_123048743.json"
+  }
+ }
+}

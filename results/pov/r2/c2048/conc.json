@@ -1,0 +1,144 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "wall_s": 1.5057377815246582,
+   "aggregate_tok_s": 170.01632232458377,
+   "errors": 0,
+   "per_stream_decode": [
+    186.3
+   ],
+   "ttft_s": [
+    0.136
+   ]
+  },
+  {
+   "n": 4,
+   "wall_s": 2.6132822036743164,
+   "aggregate_tok_s": 391.84440109844996,
+   "errors": 0,
+   "per_stream_decode": [
+    114.9,
+    113.0,
+    116.5,
+    116.5
+   ],
+   "ttft_s": [
+    0.356,
+    0.356,
+    0.356,
+    0.356
+   ]
+  }
+ ],
+ "join": {
+  "join_tokens": 149518,
+  "newcomer_ttft_s": 60.82741113999509,
+  "newcomer_error": null,
+  "first_decode_before": 312.7287061617207,
+  "first_decode_during": 7.47316515904446,
+  "first_decode_after": null,
+  "first_max_stall_s": 1.0041773100019782,
+  "first_total_decode": 17.587784426945305,
+  "gpu_mem_before": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "memory_used_mib": 21406,
+    "memory_total_mib": 24576
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "memory_used_mib": 21406,
+    "memory_total_mib": 24576
+   }
+  ],
+  "gpu_mem_after": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "memory_used_mib": 21920,
+    "memory_total_mib": 24576
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "memory_used_mib": 21920,
+    "memory_total_mib": 24576
+   }
+  ]
+ },
+ "meta": {
+  "timestamp": "2026-12-19T21:50:43+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 276.31,
+    "clocks_sm": 1725,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21920,
+    "temperature_gpu": 67.47,
+    "utilization_gpu": 99
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 276.97,
+    "clocks_sm": 1680,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21920,
+    "temperature_gpu": 63.12,
+    "utilization_gpu": 99
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61399,
+   "available_mib": 40894,
+   "used_mib": 20505
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1797706243,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 262144,
+     "permission": [
+      {
+       "id": "modelperm-a67e2ce180a64e93",
+       "object": "model_permission",
+       "created": 1797706243,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "levels": "1,4",
+   "join_tokens": 150000,
+   "out": "results/pov/r2/c2048/conc.json"
+  }
+ }
+}

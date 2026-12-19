@@ -1,0 +1,2 @@
+# LL (flag-in-word) all-reduce for small messages; must come after hostar_ce in OVERLAYS (replaces its hostar.py)
+hostar.py /hostar/hostar.py

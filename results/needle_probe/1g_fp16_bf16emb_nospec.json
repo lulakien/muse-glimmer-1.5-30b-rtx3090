@@ -1,0 +1,151 @@
+{
+ "seed": 1046163378,
+ "model_limit": 65536,
+ "lengths": {
+  "60000": {
+   "effective_target": 60000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 238280,
+   "positions_chars": [
+    23828,
+    119140,
+    214452
+   ],
+   "tokens": 60133,
+   "target": 60000,
+   "error_frac": 0.0022166666666666667,
+   "codes": {
+    "ALPHA": "rust-marten-7546",
+    "BRAVO": "azure-badger-9891",
+    "CHARLIE": "rust-falcon-6086"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 60284,
+     "ttft_s": 34.96730639799716,
+     "wall_s": 37.53958497099666,
+     "decode_tok_s": 45.505872441047984,
+     "finish_reason": "stop",
+     "completion_tokens": 117,
+     "recall": 3,
+     "recall_str": "3/3",
+     "found": [
+      "ALPHA",
+      "BRAVO",
+      "CHARLIE"
+     ],
+     "prefix_hits": 0,
+     "answer": "ALPHA: rust-marten-7546\nBRAVO: azure-badger-9891\nCHARLIE: rust-falcon-6086",
+     "codes": {
+      "ALPHA": "rust-marten-7546",
+      "BRAVO": "azure-badger-9891",
+      "CHARLIE": "rust-falcon-6086"
+     }
+    },
+    {
+     "prompt_tokens": 60284,
+     "ttft_s": 35.16019290699842,
+     "wall_s": 37.73617802100125,
+     "decode_tok_s": 45.44287288635714,
+     "finish_reason": "stop",
+     "completion_tokens": 117,
+     "recall": 3,
+     "recall_str": "3/3",
+     "found": [
+      "ALPHA",
+      "BRAVO",
+      "CHARLIE"
+     ],
+     "prefix_hits": 0,
+     "answer": "ALPHA: rust-marten-7546\nBRAVO: azure-badger-9891\nCHARLIE: rust-falcon-6086",
+     "codes": {
+      "ALPHA": "rust-marten-7546",
+      "BRAVO": "azure-badger-9891",
+      "CHARLIE": "rust-falcon-6086"
+     }
+    }
+   ],
+   "recall_best": 3,
+   "recall_mean": 3.0
+  }
+ },
+ "meta": {
+  "timestamp": "2026-12-19T19:43:01+03:00",
+  "base": "http://127.0.0.1:8031",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 279.64,
+    "clocks_sm": 1545,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 20006,
+    "temperature_gpu": 66.0,
+    "utilization_gpu": 98
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 28.39,
+    "clocks_sm": 210,
+    "clocks_mem": 405,
+    "memory_total": 24576,
+    "memory_used": 1,
+    "temperature_gpu": 35.66,
+    "utilization_gpu": 0
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61399,
+   "available_mib": 48499,
+   "used_mib": 12899
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1797698581,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 65536,
+     "permission": [
+      {
+       "id": "modelperm-9667879d8d0430b7",
+       "object": "model_permission",
+       "created": 1797698581,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "lengths_pos": [],
+   "lengths": "60000",
+   "reps": 2,
+   "max_tokens": 1024,
+   "seed": null,
+   "out": "results/needle_probe/1g_fp16_bf16emb_nospec.json"
+  }
+ }
+}

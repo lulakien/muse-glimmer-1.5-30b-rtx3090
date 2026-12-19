@@ -1,0 +1,7 @@
+system prompt 442 tokens; model_limit=300000
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/3: cold ttft=5211ms prefill=3183 tok/s; warm ttft=266ms hits=16384 decode=330.6 tok/s AL=5.586956521739131
+[16k] rep 2/3: cold ttft=5196ms prefill=3193 tok/s; warm ttft=264ms hits=16384 decode=346.1 tok/s AL=5.795454545454546
+[16k] rep 3/3: cold ttft=5189ms prefill=3197 tok/s; warm ttft=264ms hits=16384 decode=330.3 tok/s AL=5.586956521739131
+wrote results/combined/b1/draftopt_off/agent_stream.json

@@ -1,0 +1,2 @@
+ad979f22cd9bfeae8ee4ba640ac4f26f319264f915e8af869f693c5b9363137f  vllm/model_executor/models/qwen3_dflash2.py
+4da44961cbf751814360b36137a94366647aa3e0d4106d56f53407b3ab116f80  vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py

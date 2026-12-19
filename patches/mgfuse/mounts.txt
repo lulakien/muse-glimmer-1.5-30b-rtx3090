@@ -1,0 +1,5 @@
+# mgfuse: exact decode-path fusions in the Muse Glimmer model file (notes/fusions.md). Includes the embed4 change
+# (quant_config + prefix for embed_tokens), so list it AFTER embed4 in OVERLAYS (this file wins on the same path).
+# Switches (all default off, the env file sets the adopted ones): MUSE_FUSE_NORM=1, MUSE_FUSE_QKVG=1|dp.
+muse_glimmer.py /usr/local/lib/python3.14/dist-packages/vllm/model_executor/models/muse_glimmer.py
+mgfuse_ops.py /usr/local/lib/python3.14/dist-packages/vllm/model_executor/models/mgfuse_ops.py

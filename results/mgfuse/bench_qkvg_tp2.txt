@@ -1,0 +1,39 @@
+TP2 rank 0 layer 5: qkv N=2304, gate N=2048, fused N=4352
+  [dp] m in (0,8]: block (8, 64, 256) warp (8, 64, 32) streamk False sms 82 stages 3
+  [dp] m in (8,16]: block (16, 64, 256) warp (16, 64, 32) streamk False sms 82 stages 3
+  [dp] m in (16,32]: block (32, 64, 128) warp (32, 32, 32) streamk False sms 82 stages 3
+  [dp] m in (32,48]: block (48, 64, 256) warp (48, 64, 32) streamk False sms 82 stages 3
+  [dp] m in (48,64]: block (64, 64, 128) warp (32, 64, 32) streamk False sms 82 stages 2
+  [dp] m in (64,96]: block (96, 64, 128) warp (48, 64, 32) streamk False sms 82 stages 2
+  [dp] m in (96,128]: block (128, 64, 64) warp (32, 64, 32) streamk False sms 82 stages 2
+  [dp] m in (128,192]: block (96, 128, 64) warp (48, 64, 32) streamk False sms 82 stages 2
+  [dp] m in (192,256]: block (128, 128, 64) warp (64, 64, 32) streamk False sms 82 stages 2
+  [dp] m in (256,288]: block (96, 256, 64) warp (48, 64, 64) streamk False sms 82 stages 2
+  [dp] m in (288,4736]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 2
+  [dp] m in (4736,4864]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 3
+  [dp] m in (4864,5376]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 2
+  [dp] m in (5376,5504]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 3
+  [dp] m in (5504,6016]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 2
+  [dp] m in (6016,6144]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 3
+  [dp] m in (6144,6528]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 2
+  [dp] m in (6528,6784]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 3
+  [dp] m in (6784,7168]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 2
+  [dp] m in (7168,7296]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 3
+  [dp] m in (7296,7808]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 2
+  [dp] m in (7808,7936]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 3
+  [dp] m in (7936,1073741824]: block (128, 256, 64) warp (64, 64, 64) streamk False sms 82 stages 2
+M=    1 separate   27.65 us | fused heur   21.95 | fused dp   20.05  || heur ('32.552% differ, max 29696 ulp', '34.375% differ, max 512 ulp')  dp ('43.880% differ, max 30905 ulp', '43.115% differ, max 197 ulp')
+M=    8 separate   27.87 us | fused heur   22.36 | fused dp   20.63  || heur ('33.360% differ, max 768 ulp', '33.344% differ, max 2048 ulp')  dp ('44.927% differ, max 31246 ulp', '44.464% differ, max 2354 ulp')
+M=   11 separate   29.68 us | fused heur   22.90 | fused dp   21.35  || heur ('32.927% differ, max 30720 ulp', '34.126% differ, max 29184 ulp')  dp ('45.151% differ, max 33834 ulp', '44.642% differ, max 32640 ulp')
+M=   16 separate   29.85 us | fused heur   23.72 | fused dp   24.65  || heur ('33.279% differ, max 30720 ulp', '34.079% differ, max 2560 ulp')  dp ('45.367% differ, max 34035 ulp', '45.053% differ, max 32534 ulp')
+M=   24 separate   38.28 us | fused heur   29.17 | fused dp   32.25  || heur ('33.297% differ, max 32896 ulp', '34.190% differ, max 29696 ulp')  dp ('45.208% differ, max 32963 ulp', '44.645% differ, max 30119 ulp')
+M=   32 separate   40.72 us | fused heur   33.04 | fused dp   42.19  || heur ('33.152% differ, max 32704 ulp', '34.055% differ, max 30720 ulp')  dp ('45.011% differ, max 32681 ulp', '45.119% differ, max 32141 ulp')
+M=   48 separate   53.71 us | fused heur   39.96 | fused dp   46.82  || heur ('33.267% differ, max 31744 ulp', '34.109% differ, max 32768 ulp')  dp ('45.225% differ, max 33215 ulp', '44.876% differ, max 33002 ulp')
+M=   64 separate   63.47 us | fused heur   59.73 | fused dp   70.92  || heur ('43.439% differ, max 35328 ulp', '46.571% differ, max 32512 ulp')  dp ('45.121% differ, max 35575 ulp', '45.147% differ, max 33686 ulp')
+M=   96 separate   85.75 us | fused heur   75.80 | fused dp   98.99  || heur ('43.334% differ, max 32256 ulp', '47.980% differ, max 34560 ulp')  dp ('45.073% differ, max 36152 ulp', '46.781% differ, max 34392 ulp')
+M=  128 separate  112.61 us | fused heur  109.05 | fused dp  124.57  || heur ('43.349% differ, max 33792 ulp', '48.021% differ, max 35680 ulp')  dp ('45.114% differ, max 34551 ulp', '46.531% differ, max 35665 ulp')
+M=  256 separate  213.25 us | fused heur  158.38 | fused dp  175.70  || heur ('41.703% differ, max 32512 ulp', '40.353% differ, max 32512 ulp')  dp ('37.062% differ, max 32762 ulp', '38.198% differ, max 32762 ulp')
+M=  683 separate  488.78 us | fused heur  442.10 | fused dp  564.42  || heur ('40.439% differ, max 34577 ulp', '44.226% differ, max 35833 ulp')  dp ('39.648% differ, max 34577 ulp', '41.134% differ, max 35833 ulp')
+M= 2048 separate 1222.33 us | fused heur 1141.53 | fused dp 1229.30  || heur ('17.202% differ, max 35809 ulp', '16.516% differ, max 36432 ulp')  dp ('16.519% differ, max 35809 ulp', '15.212% differ, max 35655 ulp')
+
+[exited with code 0]

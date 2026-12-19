@@ -1,0 +1,50 @@
+NVIDIA GeForce RTX 3090 sm (8, 6)
+== variant check: int8 kernel on the fp16 layout vs humming's int8 layout (same tuning config)
+  2304x6656 M=64 v8 vs i8 block=(64, 64, 256) warp=(64, 32, 64): bitwise equal
+  2304x6656 M=64 v8 vs i8 block=(64, 256, 128) warp=(64, 32, 128): DIFF rel 5.64e-04
+  2304x6656 M=64 v8 vs i8 block=(64, 256, 128) warp=(32, 64, 128): DIFF rel 5.58e-04
+  2304x6656 M=640 v8 vs i8 block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2304x6656 M=640 v8 vs i8 block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2304x6656 M=640 v8 vs i8 block=(64, 256, 128) warp=(32, 64, 128): bitwise equal
+  2304x6656 M=2048 v8 vs i8 block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2304x6656 M=2048 v8 vs i8 block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2304x6656 M=2048 v8 vs i8 block=(64, 256, 128) warp=(32, 64, 128): bitwise equal
+  2304x6656 v8: untransformed zp/scale equal True/True, correction from transformed tensors bitwise equal
+  2304x6656 M=64 v8n vs i8n block=(64, 64, 256) warp=(64, 32, 64): bitwise equal
+  2304x6656 M=64 v8n vs i8n block=(64, 256, 128) warp=(64, 32, 128): DIFF rel 6.04e-04
+  2304x6656 M=64 v8n vs i8n block=(64, 256, 128) warp=(32, 64, 128): DIFF rel 6.00e-04
+  2304x6656 M=640 v8n vs i8n block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2304x6656 M=640 v8n vs i8n block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2304x6656 M=640 v8n vs i8n block=(64, 256, 128) warp=(32, 64, 128): bitwise equal
+  2304x6656 M=2048 v8n vs i8n block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2304x6656 M=2048 v8n vs i8n block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2304x6656 M=2048 v8n vs i8n block=(64, 256, 128) warp=(32, 64, 128): bitwise equal
+  2304x6656 v8n: untransformed zp/scale equal True/True, correction from transformed tensors bitwise equal
+  2048x6656 M=64 v8 vs i8 block=(64, 64, 256) warp=(64, 32, 64): bitwise equal
+  2048x6656 M=64 v8 vs i8 block=(64, 256, 128) warp=(64, 32, 128): DIFF rel 5.50e-04
+  2048x6656 M=64 v8 vs i8 block=(64, 256, 128) warp=(32, 64, 128): DIFF rel 5.66e-04
+  2048x6656 M=640 v8 vs i8 block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2048x6656 M=640 v8 vs i8 block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2048x6656 M=640 v8 vs i8 block=(64, 256, 128) warp=(32, 64, 128): bitwise equal
+  2048x6656 M=2048 v8 vs i8 block=(64, 256, 128) warp=(64, 32, 128): DIFF rel 4.35e-05
+  2048x6656 M=2048 v8 vs i8 block=(64, 256, 128) warp=(64, 32, 128): DIFF rel 6.56e-05
+  2048x6656 M=2048 v8 vs i8 block=(64, 256, 128) warp=(32, 64, 128): DIFF rel 6.25e-05
+  2048x6656 v8: untransformed zp/scale equal True/True, correction from transformed tensors bitwise equal
+  2048x6656 M=64 v8n vs i8n block=(64, 64, 256) warp=(64, 32, 64): bitwise equal
+  2048x6656 M=64 v8n vs i8n block=(64, 256, 128) warp=(64, 32, 128): DIFF rel 5.72e-04
+  2048x6656 M=64 v8n vs i8n block=(64, 256, 128) warp=(32, 64, 128): DIFF rel 5.68e-04
+  2048x6656 M=640 v8n vs i8n block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2048x6656 M=640 v8n vs i8n block=(64, 256, 128) warp=(64, 32, 128): bitwise equal
+  2048x6656 M=640 v8n vs i8n block=(64, 256, 128) warp=(32, 64, 128): bitwise equal
+  2048x6656 M=2048 v8n vs i8n block=(64, 256, 128) warp=(64, 32, 128): DIFF rel 6.35e-05
+  2048x6656 M=2048 v8n vs i8n block=(64, 256, 128) warp=(64, 32, 128): DIFF rel 6.25e-05
+  2048x6656 M=2048 v8n vs i8n block=(64, 256, 128) warp=(32, 64, 128): DIFF rel 7.03e-05
+  2048x6656 v8n: untransformed zp/scale equal True/True, correction from transformed tensors bitwise equal
+  variant check: FAIL
+
+real	0m25.071s
+user	0m33.191s
+sys	0m1.961s
+NVIDIA GeForce RTX 3090 sm (8, 6)
+== accuracy (rel RMS). ref_a: fp32 exact-dequant GEMM, fp16 x; ref_b: same with Meta-spec int8 x
+  up_proj@10 [19968x6656] M=64: int8-x vs fp16-x 5.67e-02 | fp16: vs_a 2.96e-04 vs_b 5.66e-02 | v8: vs_a 5.67e-02 vs_b 3.65e-04 | v8n: vs_a 5.67e-02 vs_b 3.79e-04 | i8_is: vs_a 5.67e-02 vs_b 1.12e-03 |

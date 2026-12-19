@@ -1,0 +1,59 @@
+--- flashinfer.py.stock	2026-12-19 21:28:54.329768008 +0300
++++ flashinfer.py	2026-12-19 21:30:04.321002861 +0300
+@@ -113,6 +113,15 @@
+ 
+ logger = init_logger(__name__)
+ 
++# [fi_nosync] (patches/fi_nosync, notes/attention.md) MUSE_FI_NOSYNC=1: for pure spec-decode batches on the FULL
++# cudagraph fa2 decode path, plan from the host upper bound of the sequence lengths instead of syncing on
++# seq_lens.cpu(), and give the kernel the exact lengths on the device (last_page_len recomputed from the device
++# seq_lens against the upper-bound page counts). FlashInfer 0.7.6 clamps every KV chunk to the device kv_len, so
++# an over-estimated plan only adds empty chunks (lse = -inf, dropped by the merge); no key is skipped.
++import os as _os
++
++_FI_NOSYNC = _os.environ.get("MUSE_FI_NOSYNC", "0") == "1"
++
+ # The mm-prefix (PrefixLM) prefill wrapper evaluates causal OR per-request
+ # bidirectional ranges on every KV tile from the (N, 2) rows of
+ # fill_mm_prefix_query_ranges; no dense mask is materialized.
+@@ -1943,8 +1952,23 @@
+         # seq_lens_cpu is not needed since TRTLLM paths use GPU tensors
+         # (block_tables, seq_lens) directly.
+         needs_seq_lens_cpu = self.use_dcp or not all_uses_trtllm or use_mm_prefix
++        # [fi_nosync] pure decode on the FULL-cudagraph fa2 wrapper (whose kv metadata buffers are ours)
++        fi_nosync = (
++            _FI_NOSYNC
++            and needs_seq_lens_cpu
++            and self._num_speculative_tokens > 0
++            and common_attn_metadata.seq_lens_cpu_upper_bound is not None
++            and not self.use_dcp
++            and not use_mm_prefix
++            and num_prefills == 0
++            and num_decodes > 0
++            and not decode_with_flashinfer_trtllm_api
++            and self.use_fa2_native_decode
++            and self.enable_cuda_graph
++            and num_decode_tokens <= self._decode_cudagraph_max_bs
++        )
+         if needs_seq_lens_cpu:
+-            if (
++            if fi_nosync or (
+                 self._num_speculative_tokens == 0
+                 and common_attn_metadata.seq_lens_cpu_upper_bound is not None
+             ):
+@@ -2343,6 +2367,15 @@
+                     disable_split_kv=self.disable_split_kv,
+                     q_len_per_req=q_len_per_req,
+                 )
++                if fi_nosync and use_cudagraph:
++                    # [fi_nosync] exact device lengths: (pages_ub - 1) * page_size + last_page_len == seq_lens
++                    # (get_length() returns 0 for a request without pages; int32 wrap-around is exact).
++                    ip = self.paged_kv_indptr.gpu[: num_input_tokens + 1]
++                    torch.sub(
++                        seq_lens[:num_input_tokens],
++                        (ip[1:] - ip[:-1] - 1) * page_size,
++                        out=self.paged_kv_last_page_len.gpu[:num_input_tokens],
++                    )
+                 attn_metadata.decode = FIDecode(wrapper=decode_wrapper)
+         if needs_paged_kv_indices:
+             self._plan_copied.record()

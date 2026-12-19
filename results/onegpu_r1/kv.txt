@@ -1,0 +1,1 @@
+:1218] GPU KV cache size: 244,922 tokens, Maximum concurrency for 131,072 tokens per request: 1.87x

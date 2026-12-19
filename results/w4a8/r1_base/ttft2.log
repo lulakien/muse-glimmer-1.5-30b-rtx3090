@@ -1,0 +1,10 @@
+system prompt 442 tokens; model_limit=300000
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/2: cold ttft=5129ms prefill=3234 tok/s; warm ttft=198ms hits=16384 decode=318.8 tok/s AL=5.375
+[16k] rep 2/2: cold ttft=5138ms prefill=3229 tok/s; warm ttft=200ms hits=16384 decode=210.0 tok/s AL=3.6666666666666665
+[64k] target=65536 user~64819 err=0.40%
+[64k] warmup 1/1 done
+[64k] rep 1/2: cold ttft=22230ms prefill=2943 tok/s; warm ttft=249ms hits=65280 decode=238.2 tok/s AL=4.290322580645162
+[64k] rep 2/2: cold ttft=22344ms prefill=2928 tok/s; warm ttft=227ms hits=65280 decode=238.4 tok/s AL=4.290322580645162
+wrote results/w4a8/r1_base/ttft2.json

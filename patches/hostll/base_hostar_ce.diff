@@ -1,0 +1,128 @@
+--- ../hostar_ce/hostar.py	2026-12-04 13:02:49.970513002 +0300
++++ hostar.py	2026-12-04 18:47:20.194567534 +0300
+@@ -80,6 +80,71 @@
+   }
+ }
+ 
++// [hostll] LL ("low-latency") variant for small messages, as in NCCL's LL protocol: every 8-byte word in host
++// memory carries 4 data bytes plus the call's sequence number as a flag, written by one 16-byte volatile store
++// ({d0, seq, d1, seq}). The reader polls the peer's words until both flags equal its own sequence number, so there
++// is no __threadfence_system and no separate flag round trip. Same fp32 add as hostar_kernel, so the result is
++// bit-identical. LL words live in their own region (never shared with the raw slots), double-buffered by parity.
++template <typename T>
++__global__ void hostll_kernel(const T* inp, T* outp, int64_t n, char* llbase,
++                              int64_t llcap, int rank, unsigned* seq) {
++  const int b = blockIdx.x, nb = gridDim.x;
++  const int64_t nv = n * sizeof(T) / 8;            // 8 data bytes per 16-byte LL store
++  const int64_t per = (nv + nb - 1) / nb;
++  const int64_t lo = b * per, hi = min(nv, lo + per);
++  const uint2* d = reinterpret_cast<const uint2*>(inp);
++  uint2* o = reinterpret_cast<uint2*>(outp);
++  __shared__ unsigned s;
++  if (threadIdx.x == 0) { s = seq[b] + 1; seq[b] = s; }
++  __syncthreads();
++  const unsigned my = s;
++  uint4* mine = reinterpret_cast<uint4*>(llbase + (rank * 2 + (my & 1)) * llcap);
++  const uint4* peer = reinterpret_cast<const uint4*>(llbase + ((1 - rank) * 2 + (my & 1)) * llcap);
++  for (int64_t i = lo + threadIdx.x; i < hi; i += blockDim.x) {
++    uint2 v = d[i];
++    asm volatile("st.volatile.global.v4.u32 [%0], {%1,%2,%3,%4};"
++                 :: "l"(mine + i), "r"(v.x), "r"(my), "r"(v.y), "r"(my) : "memory");
++  }
++  for (int64_t i = lo + threadIdx.x; i < hi; i += blockDim.x) {
++    uint4 p;
++    do {
++      asm volatile("ld.volatile.global.v4.u32 {%0,%1,%2,%3}, [%4];"
++                   : "=r"(p.x), "=r"(p.y), "=r"(p.z), "=r"(p.w) : "l"(peer + i));
++    } while (p.y != my || p.w != my);
++    uint2 a = d[i];
++    uint2 q = make_uint2(p.x, p.z);
++    T* av = reinterpret_cast<T*>(&a);
++    const T* pv = reinterpret_cast<const T*>(&q);
++#pragma unroll
++    for (int j = 0; j < 8 / (int)sizeof(T); ++j) av[j] = from_f<T>(to_f(av[j]) + to_f(pv[j]));
++    o[i] = a;
++  }
++}
++
++void hostll(torch::Tensor inp, torch::Tensor out, int64_t ll_ptr, int64_t llcap, int64_t rank,
++            torch::Tensor seq, int64_t blocks, int64_t threads) {
++  TORCH_CHECK(inp.is_contiguous() && out.is_contiguous() && inp.numel() == out.numel());
++  TORCH_CHECK(inp.scalar_type() == out.scalar_type() && (inp.numel() * inp.element_size()) % 16 == 0);
++  TORCH_CHECK(2 * inp.numel() * inp.element_size() <= llcap && blocks <= MAXB && seq.numel() >= blocks);
++  const c10::cuda::CUDAGuard guard(inp.device());
++  auto stream = c10::cuda::getCurrentCUDAStream(inp.device().index());
++  char* ll = reinterpret_cast<char*>(ll_ptr);
++  unsigned* sq = reinterpret_cast<unsigned*>(seq.data_ptr());
++  if (inp.scalar_type() == at::kBFloat16)
++    hostll_kernel<__nv_bfloat16><<<blocks, threads, 0, stream>>>(
++        reinterpret_cast<const __nv_bfloat16*>(inp.data_ptr()),
++        reinterpret_cast<__nv_bfloat16*>(out.data_ptr()), inp.numel(), ll, llcap, rank, sq);
++  else if (inp.scalar_type() == at::kHalf)
++    hostll_kernel<__half><<<blocks, threads, 0, stream>>>(
++        reinterpret_cast<const __half*>(inp.data_ptr()),
++        reinterpret_cast<__half*>(out.data_ptr()), inp.numel(), ll, llcap, rank, sq);
++  else if (inp.scalar_type() == at::kFloat)
++    hostll_kernel<float><<<blocks, threads, 0, stream>>>(
++        reinterpret_cast<const float*>(inp.data_ptr()),
++        reinterpret_cast<float*>(out.data_ptr()), inp.numel(), ll, llcap, rank, sq);
++  else TORCH_CHECK(false, "bf16/fp16/fp32 only");
++}
++
+ // out = inp (this rank) + inp (peer); out may alias inp.
+ void hostar(torch::Tensor inp, torch::Tensor out, int64_t host_ptr, int64_t cap, int64_t rank,
+             torch::Tensor seq, int64_t blocks, int64_t threads) {
+@@ -153,6 +218,8 @@
+ """
+ CPP_SRC = ("void hostar(torch::Tensor inp, torch::Tensor out, int64_t host_ptr, int64_t cap, int64_t rank, "
+            "torch::Tensor seq, int64_t blocks, int64_t threads);\n"
++           "void hostll(torch::Tensor inp, torch::Tensor out, int64_t ll_ptr, int64_t llcap, int64_t rank, "
++           "torch::Tensor seq, int64_t blocks, int64_t threads);\n"
+            "void hostag(torch::Tensor inp, torch::Tensor out, int64_t host_ptr, int64_t cap, int64_t rank, "
+            "torch::Tensor seq, int64_t blocks, int64_t threads);")
+ 
+@@ -169,14 +236,20 @@
+             os.path.dirname(os.path.abspath(__file__)), "build"
+         )
+         os.makedirs(build_dir, exist_ok=True)
+-        _ext = load_inline("hostar_ag_ext", CPP_SRC, cuda_sources=CUDA_SRC, functions=["hostar", "hostag"],
++        _ext = load_inline("hostar_ll_ext", CPP_SRC, cuda_sources=CUDA_SRC, functions=["hostar", "hostag", "hostll"],
+                            extra_cuda_cflags=["-O3", "-gencode=arch=compute_86,code=sm_86"],
+                            build_directory=build_dir)
+     return _ext
+ 
+ 
++# [hostll] all-reduces of <= LL_MAX bytes take the LL path (0 = off). Its region: 4 slots of 2 * LL_MAX bytes.
++LL_MAX = int(os.environ.get("HOSTAR_LL_MAX_BYTES", "0"))
++LL_THREADS = int(os.environ.get("HOSTAR_LL_THREADS", "256"))
++LL_BLOCKS = int(os.environ.get("HOSTAR_LL_BLOCKS", "0"))  # 0 = same as the raw path's blocks
++
++
+ def shm_size(cap: int) -> int:
+-    size = FLAG_BYTES + 4 * cap
++    size = FLAG_BYTES + 4 * cap + 4 * 2 * LL_MAX
+     return (size + mmap.PAGESIZE - 1) // mmap.PAGESIZE * mmap.PAGESIZE
+ 
+ 
+@@ -203,6 +276,9 @@
+         # with UVA (64-bit Linux) a registered host address is also its device address
+         self.dptr = self.ptr
+         self.seq = torch.zeros(MAXB, dtype=torch.int32, device=device)
++        self.ll_max = min(LL_MAX, cap)
++        self.ll_ptr = self.dptr + FLAG_BYTES + 4 * cap
++        self.ll_blocks = LL_BLOCKS or blocks
+         ext()
+ 
+     def eligible(self, x: torch.Tensor) -> bool:
+@@ -214,7 +290,10 @@
+     def all_reduce(self, x: torch.Tensor, out: torch.Tensor | None = None) -> torch.Tensor:
+         if out is None:
+             out = torch.empty_like(x)
+-        ext().hostar(x, out, self.dptr, self.cap, self.rank, self.seq, self.blocks, self.threads)
++        if x.numel() * x.element_size() <= self.ll_max:
++            ext().hostll(x, out, self.ll_ptr, 2 * LL_MAX, self.rank, self.seq, self.ll_blocks, LL_THREADS)
++        else:
++            ext().hostar(x, out, self.dptr, self.cap, self.rank, self.seq, self.blocks, self.threads)
+         return out
+ 
+     def eligible_gather(self, x: torch.Tensor) -> bool:

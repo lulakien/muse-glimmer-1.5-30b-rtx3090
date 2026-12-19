@@ -1,0 +1,2 @@
+# [fi_nosync] A/B: MUSE_FI_NOSYNC=0 keeps the stock (syncing) path with the same mounts
+MUSE_FI_NOSYNC=1
