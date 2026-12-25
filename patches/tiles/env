@@ -1,0 +1,2 @@
+# [tiles] A/B: MUSE_TILES=0 keeps humming's own tiles with the same mounts
+MUSE_TILES=1

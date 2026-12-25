@@ -1,0 +1,13 @@
+{
+ "mode": "idle",
+ "wall_s": 212.91737842559814,
+ "rows": [
+  {
+   "prompt": 64574,
+   "cached": 0,
+   "out": 50,
+   "ttft_s": 16.072558373998618,
+   "active_misses": 0
+  }
+ ]
+}

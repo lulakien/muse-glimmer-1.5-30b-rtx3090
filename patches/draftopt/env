@@ -8,5 +8,7 @@
 MUSE_DRAFT_CTXKV=1
 MUSE_DRAFT_FC_TP=1
 MUSE_DRAFT_SKIP_PAD=1
+# drafter residual stream at 1/16 scale: without it fp16 overflows to NaN in ~1.5% of the steps (see qwen3_dflash2.py)
+MUSE_DRAFT_RESID_DIV=16
 # opt-in only (not default): MUSE_DRAFT_KPROJ=int8g256 (AL unmeasured, proj rel err 6.6e-3),
 # MUSE_DRAFT_TAIL=1 (scheduler hook: changes prefix-hit lengths for divergent prefixes, see notes/drafter.md)

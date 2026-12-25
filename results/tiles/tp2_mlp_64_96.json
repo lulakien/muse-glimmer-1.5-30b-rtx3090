@@ -1,0 +1,1104 @@
+{
+ "19968x6656:64": {
+  "range": [
+   48,
+   64
+  ],
+  "rows": {
+   "56": {
+    "humming": [
+     196.5986728668213,
+     0.00029598543187603354
+    ],
+    "dp1_256x128_w64x64_st3": [
+     182.82666206359863,
+     0.00029585626907646656
+    ],
+    "dp1_256x64_w64x32_st3": [
+     178.87999216715494,
+     0.0002958743425551802
+    ],
+    "dp1_256x64_w64x64_st2": [
+     194.67520713806152,
+     0.00029598543187603354
+    ],
+    "dp1_256x64_w64x64_st3": [
+     172.62506484985352,
+     0.00029598543187603354
+    ],
+    "dp2_256x64_w64x64_st2": [
+     196.45013809204102,
+     0.00029598543187603354
+    ],
+    "dp1_256x64_w64x32_st2": [
+     182.1781317392985,
+     0.0002958743425551802
+    ],
+    "dp1_256x128_w64x64_st2": [
+     182.7195962270101,
+     0.00029585626907646656
+    ],
+    "dp1_256x64_w32x64_st2": [
+     184.3242645263672,
+     0.00029598543187603354
+    ]
+   },
+   "60": {
+    "humming": [
+     195.8357334136963,
+     0.0002962204162031412
+    ],
+    "dp1_256x128_w64x64_st3": [
+     183.0782731374105,
+     0.00029608109616674483
+    ],
+    "dp1_256x64_w64x32_st3": [
+     181.1029275258382,
+     0.0002960486162919551
+    ],
+    "dp1_256x64_w64x64_st2": [
+     196.4409351348877,
+     0.0002962204162031412
+    ],
+    "dp1_256x64_w64x64_st3": [
+     176.36693318684897,
+     0.0002962204162031412
+    ],
+    "dp2_256x64_w64x64_st2": [
+     199.1594632466634,
+     0.0002962204162031412
+    ],
+    "dp1_256x64_w64x32_st2": [
+     183.6842695871989,
+     0.0002960486162919551
+    ],
+    "dp1_256x128_w64x64_st2": [
+     183.1936041514079,
+     0.00029608109616674483
+    ],
+    "dp1_256x64_w32x64_st2": [
+     186.12906138102215,
+     0.0002962204162031412
+    ]
+   },
+   "64": {
+    "humming": [
+     206.3829263051351,
+     0.00029619355336762965
+    ],
+    "dp1_256x128_w64x64_st3": [
+     187.24692662556967,
+     0.00029600461130030453
+    ],
+    "dp1_256x64_w64x32_st3": [
+     188.80853652954102,
+     0.000295993871986866
+    ],
+    "dp1_256x64_w64x64_st2": [
+     199.36854044596356,
+     0.00029619355336762965
+    ],
+    "dp1_256x64_w64x64_st3": [
+     184.88747278849286,
+     0.00029619355336762965
+    ],
+    "dp2_256x64_w64x64_st2": [
+     201.81333223978675,
+     0.00029619355336762965
+    ],
+    "dp1_256x64_w64x32_st2": [
+     186.9823932647705,
+     0.000295993871986866
+    ],
+    "dp1_256x128_w64x64_st2": [
+     187.96374003092447,
+     0.00029600461130030453
+    ],
+    "dp1_256x64_w32x64_st2": [
+     191.10827445983887,
+     0.00029619355336762965
+    ]
+   }
+  },
+  "cfg": {
+   "dp1_256x128_w64x64_st3": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp1_256x64_w64x32_st3": {
+    "block_shape": [
+     64,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     32
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp1_256x64_w64x64_st2": {
+    "block_shape": [
+     64,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp1_256x64_w64x64_st3": {
+    "block_shape": [
+     64,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp2_256x64_w64x64_st2": {
+    "block_shape": [
+     64,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 39,
+    "num_stages": 2,
+    "num_ctas_per_sm": 2,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp1_256x64_w64x32_st2": {
+    "block_shape": [
+     64,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     64,
+     32
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp1_256x128_w64x64_st2": {
+    "block_shape": [
+     64,
+     256,
+     128
+    ],
+    "warp_shape": [
+     64,
+     64,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp1_256x64_w32x64_st2": {
+    "block_shape": [
+     64,
+     256,
+     64
+    ],
+    "warp_shape": [
+     64,
+     32,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   }
+  }
+ },
+ "19968x6656:96": {
+  "range": [
+   64,
+   96
+  ],
+  "rows": {
+   "72": {
+    "humming": [
+     254.1866620381673,
+     0.00029620248824357986
+    ],
+    "dp1_256x64_w48x64x64_st3": [
+     250.38506189982095,
+     0.00029620248824357986
+    ],
+    "dp1_256x64_w48x64x64_st2": [
+     263.5733286539713,
+     0.00029620248824357986
+    ],
+    "dp1_256x64_w48x32x64_st3": [
+     265.36533037821454,
+     0.00029620248824357986
+    ],
+    "dp1_256x64_w48x32x64_st2": [
+     274.1120020548503,
+     0.00029620248824357986
+    ],
+    "dp2_128x64_w48x32x64_st2": [
+     291.374937693278,
+     0.00029620248824357986
+    ],
+    "dp2_128x64_w48x64x64_st2": [
+     281.07080459594727,
+     0.00029620248824357986
+    ]
+   },
+   "84": {
+    "humming": [
+     263.59465916951496,
+     0.000296182231977582
+    ],
+    "dp1_256x64_w48x64x64_st3": [
+     259.07626152038574,
+     0.000296182231977582
+    ],
+    "dp1_256x64_w48x64x64_st2": [
+     272.29747772216797,
+     0.000296182231977582
+    ],
+    "dp1_256x64_w48x32x64_st3": [
+     273.7322807312012,
+     0.000296182231977582
+    ],
+    "dp1_256x64_w48x32x64_st2": [
+     280.4522514343262,
+     0.000296182231977582
+    ],
+    "dp2_128x64_w48x32x64_st2": [
+     299.2042541503906,
+     0.000296182231977582
+    ],
+    "dp2_128x64_w48x64x64_st2": [
+     286.65173848470056,
+     0.000296182231977582
+    ]
+   },
+   "96": {
+    "humming": [
+     268.03627014160156,
+     0.0002957221877295524
+    ],
+    "dp1_256x64_w48x64x64_st3": [
+     263.17226092020667,
+     0.0002957221877295524
+    ],
+    "dp1_256x64_w48x64x64_st2": [
+     277.84531911214196,
+     0.0002957221877295524
+    ],
+    "dp1_256x64_w48x32x64_st3": [
+     278.12267939249676,
+     0.0002957221877295524
+    ],
+    "dp1_256x64_w48x32x64_st2": [
+     283.8485399881999,
+     0.0002957221877295524
+    ],
+    "dp2_128x64_w48x32x64_st2": [
+     306.62387212117517,
+     0.0002957221877295524
+    ],
+    "dp2_128x64_w48x64x64_st2": [
+     294.7958628336588,
+     0.0002957221877295524
+    ]
+   }
+  },
+  "cfg": {
+   "dp1_256x64_w48x64x64_st3": {
+    "block_shape": [
+     96,
+     256,
+     64
+    ],
+    "warp_shape": [
+     48,
+     64,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp1_256x64_w48x64x64_st2": {
+    "block_shape": [
+     96,
+     256,
+     64
+    ],
+    "warp_shape": [
+     48,
+     64,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp1_256x64_w48x32x64_st3": {
+    "block_shape": [
+     96,
+     256,
+     64
+    ],
+    "warp_shape": [
+     48,
+     32,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp1_256x64_w48x32x64_st2": {
+    "block_shape": [
+     96,
+     256,
+     64
+    ],
+    "warp_shape": [
+     48,
+     32,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp2_128x64_w48x32x64_st2": {
+    "block_shape": [
+     96,
+     128,
+     64
+    ],
+    "warp_shape": [
+     48,
+     32,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 2,
+    "num_ctas_per_sm": 2,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "dp2_128x64_w48x64x64_st2": {
+    "block_shape": [
+     96,
+     128,
+     64
+    ],
+    "warp_shape": [
+     48,
+     64,
+     64
+    ],
+    "use_stream_k": false,
+    "use_f16_accum": false,
+    "num_sms": 78,
+    "num_stages": 2,
+    "num_ctas_per_sm": 2,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   }
+  }
+ },
+ "6656x9984:64": {
+  "range": [
+   48,
+   64
+  ],
+  "rows": {
+   "56": {
+    "humming": [
+     123.85280132293701,
+     0.00038915101322345436
+    ],
+    "sk2_64x64_w32x32_st3": [
+     101.01760228474934,
+     0.0003893158573191613
+    ],
+    "sk2_64x64_w32x64x32_st3": [
+     129.08799648284912,
+     0.0003893158573191613
+    ],
+    "sk2_64x64_w32x32_st2": [
+     122.92693456013997,
+     0.00039709475822746754
+    ],
+    "sk2_64x64_w32x32x64_st2": [
+     121.57866954803467,
+     0.0003971070400439203
+    ],
+    "sk2_64x64_w32x64x32_st2": [
+     131.13160133361816,
+     0.00039709475822746754
+    ],
+    "sk2_64x64_w32x32x64_st3": [
+     124.16426340738933,
+     0.0003894245019182563
+    ],
+    "sk2_64x64_w32x32x32_st2": [
+     126.88146432240805,
+     0.00039709475822746754
+    ],
+    "sk1_128x64_w32x32_st3": [
+     124.79146321614583,
+     0.00038915101322345436
+    ]
+   },
+   "60": {
+    "humming": [
+     125.96480051676434,
+     0.00038856378523632884
+    ],
+    "sk2_64x64_w32x32_st3": [
+     100.62506993611653,
+     0.00038723796023987234
+    ],
+    "sk2_64x64_w32x64x32_st3": [
+     137.2275988260905,
+     0.00038723796023987234
+    ],
+    "sk2_64x64_w32x32_st2": [
+     125.52959918975831,
+     0.00039561570156365633
+    ],
+    "sk2_64x64_w32x32x64_st2": [
+     121.41199906667073,
+     0.000395818060496822
+    ],
+    "sk2_64x64_w32x64x32_st2": [
+     134.37800407409668,
+     0.00039561570156365633
+    ],
+    "sk2_64x64_w32x32x64_st3": [
+     125.49973328908284,
+     0.00038725172635167837
+    ],
+    "sk2_64x64_w32x32x32_st2": [
+     132.7188014984131,
+     0.00039561570156365633
+    ],
+    "sk1_128x64_w32x32_st3": [
+     129.37813599904376,
+     0.00038856378523632884
+    ]
+   },
+   "64": {
+    "humming": [
+     126.22506618499757,
+     0.0003897993010468781
+    ],
+    "sk2_64x64_w32x32_st3": [
+     104.27186489105225,
+     0.0003887116035912186
+    ],
+    "sk2_64x64_w32x64x32_st3": [
+     135.00919342041016,
+     0.0003887116035912186
+    ],
+    "sk2_64x64_w32x32_st2": [
+     129.9242655436198,
+     0.00039730724529363215
+    ],
+    "sk2_64x64_w32x32x64_st2": [
+     124.18866952260335,
+     0.0003974457213189453
+    ],
+    "sk2_64x64_w32x64x32_st2": [
+     134.81814066569012,
+     0.00039730724529363215
+    ],
+    "sk2_64x64_w32x32x64_st3": [
+     126.80959701538086,
+     0.0003888421051669866
+    ],
+    "sk2_64x64_w32x32x32_st2": [
+     136.39252980550128,
+     0.00039730724529363215
+    ],
+    "sk1_128x64_w32x32_st3": [
+     129.8261324564616,
+     0.0003897993010468781
+    ]
+   }
+  },
+  "cfg": {
+   "sk2_64x64_w32x32_st3": {
+    "block_shape": [
+     64,
+     64,
+     64
+    ],
+    "warp_shape": [
+     64,
+     32,
+     32
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 2,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk2_64x64_w32x64x32_st3": {
+    "block_shape": [
+     64,
+     64,
+     64
+    ],
+    "warp_shape": [
+     32,
+     64,
+     32
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 2,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk2_64x64_w32x32_st2": {
+    "block_shape": [
+     64,
+     64,
+     64
+    ],
+    "warp_shape": [
+     64,
+     32,
+     32
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 2,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk2_64x64_w32x32x64_st2": {
+    "block_shape": [
+     64,
+     64,
+     64
+    ],
+    "warp_shape": [
+     32,
+     32,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 2,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk2_64x64_w32x64x32_st2": {
+    "block_shape": [
+     64,
+     64,
+     64
+    ],
+    "warp_shape": [
+     32,
+     64,
+     32
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 2,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk2_64x64_w32x32x64_st3": {
+    "block_shape": [
+     64,
+     64,
+     64
+    ],
+    "warp_shape": [
+     32,
+     32,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 2,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk2_64x64_w32x32x32_st2": {
+    "block_shape": [
+     64,
+     64,
+     64
+    ],
+    "warp_shape": [
+     32,
+     32,
+     32
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 2,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk1_128x64_w32x32_st3": {
+    "block_shape": [
+     64,
+     128,
+     64
+    ],
+    "warp_shape": [
+     64,
+     32,
+     32
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   }
+  }
+ },
+ "6656x9984:96": {
+  "range": [
+   64,
+   96
+  ],
+  "rows": {
+   "72": {
+    "humming": [
+     149.55093065897623,
+     0.000396628282032907
+    ],
+    "sk1_256x64_w48x64x64_st2": [
+     146.5173403422038,
+     0.0004152705951128155
+    ],
+    "sk1_256x64_w48x32x64_st2": [
+     152.40106582641602,
+     0.0004152705951128155
+    ],
+    "sk1_128x64_w48x32x64_st2": [
+     142.78400739034018,
+     0.0003966178046539426
+    ],
+    "sk1_128x64_w48x32x32_st2": [
+     152.38399505615234,
+     0.000396628282032907
+    ],
+    "sk1_128x64_w48x64x32_st2": [
+     152.89907455444336,
+     0.000396628282032907
+    ],
+    "sk1_128x64_w48x64x64_st2": [
+     150.54906209309897,
+     0.0003966178046539426
+    ],
+    "sk1_128x128_w48x64x64_st3": [
+     145.79626719156903,
+     0.00038893919554539025
+    ],
+    "sk1_128x128_w48x64x64_st2": [
+     145.9705352783203,
+     0.0003966199583373964
+    ]
+   },
+   "84": {
+    "humming": [
+     152.60519981384277,
+     0.0003966704534832388
+    ],
+    "sk1_256x64_w48x64x64_st2": [
+     148.54399363199872,
+     0.00041484340908937156
+    ],
+    "sk1_256x64_w48x32x64_st2": [
+     153.5142739613851,
+     0.00041484340908937156
+    ],
+    "sk1_128x64_w48x32x64_st2": [
+     144.06827290852863,
+     0.00039678398752585053
+    ],
+    "sk1_128x64_w48x32x32_st2": [
+     155.7626724243164,
+     0.0003966704534832388
+    ],
+    "sk1_128x64_w48x64x32_st2": [
+     157.8879992167155,
+     0.0003966704534832388
+    ],
+    "sk1_128x64_w48x64x64_st2": [
+     155.37066459655762,
+     0.00039678398752585053
+    ],
+    "sk1_128x128_w48x64x64_st3": [
+     148.2922712961833,
+     0.00038922083331272006
+    ],
+    "sk1_128x128_w48x64x64_st2": [
+     149.0389347076416,
+     0.00039667068631388247
+    ]
+   },
+   "96": {
+    "humming": [
+     153.81760597229004,
+     0.0003963518829550594
+    ],
+    "sk1_256x64_w48x64x64_st2": [
+     151.01866722106934,
+     0.0004145943094044924
+    ],
+    "sk1_256x64_w48x32x64_st2": [
+     156.36053085327148,
+     0.0004145943094044924
+    ],
+    "sk1_128x64_w48x32x64_st2": [
+     147.56266276041669,
+     0.0003964681818615645
+    ],
+    "sk1_128x64_w48x32x32_st2": [
+     159.94879404703778,
+     0.0003963518829550594
+    ],
+    "sk1_128x64_w48x64x32_st2": [
+     160.917329788208,
+     0.0003963518829550594
+    ],
+    "sk1_128x64_w48x64x64_st2": [
+     157.52466519673663,
+     0.0003964681818615645
+    ],
+    "sk1_128x128_w48x64x64_st3": [
+     151.34719212849933,
+     0.00038892196607775986
+    ],
+    "sk1_128x128_w48x64x64_st2": [
+     152.6869297027588,
+     0.0003963764465879649
+    ]
+   }
+  },
+  "cfg": {
+   "sk1_256x64_w48x64x64_st2": {
+    "block_shape": [
+     96,
+     256,
+     64
+    ],
+    "warp_shape": [
+     48,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk1_256x64_w48x32x64_st2": {
+    "block_shape": [
+     96,
+     256,
+     64
+    ],
+    "warp_shape": [
+     48,
+     32,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk1_128x64_w48x32x64_st2": {
+    "block_shape": [
+     96,
+     128,
+     64
+    ],
+    "warp_shape": [
+     48,
+     32,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk1_128x64_w48x32x32_st2": {
+    "block_shape": [
+     96,
+     128,
+     64
+    ],
+    "warp_shape": [
+     48,
+     32,
+     32
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk1_128x64_w48x64x32_st2": {
+    "block_shape": [
+     96,
+     128,
+     64
+    ],
+    "warp_shape": [
+     48,
+     64,
+     32
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk1_128x64_w48x64x64_st2": {
+    "block_shape": [
+     96,
+     128,
+     64
+    ],
+    "warp_shape": [
+     48,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk1_128x128_w48x64x64_st3": {
+    "block_shape": [
+     96,
+     128,
+     128
+    ],
+    "warp_shape": [
+     48,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 3,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   },
+   "sk1_128x128_w48x64x64_st2": {
+    "block_shape": [
+     96,
+     128,
+     128
+    ],
+    "warp_shape": [
+     48,
+     64,
+     64
+    ],
+    "use_stream_k": true,
+    "use_f16_accum": false,
+    "num_sms": 82,
+    "num_stages": 2,
+    "num_ctas_per_sm": 1,
+    "output_chunk_rows": 0,
+    "use_pdl": false,
+    "mma_type": "mma",
+    "raster_group_m": 1
+   }
+  }
+ }
+}

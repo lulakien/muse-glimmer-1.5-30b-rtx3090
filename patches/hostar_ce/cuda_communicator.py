@@ -382,7 +382,8 @@ class CudaCommunicator(DeviceCommunicatorBase):
                 int(os.environ.get("VLLM_CE_ALLREDUCE_PIECES", "10")),
                 # below the SM path's cap hostar wins (or NCCL, if hostar is off): ceAR's two
                 # copies + two semaphores per piece only pay off above a few hundred KB
-                self.host_ar.cap + 1 if self.host_ar is not None else (256 << 10),
+                # (eager_cap: hostp7's graph-only range above it belongs to the copy engines in eager steps)
+                getattr(self.host_ar, "eager_cap", self.host_ar.cap) + 1 if self.host_ar is not None else (256 << 10),
             )
             if self.ce_ar is not None:
                 host_ag = getattr(self, "host_ag", None)

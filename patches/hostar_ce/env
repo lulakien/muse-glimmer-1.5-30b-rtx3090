@@ -6,3 +6,6 @@ VLLM_CE_ALLREDUCE_MAX_BYTES=67108864
 VLLM_CE_ALLREDUCE_PIECES=10
 # [ceAG] eager target-logits all-gather (above the host-gather cap) through the copy engines; bit-identical copies
 VLLM_CE_ALLGATHER=1
+# all-reduce cap: 1 MiB = 78 rows of 6656 fp16, so 3+ streams with 7-10 drafts stay on the host path instead of NCCL
+# (bit-exact, 32 rows 88 -> 72 us; patches/hostll/test_wide.py)
+VLLM_HOST_ALLREDUCE_MAX_BYTES=1048576

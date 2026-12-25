@@ -1,0 +1,9 @@
+2026-12-25, 2 GPUs, 280 W, /v1/completions with token ids: 16,384 cached + N new tokens, max_tokens 1, median of 6, server prefill ms
+N                          128 192 256 320 384 448 512 640 768 1024 1536 2048 3000 4000
+3 parts, INT8 from 768      74 103 128 171 147 170 186 225 232  287  400  512  723  918
+2 parts, align 64, CG 128   74 107 100 122 144 163 177 234 221  277  385  493  697  917
+  + INT8 from 384           74 107 100 123 152 161 165 201 221  276  386  494  698  917
+2 parts, align 128, INT8 from 512, CG 128 (adopted)
+                            74 107 100 123 141 163 165 198 222  277  386  494  699  919
+CPU launch time is not the limit: the host has queued everything ~45 ms before the GPU is done at every size (MUSE_POV_TIME=1).
+humming's fp16 kernels cost by 128-row blocks: gate_up 128 rows 321 us, 144 rows 527, 192 rows 543, 256 rows 683, 320 rows 985, 384 rows 1,003.

@@ -1,0 +1,3 @@
+# hostp7: packed two-way all-reduce for decode messages (hostll's hostar.py plus hostp7_kernel); list it after
+# hostar_ce and hostll in OVERLAYS (it replaces their hostar.py).
+hostar.py /hostar/hostar.py

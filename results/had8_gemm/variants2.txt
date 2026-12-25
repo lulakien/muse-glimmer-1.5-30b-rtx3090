@@ -1,0 +1,40 @@
+v0 128x256x64 3 stages (shipped), v1 256x256x64 3, v2 128x256x64 4, v3 256x128x64 4, v4 = v0 with warp N 32, v5 128x256x128 2. rc 136 = SIGFPE in CUTLASS: probably no CTA fits an SM
+19968x6656 rows 1024: vllm 1619.0 us (168 TOPS) | v0 -10.2%
+19968x6656 rows 1280: vllm 1925.6 us (177 TOPS) | v0 -6.1%
+19968x6656 rows 1408: vllm 2184.3 us (171 TOPS) | v0 -7.9%
+19968x6656 rows 1536: vllm 2361.4 us (173 TOPS) | v0 -7.7%
+19968x6656 rows 2048: vllm 3241.3 us (168 TOPS) | v0 -9.3%
+6656x9984 rows 1024: vllm 817.5 us (166 TOPS) | v0 -1.5%
+6656x9984 rows 1280: vllm 974.3 us (175 TOPS) | v0 -7.8%
+6656x9984 rows 1408: vllm 1044.6 us (179 TOPS) | v0 -3.9%
+6656x9984 rows 1536: vllm 1153.9 us (177 TOPS) | v0 +4.6%
+6656x9984 rows 2048: vllm 1581.2 us (172 TOPS) | v0 -11.3%
+v0 rc 0
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda.bindings._internal.utils, cuda.bindings._internal.driver, cuda.bindings.cydriver, cuda.bindings.driver, cuda.bindings._internal.runtime_ptds, cuda.bindings._internal.runtime, cuda.bindings.cyruntime, cuda.bindings.runtime, regex._regex (total: 22)
+v1 rc 136
+19968x6656 rows 1024: vllm 1648.5 us (165 TOPS) | v2 -9.9%
+19968x6656 rows 1280: vllm 1939.4 us (175 TOPS) | v2 -5.7%
+19968x6656 rows 1408: vllm 2188.3 us (171 TOPS) | v2 -6.8%
+19968x6656 rows 1536: vllm 2369.1 us (172 TOPS) | v2 -6.9%
+19968x6656 rows 2048: vllm 3236.4 us (168 TOPS) | v2 -8.1%
+6656x9984 rows 1024: vllm 814.3 us (167 TOPS) | v2 +0.7%
+6656x9984 rows 1280: vllm 985.5 us (173 TOPS) | v2 -6.8%
+6656x9984 rows 1408: vllm 1063.1 us (176 TOPS) | v2 -3.8%
+6656x9984 rows 1536: vllm 1172.6 us (174 TOPS) | v2 +4.6%
+6656x9984 rows 2048: vllm 1601.8 us (170 TOPS) | v2 -11.0%
+v2 rc 0
+19968x6656 rows 1024: vllm 1705.6 us (160 TOPS) | v3 -11.4%
+19968x6656 rows 1280: vllm 2026.9 us (168 TOPS) | v3 -5.2%
+19968x6656 rows 1408: vllm 2269.4 us (165 TOPS) | v3 -2.0%
+19968x6656 rows 1536: vllm 2416.0 us (169 TOPS) | v3 -6.6%
+19968x6656 rows 2048: vllm 3312.8 us (164 TOPS) | v3 -8.5%
+6656x9984 rows 1024: vllm 856.6 us (159 TOPS) | v3 -6.8%
+6656x9984 rows 1280: vllm 1013.8 us (168 TOPS) | v3 -7.9%
+6656x9984 rows 1408: vllm 1090.7 us (172 TOPS) | v3 +8.3%
+6656x9984 rows 1536: vllm 1202.3 us (170 TOPS) | v3 +2.5%
+6656x9984 rows 2048: vllm 1629.6 us (167 TOPS) | v3 -9.8%
+v3 rc 0
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda.bindings._internal.utils, cuda.bindings._internal.driver, cuda.bindings.cydriver, cuda.bindings.driver, cuda.bindings._internal.runtime_ptds, cuda.bindings._internal.runtime, cuda.bindings.cyruntime, cuda.bindings.runtime, regex._regex (total: 22)
+v4 rc 136
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda.bindings._internal.utils, cuda.bindings._internal.driver, cuda.bindings.cydriver, cuda.bindings.driver, cuda.bindings._internal.runtime_ptds, cuda.bindings._internal.runtime, cuda.bindings.cyruntime, cuda.bindings.runtime, regex._regex (total: 22)
+v5 rc 136

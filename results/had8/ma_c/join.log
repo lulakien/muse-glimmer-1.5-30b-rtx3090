@@ -1,0 +1,2 @@
+N=1: aggregate 212 tok/s, per-stream [236.2], errors 0
+join 64049 tok: newcomer TTFT 17.604679964999377, first agent decode before/during/after 321.25570575115034/22.745779206599302/None, max stall 1.1777360389987734

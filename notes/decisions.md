@@ -101,3 +101,23 @@ then a final same-window gate run (results/combined/c2).
   agent 11-40 tok/s (median 19) — prefill-bound (2,048-token chunks ~0.7 s at 64K+ stall the others' decode), KV peak
   35%, needles 3/3 for all. Harness bug in that run: preemption/waiting gauges summed _created + histogram series
   (fixed: exact metric names). Possible lever not tried: smaller MNBT for smoother decode under concurrency.
+
+## 2026-12-24/25: round 3 (issue 1)
+
+- **INT8 prefill adopted** after a Hadamard rotation (`had8`), MLP projections only: KL +0.4%, cold 64K 22.6 -> 17.8 s by itself, 15.9 s with 4,096-token chunks and the later changes. The other
+  projections would save 5% more prefill time for several times the KL (notes/had8.md). This is the first default that is
+  measurably further from BF16 than plain W4A16, so its cost stands in the README.
+- **INT8 from 768 tokens per step** (was 1,024): 1,000-token turns 340 -> 288 ms. At 512 tokens there is no gain.
+- **Two overlap parts, INT8 from 512 tokens, CUDA graphs up to 128 rows** (2 GPUs, 2026-12-25): follow-up turns of 256-1,000 tokens 4-28% faster,
+  cold prefill unchanged. KL not measured again yet for the lower INT8 threshold.
+- **MNBT 4096** on 2 GPUs (rejected in round 2 at 8192): -8% prefill time, `prefillsched` takes away its cost for other agents.
+- **ATTN=fa** instead of `fi_global`: `gqa_attn` made FlashInfer unnecessary; -0.7 to -1.1 ms per step at short context. Not on `long1m`: from ~200K tokens on FlashInfer is faster (1M: 23 against 37 ms).
+- **`mgfuse` adopted** (qkv + gate in one GEMM), its norm and rope fusions stay off.
+- **Draft length per step** (`adaptk`), so `general` and `agent` are one profile now.
+- **Sampled drafts** (`sampdraft`), sharpened by 0.6: the verifier is exact for finite scores (1M requests per case). 0.6 against 1.0 is
+  within noise. fp16 overflow in the drafter broke the exactness until `MUSE_DRAFT_RESID_DIV` (notes/round3.md).
+- **16 decode steps per prefill chunk** (`prefillsched`): the slowest of 5 agents decodes at 36 instead of 14 tok/s; the last cold
+  start waits longer (121 s, was 101 s).
+- **Date in the system prompt pinned per conversation** (`keepans`), today's date for every new chat.
+- Rejected: part sizes other than 3 equal ones, extra decay settings for `adaptk`, 4-stage and 256-wide INT8 tiles, measured
+  tiles for lm_head and fp16 prefill (under 6%).

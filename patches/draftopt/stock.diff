@@ -1,6 +1,6 @@
---- stock/qwen3_dflash2.py	2026-12-19 21:13:43.447427971 +0300
-+++ qwen3_dflash2.py	2026-12-19 21:29:25.631867771 +0300
-@@ -1,6 +1,12 @@
+--- stock/qwen3_dflash2.py
++++ qwen3_dflash2.py
+@@ -1,14 +1,30 @@
  # SPDX-License-Identifier: Apache-2.0
  # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
  
@@ -13,7 +13,8 @@
  import torch
  import torch.nn.functional as F
  from torch import nn
-@@ -8,7 +14,16 @@
+ 
++from vllm import envs as _vllm_envs  # [draftopt]
  from vllm.compilation.backends import set_model_tag
  from vllm.compilation.decorators import support_torch_compile
  from vllm.config import CacheConfig, VllmConfig
@@ -31,7 +32,7 @@
  from vllm.model_executor.layers.logits_processor import LogitsProcessor
  from vllm.model_executor.layers.quantization.base_config import QuantizationConfig
  from vllm.triton_utils import tl, triton
-@@ -22,6 +37,93 @@
+@@ -22,6 +38,100 @@
  )
  from .utils import maybe_prefix
  
@@ -45,12 +46,19 @@
 +#   MUSE_DRAFT_FC_TP   1: fc (aux hidden states -> hidden) column-parallel + all-gather instead of replicated
 +#   MUSE_DRAFT_CTXKV   1: context K/V projected by one GEMM over the K/V rows only (stock runs every layer's
 +#                      full qkv_proj on the context rows and drops q, 2/3 of the work)
++#   MUSE_DRAFT_RESID_DIV  16 (1 = stock): the residual stream runs at 1/16. In fp16 the MLP convolution's output passes
++#                      65504 in layers 0 and 4 (~1.5% of the steps on agent text), which made the hidden state NaN: greedy
++#                      drafts were just rejected, sampled ones passed the verifier. RMSNorm divides the factor out again
++#                      (its eps is scaled along), so the function is the same.
 +_log = logging.getLogger(__name__)
 +_KPROJ = os.environ.get("MUSE_DRAFT_KPROJ", "").strip().lower()
 +_VOCAB = os.environ.get("MUSE_DRAFT_VOCAB", "").strip()
 +_VOCAB_K = int(os.environ.get("MUSE_DRAFT_VOCAB_K", "65536"))
 +_FC_TP = os.environ.get("MUSE_DRAFT_FC_TP", "0") == "1"
 +_CTXKV = os.environ.get("MUSE_DRAFT_CTXKV", "0") == "1"
++_RESID_DIV = float(os.environ.get("MUSE_DRAFT_RESID_DIV", "16") or 1)
++# the factor is a constant in the compiled graph: make it part of vLLM's compile-cache key, or a changed value loads the old graph
++_vllm_envs.environment_variables.setdefault("MUSE_DRAFT_RESID_DIV", lambda: os.environ.get("MUSE_DRAFT_RESID_DIV", "16"))
 +
 +_KPROJ_SCHEMAS = {
 +    "int8": {"dtype": "uint8", "group_size": 0, "has_zero_point": True, "is_fp_zero_point": True},
@@ -125,7 +133,92 @@
  
  @triton.jit
  def _dflash2_grouped_conv_kernel(
-@@ -197,7 +299,7 @@
+@@ -34,6 +144,7 @@
+     delta_stride_tap,
+     base_stride_tap,
+     output_stride_row,
++    scale,  # [draftopt] MUSE_DRAFT_RESID_DIV
+     NUM_CHANNELS: tl.constexpr,
+     BLOCK_SIZE: tl.constexpr,
+     GROUP_SIZE: tl.constexpr,
+@@ -74,20 +185,27 @@
+ 
+     tl.store(
+         output_ptr + row * output_stride_row + channels,
+-        accumulator,
++        accumulator * scale,
+         mask=mask,
+     )
+ 
+ 
++CONV_BLOCK_OVERRIDE = 0  # [draftopt] rows per request of the running draft step; 0 = as compiled
++
++
+ def dflash2_grouped_conv_impl(
+     x: torch.Tensor,
+     delta: torch.Tensor,
+     base: torch.Tensor,
+     block_size: int,
+     group_size: int,
++    scale: float = 1.0,
+ ) -> torch.Tensor:
+     """DFlash2 grouped convolution adapted from LightSeek TokenSpeed PR #1399."""
+     num_rows, num_channels = x.shape
++    # [draftopt] MUSE_DRAFT_KWIDTH: the compiled drafter carries block_size as a constant, so the speculator overrides
++    # it here, where the op runs (graph capture and eager steps).
++    block_size = CONV_BLOCK_OVERRIDE or block_size
+     output = torch.empty_like(x)
+     if num_rows == 0:
+         return output
+@@ -104,6 +222,7 @@
+         delta.stride(1),
+         base.stride(0),
+         output.stride(0),
++        scale,
+         NUM_CHANNELS=num_channels,
+         BLOCK_SIZE=block_size,
+         GROUP_SIZE=group_size,
+@@ -120,6 +239,7 @@
+     base: torch.Tensor,
+     block_size: int,
+     group_size: int,
++    scale: float = 1.0,
+ ) -> torch.Tensor:
+     return torch.empty_like(x)
+ 
+@@ -138,8 +258,9 @@
+     base: torch.Tensor,
+     block_size: int,
+     group_size: int,
++    scale: float = 1.0,
+ ) -> torch.Tensor:
+-    return torch.ops.vllm.dflash2_grouped_conv(x, delta, base, block_size, group_size)
++    return torch.ops.vllm.dflash2_grouped_conv(x, delta, base, block_size, group_size, scale)
+ 
+ 
+ def _grouped_conv(
+@@ -150,9 +271,10 @@
+     num_groups: int,
+     group_size: int,
+     taps: int,
++    scale: float = 1.0,
+ ) -> torch.Tensor:
+     if hidden_states.is_cuda:
+-        return dflash2_grouped_conv(hidden_states, delta, base, block_size, group_size)
++        return dflash2_grouped_conv(hidden_states, delta, base, block_size, group_size, scale)
+ 
+     blocks = hidden_states.unflatten(-1, (num_groups, group_size))
+     coefficients = base.view(1, taps, num_groups, group_size) + delta.unsqueeze(-1)
+@@ -165,7 +287,7 @@
+     for tap in range(1, taps):
+         shifted = F.pad(blocks[:-tap], (0, 0, 0, 0, tap, 0))
+         output += coefficients[:, tap] * shifted * (position >= tap).view(-1, 1, 1)
+-    return output.flatten(-2)
++    return output.flatten(-2) * scale
+ 
+ 
+ class DFlashGroupedConv(nn.Module):
+@@ -197,7 +319,7 @@
              2 * taps * self.num_groups,
              bias=False,
              params_dtype=params_dtype,
@@ -134,7 +227,41 @@
              prefix=maybe_prefix(prefix, "kernel_projection"),
              return_bias=False,
          )
-@@ -542,6 +644,41 @@
+@@ -213,6 +335,7 @@
+             self.num_groups,
+             self.group_size,
+             self.taps,
++            1.0 / _RESID_DIV if side == 1 else 1.0,  # side 1 is added to the residual stream
+         )
+ 
+     def prepare(self, hidden_states: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+@@ -269,6 +392,8 @@
+         self.mlp_conv = DFlashGroupedConv(
+             **conv_args, prefix=maybe_prefix(prefix, "mlp_conv")
+         )
++        for norm in (self.input_layernorm, self.post_attention_layernorm):  # [draftopt] MUSE_DRAFT_RESID_DIV
++            norm.variance_epsilon /= _RESID_DIV**2
+ 
+     def forward(
+         self,
+@@ -277,6 +402,8 @@
+         residual: torch.Tensor | None,
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+         if residual is None:
++            if _RESID_DIV != 1:
++                hidden_states = hidden_states * (1.0 / _RESID_DIV)
+             residual = hidden_states
+             hidden_states = self.input_layernorm(hidden_states)
+         else:
+@@ -531,6 +658,7 @@
+         self.input_embedding_scale = float(
+             draft_config.get("input_embedding_scale", 1.0)
+         )
++        self.norm.variance_epsilon /= _RESID_DIV**2  # [draftopt] MUSE_DRAFT_RESID_DIV
+         # Without its own tag the selector shares the draft head's compile cache.
+         with set_model_tag("dflash2_candidate_selector"):
+             self.candidate_selector = CandidateSelector(
+@@ -542,6 +670,52 @@
                  prefix=maybe_prefix(prefix, "candidate_selector"),
              )
  
@@ -155,7 +282,18 @@
 +            )
 +            del old
 +            _log.warning("[draftopt] fc column-parallel over %d ranks + all-gather", tp)
-+        if _CTXKV and self._context_kv_proj is None:
++        # Only layouts whose K/V rows are fully described by per-row tensors can be stacked: NVFP4 and similar formats
++        # carry extra per-layer scales (weight_scale_2 / weight_global_scale) that _tee_context_kv does not copy.
++        extra = {
++            name
++            for layer in self.layers
++            for name, _ in layer.self_attn.qkv_proj.named_parameters()
++        } - {"weight", "weight_scale", "zero_point", "bias"}
++        if _CTXKV and extra:
++            _log.warning(
++                "[draftopt] MUSE_DRAFT_CTXKV off: this drafter's qkv_proj has %s", sorted(extra)
++            )
++        elif _CTXKV and self._context_kv_proj is None:
 +            # [draftopt] MUSE_DRAFT_CTXKV: the stock MXFP8 context-K/V projection, reused for humming: one GEMM over
 +            # every layer's (this rank's) K/V rows, loaded from the k_proj/v_proj tensors (_tee_context_kv).
 +            self._context_kv_proj = self._make_mxfp8_context_kv_proj(
@@ -176,7 +314,7 @@
      def embed_input_ids(self, input_ids: torch.Tensor) -> torch.Tensor:
          return super().embed_input_ids(input_ids) * self.input_embedding_scale
  
-@@ -563,13 +700,96 @@
+@@ -563,13 +737,96 @@
              scale=float(draft_config.get("output_multiplier", 1.0)),
              soft_cap=softcap if softcap > 0 else None,
          )
@@ -276,9 +414,9 @@
  
  
  EntryClass = DFlash2Qwen3ForCausalLM
---- stock/dflash2_speculator.py	2026-12-19 21:13:43.447874035 +0300
-+++ dflash2_speculator.py	2026-12-19 21:17:25.019248349 +0300
-@@ -1,6 +1,8 @@
+--- stock/dflash2_speculator.py
++++ dflash2_speculator.py
+@@ -1,12 +1,15 @@
  # SPDX-License-Identifier: Apache-2.0
  # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
  
@@ -287,7 +425,71 @@
  from typing import Any
  
  import torch
-@@ -193,6 +195,18 @@
+ 
+ from vllm.config import VllmConfig
+ from vllm.config.compilation import CUDAGraphMode
++from vllm.model_executor.models import qwen3_dflash2
+ from vllm.triton_utils import tl, triton
+ from vllm.v1.worker.gpu.sample.gumbel import gumbel_noised_argmax, spec_step_seed
+ from vllm.v1.worker.gpu.spec_decode.dflash.speculator import DFlashSpeculator
+@@ -27,6 +30,7 @@
+     tokens_ptr,
+     realized_scores_ptr,
+     num_steps: tl.constexpr,
++    MAX_STEPS: tl.constexpr,  # [draftopt] row stride of tokens_ptr (num_steps can be smaller, MUSE_DRAFT_KWIDTH)
+     top_k: tl.constexpr,
+     BLOCK_K: tl.constexpr,
+     SAMPLE_PROBABILISTIC: tl.constexpr,
+@@ -75,7 +79,7 @@
+             mask=mask & valid,
+         )
+         token = tl.load(candidate_ptr + candidate_base + index, mask=valid, other=0)
+-        tl.store(tokens_ptr + flat, token, mask=valid)
++        tl.store(tokens_ptr + row * MAX_STEPS + step, token, mask=valid)
+         previous = index
+ 
+ 
+@@ -90,6 +94,7 @@
+     draft_logits_stride_0,
+     draft_logits_stride_1,
+     num_steps: tl.constexpr,
++    MAX_STEPS: tl.constexpr,  # [draftopt] row stride of cached_candidate_ptr
+     top_k: tl.constexpr,
+     BLOCK_K: tl.constexpr,
+ ):
+@@ -100,7 +105,7 @@
+     row = draft_logits_row(req_state, draft_logits_row_mapping_ptr)
+     mask = (row >= 0) & (offsets < top_k)
+     candidate_base = flat * top_k
+-    cache_base = (row * num_steps + step) * top_k
++    cache_base = (row * MAX_STEPS + step) * top_k
+     old_token_ids = tl.load(cached_candidate_ptr + cache_base + offsets, mask=mask)
+     logits_base = (
+         draft_logits_ptr + row * draft_logits_stride_0 + step * draft_logits_stride_1
+@@ -119,6 +124,7 @@
+         self, max_num_reqs: int, num_steps: int, top_k: int, device: torch.device
+     ):
+         self.num_steps = num_steps
++        self.max_steps = num_steps  # [draftopt] num_steps follows the scheduled draft length, this stays
+         self.top_k = top_k
+         self.scores = torch.empty(
+             max_num_reqs, num_steps, top_k, dtype=torch.float32, device=device
+@@ -154,6 +160,7 @@
+             draft_tokens,
+             self.scores,
+             num_steps=self.num_steps,
++            MAX_STEPS=self.max_steps,
+             top_k=self.top_k,
+             BLOCK_K=block_k,
+             SAMPLE_PROBABILISTIC=draft_logits is not None,
+@@ -187,12 +194,30 @@
+             draft_logits.values.stride(0),
+             draft_logits.values.stride(1),
+             num_steps=self.num_steps,
++            MAX_STEPS=self.max_steps,
+             top_k=self.top_k,
+             BLOCK_K=block_k,
+             num_warps=1,
          )
  
  
@@ -300,13 +502,18 @@
 +_SKIP_PAD = os.environ.get("MUSE_DRAFT_SKIP_PAD", "0") == "1"
 +_PROMPT_TAIL = os.environ.get("MUSE_DRAFT_TAIL", "0") == "1"
 +_CHECK = os.environ.get("MUSE_DRAFT_SKIP_PAD_CHECK", "0") == "1"  # debug: verify skipped rows are PAD (syncs)
++# [draftopt] MUSE_DRAFT_KWIDTH=1: run the drafter at the draft length the scheduler picked for the step. Stock DFlash
++# always runs num_speculative_tokens + 1 query rows per request and the runner drops the drafts past the step's K, so
++# with NSPEC=15 a K=7 step pays for 16 rows. Here every K of MUSE_ADAPTK (or of the SPEC_SCHEDULE) gets its own graphs
++# and its own convolution block. Context rows are those of the previous K; rows past the graph's run eagerly.
++_KWIDTH = os.environ.get("MUSE_DRAFT_KWIDTH", "0") == "1"
 +_log = logging.getLogger(__name__)
 +
 +
  class DFlash2Speculator(DFlashSpeculator):
      _speculator_name = "DFlash2"
      _candidate_top_k_key = "selector_top_k"
-@@ -204,6 +218,117 @@
+@@ -204,6 +229,161 @@
          self.candidate_sampler = CandidateSampler(
              self.max_num_reqs, self.num_speculative_steps, self.top_k, device
          )
@@ -323,6 +530,39 @@
 +            _log.warning("[draftopt] skip null-slot context rows: tail %d (prompt tail %s)",
 +                         self._ctx_tail, _PROMPT_TAIL)
 +        self.ctx_rows_skipped = 0
++        self._full_steps = self.num_speculative_steps
++        self._query_extra = self.num_query_per_req - self.num_speculative_steps
++        self._widths = [self._full_steps]
++        if _KWIDTH and not self.enable_adaptive_verification:
++            ks = [int(k) for k in os.environ.get("MUSE_ADAPTK", "").replace("/", " ").split()]
++            if not ks:
++                schedule = getattr(vllm_config.speculative_config, "num_speculative_tokens_per_batch_size", None) or []
++                ks = [int(entry[-1]) for entry in schedule]
++            self._widths = sorted({k for k in ks if 0 < k < self._full_steps} | {self._full_steps})
++            _log.warning("[draftopt] drafter width follows the scheduled draft length: %s", self._widths)
++
++    def _use_width(self, steps: int) -> None:
++        self.num_speculative_steps = self.candidate_sampler.num_steps = steps
++        self.num_query_per_req = steps + self._query_extra
++        qwen3_dflash2.CONV_BLOCK_OVERRIDE = self.num_query_per_req
++        self.query_cudagraph_manager = getattr(self, f"_query_graphs_{steps}", None)
++
++    def init_cudagraph_manager(self, cudagraph_mode: CUDAGraphMode) -> None:
++        if len(self._widths) == 1:
++            return super().init_cudagraph_manager(cudagraph_mode)
++        for steps in self._widths:  # the largest last, so the stock width stays active
++            self._use_width(steps)
++            super().init_cudagraph_manager(cudagraph_mode)
++            # one attribute per width: vLLM's graph memory profiling drops the managers it finds in vars(self)
++            setattr(self, f"_query_graphs_{steps}", self.query_cudagraph_manager)
++
++    def capture(self) -> None:
++        if len(self._widths) == 1:
++            return super().capture()
++        for steps in reversed(self._widths):  # largest first: the graph pool is sized once
++            self._use_width(steps)
++            super().capture()
++        self._use_width(self._full_steps)
 +
 +    def _context_keep_ranges(self, input_batch) -> list[tuple[int, int]] | None:
 +        """Row ranges of this step's context whose drafter KV can be backed; None = every row (stock)."""
@@ -353,6 +593,17 @@
 +        return keep
 +
 +    def propose(self, input_batch, *args, dummy_run: bool = False, **kwargs):
++        if len(self._widths) > 1:
++            k = kwargs.get("num_speculative_tokens")
++            if k:  # None = full width (warmup); 0 = context K/V only
++                self._use_width(next(w for w in self._widths if w >= k))
++                try:
++                    return self._propose(input_batch, *args, dummy_run=dummy_run, **kwargs)
++                finally:
++                    self._use_width(self._full_steps)
++        return self._propose(input_batch, *args, dummy_run=dummy_run, **kwargs)
++
++    def _propose(self, input_batch, *args, dummy_run: bool = False, **kwargs):
 +        self._ctx_keep = None
 +        if self._ctx_tail and not dummy_run and input_batch.has_prefill:
 +            self._ctx_keep = self._context_keep_ranges(input_batch)
@@ -424,3 +675,28 @@
  
      def draft_logits_spec(self, vllm_config: VllmConfig) -> tuple[torch.dtype, float]:
          # fp32 so the walk and the rejection that checks it read the same
+@@ -262,7 +442,11 @@
+         scores = self._score_candidates(
+             candidate_ids, unary_logits.view_as(candidate_ids), hidden_states
+         )
+-        return candidate_ids, scores
++        # [draftopt] A NaN score passes the block verifier (every comparison with it is false), so one overflow in the
++        # drafter puts a wrong token into sampled output. Draw such a step uniformly from its candidates instead: a
++        # valid proposal like any other, which the target accepts or rejects correctly.
++        finite = torch.isfinite(scores).flatten(2).all(-1)[:, :, None, None]
++        return candidate_ids, torch.where(finite, scores, torch.zeros_like(scores))
+ 
+     def _score_candidates(
+         self,
+@@ -274,6 +458,8 @@
+         anchor_token_ids = self.input_buffers.input_ids[
+             : num_reqs * self.num_query_per_req : self.num_query_per_req
+         ]
+-        return self.model.model.candidate_selector(
+-            candidate_ids, unary_logits, hidden_states, anchor_token_ids
+-        )
++        selector = self.model.model.candidate_selector
++        if self.num_speculative_steps != self._full_steps:
++            # compiled for the full width only; the plain forward launches the same kernels inside the graph
++            selector = selector.forward
++        return selector(candidate_ids, unary_logits, hidden_states, anchor_token_ids)

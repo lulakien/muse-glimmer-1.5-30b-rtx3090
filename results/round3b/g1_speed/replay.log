@@ -1,0 +1,96 @@
+{
+ "solo": {
+  "reasoning": {
+   "tokens": 3264,
+   "tok_per_step": 3.6674157303370785,
+   "ms_per_tok": 6.8667845741433045,
+   "tok_s": 145.62856737423706,
+   "step_ms_p50": 24.478105498928926,
+   "gap_ms_max": 31.225596998410765
+  },
+  "call": {
+   "tokens": 3246,
+   "tok_per_step": 8.844686648501362,
+   "ms_per_tok": 3.0677559174368914,
+   "tok_s": 325.97117466747466,
+   "step_ms_p50": 27.807399001176236,
+   "gap_ms_max": 31.358186002762523
+  },
+  "ttft_warm_s": {
+   "p50": 0.4007600730001286,
+   "max": 1.535118842999509
+  },
+  "ttft_cold_s": [
+   6.79,
+   6.76,
+   6.81
+  ],
+  "uncached_warm_p50": 518,
+  "turns": 26,
+  "out_tokens": 6536,
+  "no_tool_call": 2,
+  "truncated": 1,
+  "std_turn_ms": 2699.61651604717
+ },
+ "copy_probe": {
+  "reasoning": {
+   "tokens": 47,
+   "tok_per_step": 11.75,
+   "ms_per_tok": 2.3232511063744163,
+   "tok_s": 430.4313026070456,
+   "step_ms_p50": 27.46360899800493,
+   "gap_ms_max": 29.443127001286484
+  },
+  "call": {
+   "tokens": 58,
+   "tok_per_step": 6.444444444444445,
+   "ms_per_tok": 4.283456948291257,
+   "tok_s": 233.45629758200715,
+   "step_ms_p50": 27.49961900190101,
+   "gap_ms_max": 28.382813001371687
+  },
+  "ttft_warm_s": null,
+  "ttft_cold_s": [
+   0.81
+  ],
+  "uncached_warm_p50": null,
+  "turns": 1,
+  "out_tokens": 106,
+  "no_tool_call": 0,
+  "truncated": 0
+ },
+ "three_agents": {
+  "reasoning": {
+   "tokens": 4915,
+   "tok_per_step": 3.168923275306254,
+   "ms_per_tok": 12.612578735708096,
+   "tok_s": 79.28592724411308,
+   "step_ms_p50": 28.635151000344194,
+   "gap_ms_max": 842.8106530009245
+  },
+  "call": {
+   "tokens": 3616,
+   "tok_per_step": 7.517671517671518,
+   "ms_per_tok": 5.236716484788842,
+   "tok_s": 190.95935456974095,
+   "step_ms_p50": 28.622179001104087,
+   "gap_ms_max": 828.2077819967526
+  },
+  "ttft_warm_s": {
+   "p50": 0.590136019000056,
+   "max": 4.800341952999588
+  },
+  "ttft_cold_s": [
+   3.87,
+   9.64,
+   15.49
+  ],
+  "uncached_warm_p50": 477,
+  "turns": 24,
+  "out_tokens": 8555,
+  "no_tool_call": 3,
+  "truncated": 3,
+  "std_turn_ms": 4754.856167935624
+ },
+ "wall_s": 124.79568672180176
+}

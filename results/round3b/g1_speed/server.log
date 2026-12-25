@@ -1,0 +1,845 @@
+(APIServer pid=1) INFO 12-25 00:11:05 [startup.py:38] 
+(APIServer pid=1) INFO 12-25 00:11:05 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=1) INFO 12-25 00:11:05 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.1.dev26393+gf247de72b
+(APIServer pid=1) INFO 12-25 00:11:05 [startup.py:38]   █▄█▀ █     █     █     █  model   /models/model
+(APIServer pid=1) INFO 12-25 00:11:05 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1) INFO 12-25 00:11:05 [startup.py:38] 
+(APIServer pid=1) INFO 12-25 00:11:05 [startup.py:96] non-default args: {'model_tag': '/models/model', 'chat_template': '/root/.cache/chat_template.serve.jinja', 'enable_auto_tool_choice': True, 'tool_call_parser': 'muse_glimmer', 'enable_prompt_tokens_details': True, 'model': '/models/model', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 262144, 'max_logprobs': 0, 'served_model_name': ['muse-glimmer-1.5-30b'], 'reasoning_parser': 'muse_glimmer', 'disable_custom_all_reduce': True, 'gpu_memory_utilization': 0.95, 'enable_prefix_caching': True, 'language_model_only': True, 'max_num_batched_tokens': 2048, 'max_num_seqs': 4, 'cache_aware_admission_threshold': 0.0, 'speculative_config': {'method': 'dflash', 'model': '/models/muse-dflash2', 'num_speculative_tokens': 15, 'num_speculative_tokens_per_batch_size': [[1, 4, 15]], 'draft_sample_method': 'probabilistic', 'rejection_sample_method': 'block'}}
+(APIServer pid=1) INFO 12-25 00:11:05 [model.py:789] Resolved architecture: MuseGlimmerForConditionalGeneration
+(APIServer pid=1) WARNING 12-25 00:11:05 [model.py:2754] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=1) INFO 12-25 00:11:05 [model.py:2407] Using max model len 262144
+(APIServer pid=1) INFO 12-25 00:11:05 [muse_pov.py:536] [pov] prefill all-reduce overlap installed on vllm.model_executor.models.muse_glimmer.MuseGlimmerForCausalLM (parts=1, attn split=False, min tokens=768)
+(APIServer pid=1) INFO 12-25 00:11:05 [model.py:1043] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(APIServer pid=1) INFO 12-25 00:11:06 [model.py:1100] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=1) INFO 12-25 00:11:06 [model.py:789] Resolved architecture: DFlash2DraftModel
+(APIServer pid=1) WARNING 12-25 00:11:06 [model.py:2754] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=1) INFO 12-25 00:11:06 [model.py:2407] Using max model len 1048576
+(APIServer pid=1) INFO 12-25 00:11:06 [speculative.py:1628] Overriding draft model max model len from 1048576 to 262144
+(APIServer pid=1) INFO 12-25 00:11:06 [kernel.py:573] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=1) WARNING 12-25 00:11:06 [vllm.py:2478] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(APIServer pid=1) WARNING 12-25 00:11:06 [vllm.py:2329] Auto-initialization of reasoning token IDs failed. Please check whether your reasoning parser has implemented the `reasoning_start_str` and `reasoning_end_str`.
+(APIServer pid=1) INFO 12-25 00:11:06 [keepans.py:143] [keepans] the date in the system prompt stays fixed per conversation
+(APIServer pid=1) INFO 12-25 00:11:09 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=98) INFO 12-25 00:11:12 [core.py:156] Initializing a V1 LLM engine (v0.1.dev26393+gf247de72b) with config: model='/models/model', speculative_config=SpeculativeConfig(method='dflash', model='/models/muse-dflash2', num_spec_tokens=15), tokenizer='/models/model', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=262144, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=humming, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='muse_glimmer', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=muse-glimmer-1.5-30b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 12, 16, 24, 32, 36, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128], 'max_prefill_cudagraph_capture_tokens': 128, 'decode_cudagraph_capture_request_sizes': [1, 2, 3, 4], 'max_decode_cudagraph_capture_requests': 4, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 128, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=98) INFO 12-25 00:11:13 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_86ad372e124f408dae36ac9edde6fac6 backend=nccl
+(EngineCore pid=98) INFO 12-25 00:11:13 [parallel_state.py:2465] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=98) INFO 12-25 00:11:13 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=98) INFO 12-25 00:11:13 [muse_pov.py:536] [pov] prefill all-reduce overlap installed on vllm.model_executor.models.muse_glimmer.MuseGlimmerForCausalLM (parts=1, attn split=False, min tokens=768)
+(EngineCore pid=98) WARNING 12-25 00:11:13 [speculator.py:242] [draftopt] skip null-slot context rows: tail 2078 (prompt tail False)
+(EngineCore pid=98) WARNING 12-25 00:11:13 [speculator.py:254] [draftopt] drafter width follows the scheduled draft length: [3, 7, 11, 15]
+(EngineCore pid=98) WARNING 12-25 00:11:13 [sampdraft.py:37] [sampdraft] drafts sampled at temperature x 0.6
+(EngineCore pid=98) INFO 12-25 00:11:13 [model_runner.py:422] Loading model from scratch...
+(EngineCore pid=98) INFO 12-25 00:11:13 [muse_gqa_attn.py:377] [gqa_attn] GQA-packed verify attention enabled for FlashAttention layers (kinds ['draft', 'full', 'swa'], max_query_len <= 16)
+(EngineCore pid=98) INFO 12-25 00:11:14 [flash_attn.py:1201] Using FlashAttention version 2
+(EngineCore pid=98) INFO 12-25 00:11:14 [interfaces.py:308] Contains out of vocabulary multimodal tokens? False
+(EngineCore pid=98) INFO 12-25 00:11:14 [base_loader.py:149] Initializing model took 0.234991 seconds
+(EngineCore pid=98) INFO 12-25 00:11:14 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 16.96 GiB. Available RAM: 49.60 GiB.
+(EngineCore pid=98) INFO 12-25 00:11:14 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/6 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  17% Completed | 1/6 [00:00<00:01,  2.95it/s]
+Loading safetensors checkpoint shards:  33% Completed | 2/6 [00:00<00:01,  2.86it/s]
+Loading safetensors checkpoint shards:  50% Completed | 3/6 [00:01<00:01,  2.83it/s]
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.0.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.0.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.1.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.1.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.10.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.10.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.11.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.11.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.12.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.12.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.13.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.13.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.14.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.14.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.15.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.15.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.16.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.16.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.17.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.17.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.18.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.18.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.19.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.19.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.2.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.2.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.20.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.20.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.21.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.21.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.22.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.22.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.23.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.23.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.24.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.24.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.24.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.24.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.25.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.25.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.25.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.25.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.26.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.26.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.26.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.26.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.27.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.27.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.27.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.27.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.28.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.28.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.28.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.28.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.29.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.29.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.29.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.29.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.3.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.3.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.30.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.30.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.30.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.30.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.31.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.31.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.31.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.31.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.32.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.32.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.32.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.32.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.33.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.33.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.33.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.33.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.34.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.34.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.34.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.34.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.35.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.35.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.35.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.35.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.36.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.36.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.36.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.36.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.37.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.37.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.37.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.37.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.38.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.38.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.38.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.38.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.39.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.39.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.39.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.39.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.4.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.4.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.40.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.40.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.40.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.40.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.41.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.41.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.41.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.41.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.42.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.42.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.42.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.42.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.43.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.43.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.43.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.43.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.44.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.44.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.44.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.44.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.45.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.45.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.45.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.45.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.46.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.46.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.46.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.46.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.47.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.47.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.47.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.47.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.48.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.48.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.48.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.48.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.49.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.49.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.49.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.49.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.5.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.5.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.50.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.50.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.50.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.50.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.51.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.51.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.51.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.51.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.6.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.6.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.7.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.7.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.8.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.8.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.9.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:15 [utils.py:344] Attempted to load weight model.layers.9.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+Loading safetensors checkpoint shards:  67% Completed | 4/6 [00:01<00:00,  3.94it/s]
+Loading safetensors checkpoint shards: 100% Completed | 6/6 [00:01<00:00,  6.68it/s]
+Loading safetensors checkpoint shards: 100% Completed | 6/6 [00:01<00:00,  4.72it/s]
+
+(EngineCore pid=98) INFO 12-25 00:11:15 [default_loader.py:570] Loading weights took 1.27 seconds
+(EngineCore pid=98) WARNING 12-25 00:11:15 [schema.py:277] Humming runs uint4 activations as unquantized. Set VLLM_STRICT_QUANT_SCHEME=1 to forbid this fallback.
+(EngineCore pid=98) INFO 12-25 00:11:15 [utils.py:418] Backends selected for MuseGlimmerForCausalLM (/models/model):
+(EngineCore pid=98) INFO 12-25 00:11:15 [utils.py:418]   layer     | count | backend             | modules
+(EngineCore pid=98) INFO 12-25 00:11:15 [utils.py:418]   attention |    52 | FLASH_ATTN          | model.layers.[0-51].self_attn.attn
+(EngineCore pid=98) INFO 12-25 00:11:15 [utils.py:418]   linear    |     1 | Int4EmbeddingMethod | model.embed_tokens
+(EngineCore pid=98) INFO 12-25 00:11:15 [utils.py:418]   linear    |   209 | HummingLinearMethod | model.layers.[0-51].self_attn.{qkvg_proj,o_proj}, model.layers.[0-51].mlp.{gate_up_proj,down_proj}, lm_head
+(EngineCore pid=98) INFO 12-25 00:11:15 [eagle3_utils.py:30] Using Eagle3 auxiliary layers from config: (2, 14, 26, 38, 50)
+(EngineCore pid=98) INFO 12-25 00:11:15 [kernel.py:573] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(EngineCore pid=98) WARNING 12-25 00:11:15 [vllm.py:2478] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(EngineCore pid=98) WARNING 12-25 00:11:16 [vllm.py:2329] Auto-initialization of reasoning token IDs failed. Please check whether your reasoning parser has implemented the `reasoning_start_str` and `reasoning_end_str`.
+(EngineCore pid=98) WARNING 12-25 00:11:16 [qwen3_dflash2.py:687] [draftopt] context K/V: one GEMM over the K/V rows only
+(EngineCore pid=98) INFO 12-25 00:11:16 [base_loader.py:149] Initializing model took 0.090964 seconds
+(EngineCore pid=98) INFO 12-25 00:11:16 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 1.63 GiB. Available RAM: 49.15 GiB.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00, 636.46it/s]
+
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight candidate_selector.hidden_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight candidate_selector.predecessor_codebook with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight candidate_selector.successor_codebook with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight hidden_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.0.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.0.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.0.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.0.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.0.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.0.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.1.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.1.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.1.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.1.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.1.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.1.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.2.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.2.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.2.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.2.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.2.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.2.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.3.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.3.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.3.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.3.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.3.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.3.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.4.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.4.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.4.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.4.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.4.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight layers.4.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) WARNING 12-25 00:11:16 [utils.py:344] Attempted to load weight norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=98) INFO 12-25 00:11:17 [default_loader.py:570] Loading weights took 0.19 seconds
+(EngineCore pid=98) INFO 12-25 00:11:17 [utils.py:418] Backends selected for DFlash2Qwen3ForCausalLM (/models/muse-dflash2):
+(EngineCore pid=98) INFO 12-25 00:11:17 [utils.py:418]   layer     | count | backend                 | modules
+(EngineCore pid=98) INFO 12-25 00:11:17 [utils.py:418]   attention |     5 | FLASH_ATTN              | model.layers.[0-4].self_attn.attn
+(EngineCore pid=98) INFO 12-25 00:11:17 [utils.py:418]   linear    |    23 | HummingLinearMethod     | model.layers.[0-4].self_attn.{qkv_proj,o_proj}, model.layers.[0-4].mlp.{gate_up_proj,down_proj}, model.{fc,_context_kv_proj}, lm_head
+(EngineCore pid=98) INFO 12-25 00:11:17 [utils.py:418]   linear    |    11 | unquantized [w=float16] | model.layers.[0-4].attention_conv.kernel_projection, model.layers.[0-4].mlp_conv.kernel_projection, model.candidate_selector.hidden_projection
+(EngineCore pid=98) INFO 12-25 00:11:17 [utils.py:418]   linear    |     1 | Int4EmbeddingMethod     | model.embed_tokens
+(EngineCore pid=98) INFO 12-25 00:11:17 [model_runner.py:462] Model loading took 15.5 GiB memory and 3.430924 seconds
+(EngineCore pid=98) INFO 12-25 00:11:17 [topk_topp_sampler.py:132] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=98) INFO 12-25 00:11:17 [torch_utils.py:302] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=98) INFO 12-25 00:11:17 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=98) WARNING 12-25 00:11:17 [kv_cache_planning.py:390] Add 8 padding layers, may waste at most 160.00% KV cache memory
+[tiles] 39936x6656: (8,16] (16, 512, 64), (16,32] (32, 512, 64), (32,48] (48, 512, 64)
+[tiles] 6656x19968: (8,16] (16, 64, 128), (16,32] (32, 64, 128)
+(EngineCore pid=98) INFO 12-25 00:11:19 [muse_had8.py:205] [had8] own INT8 GEMM tile from 1024 rows on, bit-identical to cutlass_scaled_mm
+(EngineCore pid=98) INFO 12-25 00:11:19 [muse_had8.py:207] [had8] self-check over 104 weights: worst relative error gate_up 0.0127 (layer 18), down 0.0135 (layer 11)
+(EngineCore pid=98) INFO 12-25 00:11:19 [muse_had8.py:180] [had8] Hadamard-128 INT8 prefill on: 104 linears (gate_up/down), scratch 254 MiB
+(EngineCore pid=98) INFO 12-25 00:11:20 [monitor.py:40] [backbone] Starting torch.compile
+[tiles] 8704x6656: (0,8] (8, 128, 128), (8,16] (16, 128, 128), (16,32] (32, 128, 128), (32,48] (48, 128, 128)
+[tiles] 6656x4096: (0,8] (8, 128, 128), (8,16] (16, 64, 128), (16,32] (32, 64, 128), (32,48] (48, 128, 128)
+(EngineCore pid=98) INFO 12-25 00:11:27 [backends.py:1065] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/55807f22ea/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=98) INFO 12-25 00:11:27 [backends.py:1122] [backbone] Dynamo bytecode transform time: 7.80 s
+(EngineCore pid=98) INFO 12-25 00:11:34 [backends.py:378] [backbone] Compiling a graph for compile range (1, 2048) takes 6.11 s
+(EngineCore pid=98) INFO 12-25 00:11:37 [backends.py:907] collected artifacts: 53 entries, 5 artifacts, 14153950 bytes total
+(EngineCore pid=98) INFO 12-25 00:11:37 [decorators.py:737] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/6096597d73c216ed94e7ae5fe30cc6f84cb3400b3c03deb9a32190e06d006ff3/rank_0_0/model
+(EngineCore pid=98) INFO 12-25 00:11:37 [monitor.py:62] [backbone] torch.compile took 17.49 s in total
+(EngineCore pid=98) INFO 12-25 00:11:40 [monitor.py:91] [backbone] Initial profiling/warmup run took 2.65 s
+[tiles] 6656x33280: not swept, humming's own tiles
+[tiles] 10240x6656: not swept, humming's own tiles
+(EngineCore pid=98) INFO 12-25 00:11:42 [monitor.py:40] [dflash_head] Starting torch.compile
+[tiles] 6144x6656: not swept, humming's own tiles
+(EngineCore pid=98) INFO 12-25 00:11:43 [backends.py:1065] [dflash_head] Using cache directory: /root/.cache/vllm/torch_compile_cache/55807f22ea/rank_0_0/dflash_head for vLLM's torch.compile
+(EngineCore pid=98) INFO 12-25 00:11:43 [backends.py:1122] [dflash_head] Dynamo bytecode transform time: 0.83 s
+(EngineCore pid=98) INFO 12-25 00:11:45 [backends.py:378] [dflash_head] Compiling a graph for compile range (1, 2048) takes 1.49 s
+(EngineCore pid=98) INFO 12-25 00:11:45 [backends.py:907] collected artifacts: 6 entries, 3 artifacts, 5673579 bytes total
+(EngineCore pid=98) INFO 12-25 00:11:45 [decorators.py:737] [dflash_head] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/79bd367c6f5fb9b279f816483eacdaca93c7b11ba4720605b4c5d8fa250023eb/rank_0_0/model
+(EngineCore pid=98) INFO 12-25 00:11:45 [monitor.py:62] [dflash_head] torch.compile took 2.94 s in total
+(EngineCore pid=98) INFO 12-25 00:11:46 [monitor.py:91] [dflash_head] Initial profiling/warmup run took 1.16 s
+[tiles] 202240x6656: not swept, humming's own tiles
+(EngineCore pid=98) INFO 12-25 00:11:48 [monitor.py:40] [dflash2_candidate_selector] Starting torch.compile
+(EngineCore pid=98) INFO 12-25 00:11:48 [backends.py:1065] [dflash2_candidate_selector] Using cache directory: /root/.cache/vllm/torch_compile_cache/55807f22ea/rank_0_0/dflash2_candidate_selector for vLLM's torch.compile
+(EngineCore pid=98) INFO 12-25 00:11:48 [backends.py:1122] [dflash2_candidate_selector] Dynamo bytecode transform time: 0.05 s
+(EngineCore pid=98) INFO 12-25 00:11:48 [backends.py:378] [dflash2_candidate_selector] Compiling a graph for compile range (1, 2048) takes 0.05 s
+(EngineCore pid=98) INFO 12-25 00:11:48 [backends.py:907] collected artifacts: 1 entries, 1 artifacts, 17983 bytes total
+(EngineCore pid=98) INFO 12-25 00:11:48 [decorators.py:737] [dflash2_candidate_selector] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/8fdbbbe47ebbfce1bfe0dc7c02be6374abe3cf30dcb9eeb0fdf079bd655c4c96/rank_0_0/model
+(EngineCore pid=98) INFO 12-25 00:11:48 [monitor.py:62] [dflash2_candidate_selector] torch.compile took 0.12 s in total
+(EngineCore pid=98) INFO 12-25 00:11:48 [monitor.py:91] [dflash2_candidate_selector] Initial profiling/warmup run took 0.00 s
+(EngineCore pid=98) INFO 12-25 00:11:48 [gpu_worker.py:862] Available KV cache memory: 5.72 GiB
+(EngineCore pid=98) INFO 12-25 00:11:48 [kv_cache_utils.py:908] kv cache group sizes (256, 256, 256, 256, 64)
+(EngineCore pid=98) INFO 12-25 00:11:48 [kv_cache_utils.py:909] kv lcm block sizes 256
+(EngineCore pid=98) INFO 12-25 00:11:48 [kernel_warmup.py:298] JIT kernel warmup starting.
+JIT kernel warmup (2 compile keys):   0%|          | 0/2 [00:00<?, ?kernel/s]JIT kernel warmup (2 compile keys): 100%|██████████| 2/2 [00:00<00:00, 314.76kernel/s, _DecoratedTritonJitKernel (1 keys)]
+(EngineCore pid=98) INFO 12-25 00:11:48 [kernel_warmup.py:308] JIT kernel warmup finished in 0.03s.
+(EngineCore pid=98) INFO 12-25 00:11:49 [muse_gqa_attn.py:366] [gqa_attn] draft layers: heads 32/8, max_query_len 16, cfg (32, 32, 16, 4, 2, 1), kv strides (131072, 2048, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:49 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 16, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:49 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 16, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:49 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 1, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:49 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 1, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:49 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 2, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:49 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 2, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:49 [muse_pov.py:441] [pov] prefill overlap: n=2048 parts=[(0, 2048)] copy-engine=False split-attention layers: 0 FlashAttention + 0 FlashInfer of 52, INT8 on
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 14, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 14, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 12, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 12, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 10, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 10, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 8, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 8, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 6, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 6, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 4, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:51 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 4, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:52 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 3, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:52 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 3, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/20 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   5%|▌         | 1/20 [00:00<00:02,  8.97it/s]Capturing CUDA graphs (PIECEWISE):  15%|█▌        | 3/20 [00:00<00:01, 10.41it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 5/20 [00:00<00:01, 11.18it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 7/20 [00:00<00:01, 11.83it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 9/20 [00:00<00:00, 12.45it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▌    | 11/20 [00:00<00:00, 12.90it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▌   | 13/20 [00:01<00:00, 14.55it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 16/20 [00:01<00:00, 16.98it/s]Capturing CUDA graphs (PIECEWISE):  95%|█████████▌| 19/20 [00:01<00:00, 18.87it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 20/20 [00:01<00:00, 15.18it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/16 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  19%|█▉        | 3/16 [00:00<00:00, 23.02it/s]Capturing CUDA graphs (FULL):  38%|███▊      | 6/16 [00:00<00:00, 25.74it/s]Capturing CUDA graphs (FULL):  62%|██████▎   | 10/16 [00:00<00:00, 29.16it/s]Capturing CUDA graphs (FULL):  88%|████████▊ | 14/16 [00:00<00:00, 31.38it/s]Capturing CUDA graphs (FULL): 100%|██████████| 16/16 [00:00<00:00, 30.27it/s]
+(EngineCore pid=98) INFO 12-25 00:11:52 [speculator.py:170] Capturing model for DFlash2 speculator...
+Capturing dflash2 CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing dflash2 CUDA graphs (FULL): 100%|██████████| 4/4 [00:00<00:00, 83.82it/s]
+(EngineCore pid=98) INFO 12-25 00:11:52 [speculator.py:170] Capturing model for DFlash2 speculator...
+(EngineCore pid=98) INFO 12-25 00:11:52 [muse_gqa_attn.py:366] [gqa_attn] draft layers: heads 32/8, max_query_len 12, cfg (32, 32, 16, 4, 2, 1), kv strides (131072, 2048, 256, 1)
+Capturing dflash2 CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing dflash2 CUDA graphs (FULL): 100%|██████████| 4/4 [00:00<00:00, 121.45it/s]
+(EngineCore pid=98) INFO 12-25 00:11:52 [speculator.py:170] Capturing model for DFlash2 speculator...
+(EngineCore pid=98) INFO 12-25 00:11:52 [muse_gqa_attn.py:366] [gqa_attn] draft layers: heads 32/8, max_query_len 8, cfg (32, 32, 16, 4, 2, 1), kv strides (131072, 2048, 256, 1)
+Capturing dflash2 CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing dflash2 CUDA graphs (FULL): 100%|██████████| 4/4 [00:00<00:00, 130.39it/s]
+(EngineCore pid=98) INFO 12-25 00:11:52 [speculator.py:170] Capturing model for DFlash2 speculator...
+(EngineCore pid=98) INFO 12-25 00:11:52 [muse_gqa_attn.py:366] [gqa_attn] draft layers: heads 32/8, max_query_len 4, cfg (32, 32, 16, 4, 2, 1), kv strides (131072, 2048, 256, 1)
+Capturing dflash2 CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing dflash2 CUDA graphs (FULL): 100%|██████████| 4/4 [00:00<00:00, 157.32it/s]
+(EngineCore pid=98) INFO 12-25 00:11:53 [model_runner.py:1248] Graph capturing finished in 3 secs, took 0.57 GiB
+(EngineCore pid=98) INFO 12-25 00:11:53 [gpu_worker.py:1233] Free memory on device (23.24/23.58 GiB) on startup. Desired GPU memory utilization is (0.95, 22.4 GiB). Actual usage is 15.88 GiB for consumed memory (weights + non-torch), 0.81 GiB for peak activation, and 0.57 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=5365308416` (5.0 GiB) to fit into requested memory, or `--kv-cache-memory=6271409152` (5.84 GiB) to fully utilize gpu memory. Current kv cache memory in use is 5.72 GiB.
+(EngineCore pid=98) INFO 12-25 00:11:53 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=98) INFO 12-25 00:11:54 [extensible_kv_cache.py:700] Memory after warmup: 6.75 GiB free, 0.03 GiB committed to the KV cache, 0.81 GiB kept for transient activations (0.81 GiB allocated at peak, 0.65 GiB of torch reservation growth); 1560 KV cache blocks (4.95 GiB) fit within the requested 22.4 GiB. Torch may reserve up to 17.47 GiB.
+(EngineCore pid=98) INFO 12-25 00:11:54 [kv_cache_utils.py:1218] GPU KV cache size: 341,641 tokens, Maximum concurrency for 262,144 tokens per request: 1.30x
+(EngineCore pid=98) INFO 12-25 00:11:54 [extensible_kv_cache.py:536] Extended KV cache to 1560 blocks (4.95 GiB).
+(EngineCore pid=98) INFO 12-25 00:11:54 [core.py:445] init engine (profile, create kv cache, warmup model) took 36.82 s (compilation: 20.55 s)
+(EngineCore pid=98) INFO 12-25 00:11:54 [adaptk.py:139] [adaptk] draft length from [3, 7, 11, 15], mode auto, table /adaptk/steptable_1gpu.json, decay 0.75
+(EngineCore pid=98) INFO 12-25 00:11:54 [kernel.py:573] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=1) INFO 12-25 00:11:54 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=1) INFO 12-25 00:11:54 [factories.py:109] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=1) INFO 12-25 00:11:54 [parser_manager.py:36] "auto" tool choice has been enabled.
+(APIServer pid=1) INFO 12-25 00:11:54 [hf.py:762] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1) WARNING 12-25 00:11:54 [model.py:2129] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 64, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1) INFO 12-25 00:11:54 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:189] Available routes are:
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /docs, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /load, Methods: GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /version, Methods: GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /kv_event_sources, Methods: GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /health, Methods: GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /health_generate, Methods: GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /metrics, Methods: GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /tokenize, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /detokenize, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/models, Methods: GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/systemone, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/decisions, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /ping, Methods: GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /ping, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /invocations, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/responses, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/completions, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/messages, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /generative_scoring, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/messages/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/responses/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /v1/completions/derender, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /inference/v1/generate, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-25 00:11:54 [launcher.py:199] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     172.17.0.1:39828 - "GET /v1/models HTTP/1.1" 200 OK
+(EngineCore pid=98) WARNING 12-25 00:11:56 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _prepare_dflash_inputs_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+INFO:     172.17.0.1:39844 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39846 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=98) INFO 12-25 00:11:57 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 32/2, max_query_len 7, cfg (64, 32, 32, 4, 2, 1), kv strides (131072, 512, 256, 1)
+(EngineCore pid=98) INFO 12-25 00:11:57 [muse_gqa_attn.py:366] [gqa_attn] full layers: heads 32/2, max_query_len 7, cfg (128, 32, 64, 8, 2, 4), kv strides (131072, 512, 256, 1)
+INFO:     172.17.0.1:39862 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39874 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39888 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39900 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39902 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39916 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39918 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39934 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39942 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39958 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39974 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39980 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39996 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40012 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:12:00 [segtok.py:78] [segtok] per-message tokenizer cache on
+INFO:     172.17.0.1:40016 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:12:04 [loggers.py:347] Engine 000: Avg prompt throughput: 131.7 tokens/s, Avg generation throughput: 66.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 6 reqs, GPU KV cache usage: 14.2%, Prefix cache hit rate: 15.9%
+(APIServer pid=1) INFO 12-25 00:12:04 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 8.36, Accepted throughput: 58.62 tokens/s, Drafted throughput: 111.17 tokens/s, Accepted: 618 tokens, Drafted: 1172 tokens, Verified: 1172 tokens, Per-position acceptance rate: 0.905, 0.786, 0.702, 0.583, 0.512, 0.488, 0.488, 0.381, 0.381, 0.381, 0.369, 0.369, 0.345, 0.345, 0.321, Avg Draft acceptance rate: 52.7%
+INFO:     172.17.0.1:37456 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37462 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37476 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37480 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37486 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37492 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37496 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37502 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37508 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37516 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37518 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:12:14 [loggers.py:347] Engine 000: Avg prompt throughput: 1616.4 tokens/s, Avg generation throughput: 10.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 15.7%, Prefix cache hit rate: 3.9%
+(APIServer pid=1) INFO 12-25 00:12:14 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 6.67, Accepted throughput: 8.50 tokens/s, Drafted throughput: 16.90 tokens/s, Accepted: 85 tokens, Drafted: 169 tokens, Verified: 169 tokens, Per-position acceptance rate: 1.000, 0.933, 0.733, 0.600, 0.467, 0.333, 0.333, 0.200, 0.200, 0.200, 0.133, 0.133, 0.133, 0.133, 0.133, Avg Draft acceptance rate: 50.3%
+(APIServer pid=1) INFO 12-25 00:12:24 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 21.9%, Prefix cache hit rate: 3.9%
+INFO:     172.17.0.1:41086 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41088 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41098 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41102 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=98) WARNING 12-25 00:12:36 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+INFO:     172.17.0.1:41116 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41124 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41126 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41128 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41132 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41144 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41174 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41172 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41184 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41194 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41208 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41214 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41228 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41240 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:12:44 [loggers.py:347] Engine 000: Avg prompt throughput: 6536.0 tokens/s, Avg generation throughput: 91.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 8 reqs, GPU KV cache usage: 1.0%, Prefix cache hit rate: 3.9%
+(APIServer pid=1) INFO 12-25 00:12:44 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 2.89, Accepted throughput: 61.60 tokens/s, Drafted throughput: 258.18 tokens/s, Accepted: 616 tokens, Drafted: 2582 tokens, Verified: 2582 tokens, Per-position acceptance rate: 0.623, 0.399, 0.255, 0.160, 0.092, 0.071, 0.067, 0.049, 0.037, 0.037, 0.028, 0.021, 0.021, 0.015, 0.015, Avg Draft acceptance rate: 23.9%
+INFO:     172.17.0.1:39168 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39174 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39184 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39194 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39198 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39216 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39240 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39208 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:12:54 [loggers.py:347] Engine 000: Avg prompt throughput: 101.1 tokens/s, Avg generation throughput: 124.1 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 3.6%, Prefix cache hit rate: 3.8%
+(APIServer pid=1) INFO 12-25 00:12:54 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 2.67, Accepted throughput: 77.59 tokens/s, Drafted throughput: 319.06 tokens/s, Accepted: 776 tokens, Drafted: 3191 tokens, Verified: 3191 tokens, Per-position acceptance rate: 0.652, 0.426, 0.249, 0.135, 0.080, 0.056, 0.032, 0.011, 0.011, 0.011, 0.004, 0.002, 0.000, 0.000, 0.000, Avg Draft acceptance rate: 24.3%
+INFO:     172.17.0.1:51304 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:51312 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:51326 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:13:04 [loggers.py:347] Engine 000: Avg prompt throughput: 19.8 tokens/s, Avg generation throughput: 208.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 4 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 3.8%
+(APIServer pid=1) INFO 12-25 00:13:04 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 2.17, Accepted throughput: 112.09 tokens/s, Drafted throughput: 388.86 tokens/s, Accepted: 1121 tokens, Drafted: 3889 tokens, Verified: 3889 tokens, Per-position acceptance rate: 0.575, 0.334, 0.178, 0.043, 0.018, 0.010, 0.008, 0.001, 0.001, 0.001, 0.000, 0.000, 0.000, 0.000, 0.000, Avg Draft acceptance rate: 28.8%
+INFO:     172.17.0.1:33724 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33738 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33744 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33754 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33756 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33766 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:13:14 [loggers.py:347] Engine 000: Avg prompt throughput: 39.8 tokens/s, Avg generation throughput: 103.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 3.8%
+(APIServer pid=1) INFO 12-25 00:13:14 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 2.49, Accepted throughput: 61.80 tokens/s, Drafted throughput: 309.00 tokens/s, Accepted: 618 tokens, Drafted: 3090 tokens, Verified: 3090 tokens, Per-position acceptance rate: 0.650, 0.353, 0.191, 0.109, 0.068, 0.048, 0.041, 0.010, 0.007, 0.005, 0.005, 0.005, 0.002, 0.000, 0.000, Avg Draft acceptance rate: 20.0%
+INFO:     172.17.0.1:52038 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52050 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52080 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52088 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52066 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52106 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52114 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52126 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:13:24 [loggers.py:347] Engine 000: Avg prompt throughput: 102.2 tokens/s, Avg generation throughput: 249.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 5 reqs, GPU KV cache usage: 1.4%, Prefix cache hit rate: 3.7%
+(APIServer pid=1) INFO 12-25 00:13:24 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 2.36, Accepted throughput: 143.89 tokens/s, Drafted throughput: 447.76 tokens/s, Accepted: 1439 tokens, Drafted: 4478 tokens, Verified: 4478 tokens, Per-position acceptance rate: 0.590, 0.341, 0.199, 0.065, 0.047, 0.037, 0.028, 0.010, 0.009, 0.009, 0.008, 0.006, 0.005, 0.003, 0.003, Avg Draft acceptance rate: 32.1%
+INFO:     172.17.0.1:48082 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48090 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48108 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48120 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48138 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48144 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48154 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48176 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48188 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:13:34 [loggers.py:347] Engine 000: Avg prompt throughput: 125.0 tokens/s, Avg generation throughput: 305.2 tokens/s, Running: 3 reqs, Waiting: 0 reqs, Finished: 4 reqs, GPU KV cache usage: 4.5%, Prefix cache hit rate: 3.7%
+(APIServer pid=1) INFO 12-25 00:13:34 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 4.95, Accepted throughput: 245.40 tokens/s, Drafted throughput: 583.50 tokens/s, Accepted: 2454 tokens, Drafted: 5835 tokens, Verified: 5835 tokens, Per-position acceptance rate: 0.795, 0.671, 0.548, 0.438, 0.362, 0.319, 0.262, 0.121, 0.105, 0.097, 0.084, 0.045, 0.042, 0.035, 0.027, Avg Draft acceptance rate: 42.1%
+INFO:     172.17.0.1:48348 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48364 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48368 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48374 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48386 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48414 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48430 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48434 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48438 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48458 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:13:44 [loggers.py:347] Engine 000: Avg prompt throughput: 146.1 tokens/s, Avg generation throughput: 189.2 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 6 reqs, GPU KV cache usage: 3.3%, Prefix cache hit rate: 3.6%
+(APIServer pid=1) INFO 12-25 00:13:44 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 4.77, Accepted throughput: 151.18 tokens/s, Drafted throughput: 428.66 tokens/s, Accepted: 1512 tokens, Drafted: 4287 tokens, Verified: 4287 tokens, Per-position acceptance rate: 0.783, 0.608, 0.504, 0.379, 0.329, 0.282, 0.217, 0.122, 0.097, 0.097, 0.090, 0.070, 0.067, 0.062, 0.062, Avg Draft acceptance rate: 35.3%
+INFO:     172.17.0.1:57476 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57490 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57498 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:13:54 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 184.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 4 reqs, GPU KV cache usage: 15.2%, Prefix cache hit rate: 3.1%
+(APIServer pid=1) INFO 12-25 00:13:54 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 4.49, Accepted throughput: 145.09 tokens/s, Drafted throughput: 330.79 tokens/s, Accepted: 1451 tokens, Drafted: 3308 tokens, Verified: 3308 tokens, Per-position acceptance rate: 0.786, 0.615, 0.507, 0.394, 0.322, 0.264, 0.216, 0.103, 0.094, 0.091, 0.077, 0.010, 0.005, 0.002, 0.000, Avg Draft acceptance rate: 43.9%
+INFO:     172.17.0.1:36604 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36620 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36634 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36644 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36654 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36662 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36676 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36684 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36696 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36706 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36722 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36726 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36742 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36756 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36764 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36778 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36786 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36798 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36812 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36814 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36824 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36826 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36838 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36846 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36856 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:14:04 [loggers.py:347] Engine 000: Avg prompt throughput: 3506.4 tokens/s, Avg generation throughput: 2.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 25 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 76.3%
+INFO:     172.17.0.1:57860 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57862 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57868 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57870 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57886 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57888 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:14:14 [loggers.py:347] Engine 000: Avg prompt throughput: 1650.0 tokens/s, Avg generation throughput: 0.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 6 reqs, GPU KV cache usage: 16.8%, Prefix cache hit rate: 77.6%
+INFO:     172.17.0.1:52720 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52736 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52744 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:14:24 [loggers.py:347] Engine 000: Avg prompt throughput: 2399.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 16.8%, Prefix cache hit rate: 76.5%
+INFO:     172.17.0.1:33580 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33586 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33594 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33598 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33600 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33616 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33618 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33634 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33640 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33654 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33660 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33670 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33676 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33684 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:14:34 [loggers.py:347] Engine 000: Avg prompt throughput: 1600.0 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 15.2%, Prefix cache hit rate: 74.6%
+INFO:     172.17.0.1:57708 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57724 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57728 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57740 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57744 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57752 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57762 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57772 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:14:44 [loggers.py:347] Engine 000: Avg prompt throughput: 3387.9 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 8.1%, Prefix cache hit rate: 74.0%
+(APIServer pid=1) INFO 12-25 00:14:44 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 5.59, Accepted throughput: 38.10 tokens/s, Drafted throughput: 92.49 tokens/s, Accepted: 381 tokens, Drafted: 925 tokens, Verified: 925 tokens, Per-position acceptance rate: 0.711, 0.590, 0.482, 0.434, 0.434, 0.337, 0.313, 0.169, 0.169, 0.169, 0.169, 0.169, 0.169, 0.145, 0.133, Avg Draft acceptance rate: 41.2%
+INFO:     172.17.0.1:40376 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40386 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40400 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40414 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40422 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40426 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40440 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40450 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40462 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40464 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40476 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40478 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40488 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40502 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:14:54 [loggers.py:347] Engine 000: Avg prompt throughput: 1693.8 tokens/s, Avg generation throughput: 32.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 8.5%, Prefix cache hit rate: 67.9%
+(APIServer pid=1) INFO 12-25 00:14:54 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 5.69, Accepted throughput: 27.70 tokens/s, Drafted throughput: 62.09 tokens/s, Accepted: 277 tokens, Drafted: 621 tokens, Verified: 621 tokens, Per-position acceptance rate: 0.746, 0.576, 0.525, 0.508, 0.475, 0.407, 0.339, 0.153, 0.153, 0.153, 0.153, 0.153, 0.119, 0.119, 0.119, Avg Draft acceptance rate: 44.6%
+(APIServer pid=1) INFO 12-25 00:15:04 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 18.3%, Prefix cache hit rate: 67.9%
+INFO:     172.17.0.1:52544 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52558 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52576 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52580 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52582 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:15:24 [loggers.py:347] Engine 000: Avg prompt throughput: 6571.5 tokens/s, Avg generation throughput: 25.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 4.4%, Prefix cache hit rate: 65.6%
+(APIServer pid=1) INFO 12-25 00:15:24 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 6.14, Accepted throughput: 22.60 tokens/s, Drafted throughput: 47.60 tokens/s, Accepted: 226 tokens, Drafted: 476 tokens, Verified: 476 tokens, Per-position acceptance rate: 0.841, 0.636, 0.523, 0.477, 0.455, 0.409, 0.364, 0.182, 0.182, 0.182, 0.182, 0.182, 0.182, 0.182, 0.159, Avg Draft acceptance rate: 47.5%
+(APIServer pid=1) INFO 12-25 00:15:34 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 17.8%, Prefix cache hit rate: 65.6%
+INFO:     172.17.0.1:55476 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55480 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:15:54 [loggers.py:347] Engine 000: Avg prompt throughput: 6570.8 tokens/s, Avg generation throughput: 17.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 20.3%, Prefix cache hit rate: 67.6%
+(APIServer pid=1) INFO 12-25 00:15:54 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 5.81, Accepted throughput: 14.90 tokens/s, Drafted throughput: 32.90 tokens/s, Accepted: 149 tokens, Drafted: 329 tokens, Verified: 329 tokens, Per-position acceptance rate: 0.774, 0.581, 0.516, 0.452, 0.452, 0.387, 0.355, 0.161, 0.161, 0.161, 0.161, 0.161, 0.161, 0.161, 0.161, Avg Draft acceptance rate: 45.3%
+INFO:     172.17.0.1:53674 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:53676 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:53682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:16:04 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 8.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 17.3%, Prefix cache hit rate: 63.9%
+(APIServer pid=1) INFO 12-25 00:16:04 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 7.46, Accepted throughput: 8.40 tokens/s, Drafted throughput: 17.90 tokens/s, Accepted: 84 tokens, Drafted: 179 tokens, Verified: 179 tokens, Per-position acceptance rate: 0.846, 0.692, 0.615, 0.615, 0.615, 0.615, 0.615, 0.308, 0.308, 0.231, 0.231, 0.231, 0.231, 0.154, 0.154, Avg Draft acceptance rate: 46.9%
+(APIServer pid=1) INFO 12-25 00:16:14 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 22.9%, Prefix cache hit rate: 63.9%
+(APIServer pid=1) INFO 12-25 00:16:24 [loggers.py:347] Engine 000: Avg prompt throughput: 6542.1 tokens/s, Avg generation throughput: 4.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 20.3%, Prefix cache hit rate: 63.9%
+(APIServer pid=1) INFO 12-25 00:16:24 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 3.62, Accepted throughput: 3.40 tokens/s, Drafted throughput: 13.10 tokens/s, Accepted: 34 tokens, Drafted: 131 tokens, Verified: 131 tokens, Per-position acceptance rate: 0.846, 0.538, 0.385, 0.308, 0.231, 0.154, 0.154, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, Avg Draft acceptance rate: 26.0%
+INFO:     172.17.0.1:35350 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35354 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35356 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35358 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35360 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35368 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35378 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35394 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35410 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35432 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35444 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:16:34 [loggers.py:347] Engine 000: Avg prompt throughput: 1762.2 tokens/s, Avg generation throughput: 50.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 4 reqs, GPU KV cache usage: 10.3%, Prefix cache hit rate: 65.6%
+(APIServer pid=1) INFO 12-25 00:16:34 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 7.58, Accepted throughput: 46.70 tokens/s, Drafted throughput: 81.69 tokens/s, Accepted: 467 tokens, Drafted: 817 tokens, Verified: 817 tokens, Per-position acceptance rate: 0.789, 0.648, 0.620, 0.606, 0.563, 0.535, 0.479, 0.324, 0.324, 0.310, 0.296, 0.282, 0.268, 0.268, 0.268, Avg Draft acceptance rate: 57.2%
+INFO:     172.17.0.1:34594 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34606 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34618 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34626 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34634 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:16:44 [loggers.py:347] Engine 000: Avg prompt throughput: 746.5 tokens/s, Avg generation throughput: 101.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 10.1%, Prefix cache hit rate: 66.5%
+(APIServer pid=1) INFO 12-25 00:16:44 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 3.46, Accepted throughput: 72.00 tokens/s, Drafted throughput: 241.49 tokens/s, Accepted: 720 tokens, Drafted: 2415 tokens, Verified: 2415 tokens, Per-position acceptance rate: 0.778, 0.584, 0.379, 0.242, 0.177, 0.116, 0.082, 0.020, 0.020, 0.020, 0.017, 0.014, 0.007, 0.000, 0.000, Avg Draft acceptance rate: 29.8%
+INFO:     172.17.0.1:47726 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47742 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47752 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47758 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47772 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47788 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47792 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47802 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47806 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47814 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47830 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47832 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47844 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47850 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47880 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47882 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47892 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47894 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47896 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47924 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47938 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47954 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47960 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47966 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47970 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:16:54 [loggers.py:347] Engine 000: Avg prompt throughput: 357.4 tokens/s, Avg generation throughput: 144.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 9 reqs, GPU KV cache usage: 13.1%, Prefix cache hit rate: 69.9%
+(APIServer pid=1) INFO 12-25 00:16:54 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 7.79, Accepted throughput: 127.00 tokens/s, Drafted throughput: 227.30 tokens/s, Accepted: 1270 tokens, Drafted: 2273 tokens, Verified: 2273 tokens, Per-position acceptance rate: 0.882, 0.743, 0.636, 0.561, 0.513, 0.471, 0.439, 0.353, 0.342, 0.342, 0.337, 0.316, 0.299, 0.289, 0.267, Avg Draft acceptance rate: 55.9%
+INFO:     172.17.0.1:32810 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:32822 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:32836 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:32844 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:32850 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:32856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:17:04 [loggers.py:347] Engine 000: Avg prompt throughput: 2088.8 tokens/s, Avg generation throughput: 87.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 9.2%, Prefix cache hit rate: 70.3%
+(APIServer pid=1) INFO 12-25 00:17:04 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 5.56, Accepted throughput: 71.60 tokens/s, Drafted throughput: 159.50 tokens/s, Accepted: 716 tokens, Drafted: 1595 tokens, Verified: 1595 tokens, Per-position acceptance rate: 0.834, 0.637, 0.529, 0.433, 0.369, 0.287, 0.242, 0.178, 0.172, 0.166, 0.166, 0.140, 0.140, 0.140, 0.127, Avg Draft acceptance rate: 44.9%
+INFO:     172.17.0.1:35832 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35842 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35870 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35892 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35906 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35912 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35926 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35932 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35942 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35952 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35962 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:17:14 [loggers.py:347] Engine 000: Avg prompt throughput: 319.6 tokens/s, Avg generation throughput: 109.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 5 reqs, GPU KV cache usage: 8.5%, Prefix cache hit rate: 71.0%
+(APIServer pid=1) INFO 12-25 00:17:14 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 3.89, Accepted throughput: 81.90 tokens/s, Drafted throughput: 239.71 tokens/s, Accepted: 819 tokens, Drafted: 2397 tokens, Verified: 2397 tokens, Per-position acceptance rate: 0.767, 0.555, 0.392, 0.290, 0.240, 0.166, 0.141, 0.053, 0.053, 0.046, 0.046, 0.046, 0.035, 0.032, 0.032, Avg Draft acceptance rate: 34.2%
+INFO:     172.17.0.1:35312 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35318 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35320 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35324 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35332 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35346 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:17:24 [loggers.py:347] Engine 000: Avg prompt throughput: 2020.7 tokens/s, Avg generation throughput: 64.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 9.3%, Prefix cache hit rate: 71.5%
+(APIServer pid=1) INFO 12-25 00:17:24 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 6.37, Accepted throughput: 55.30 tokens/s, Drafted throughput: 120.49 tokens/s, Accepted: 553 tokens, Drafted: 1205 tokens, Verified: 1205 tokens, Per-position acceptance rate: 0.874, 0.748, 0.583, 0.485, 0.398, 0.350, 0.311, 0.233, 0.233, 0.214, 0.204, 0.194, 0.184, 0.184, 0.175, Avg Draft acceptance rate: 45.9%
+INFO:     172.17.0.1:52310 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52312 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52324 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52330 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52342 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52352 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52356 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52378 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52384 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52396 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52410 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:17:34 [loggers.py:347] Engine 000: Avg prompt throughput: 595.7 tokens/s, Avg generation throughput: 126.0 tokens/s, Running: 1 reqs, Waiting: 2 reqs, Finished: 5 reqs, GPU KV cache usage: 12.6%, Prefix cache hit rate: 71.9%
+(APIServer pid=1) INFO 12-25 00:17:34 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 5.98, Accepted throughput: 105.00 tokens/s, Drafted throughput: 232.49 tokens/s, Accepted: 1050 tokens, Drafted: 2325 tokens, Verified: 2325 tokens, Per-position acceptance rate: 0.810, 0.673, 0.550, 0.464, 0.417, 0.365, 0.327, 0.204, 0.185, 0.180, 0.171, 0.161, 0.161, 0.156, 0.152, Avg Draft acceptance rate: 45.2%
+INFO:     172.17.0.1:36226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:17:44 [loggers.py:347] Engine 000: Avg prompt throughput: 2306.1 tokens/s, Avg generation throughput: 36.4 tokens/s, Running: 3 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 21.1%, Prefix cache hit rate: 71.4%
+(APIServer pid=1) INFO 12-25 00:17:44 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 7.50, Accepted throughput: 32.50 tokens/s, Drafted throughput: 63.80 tokens/s, Accepted: 325 tokens, Drafted: 638 tokens, Verified: 638 tokens, Per-position acceptance rate: 0.900, 0.760, 0.600, 0.560, 0.520, 0.500, 0.420, 0.340, 0.320, 0.320, 0.280, 0.260, 0.240, 0.240, 0.240, Avg Draft acceptance rate: 50.9%
+INFO:     172.17.0.1:33758 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33770 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:17:54 [loggers.py:347] Engine 000: Avg prompt throughput: 1653.7 tokens/s, Avg generation throughput: 137.3 tokens/s, Running: 3 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 21.9%, Prefix cache hit rate: 71.6%
+(APIServer pid=1) INFO 12-25 00:17:54 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 4.44, Accepted throughput: 106.19 tokens/s, Drafted throughput: 281.47 tokens/s, Accepted: 1062 tokens, Drafted: 2815 tokens, Verified: 2815 tokens, Per-position acceptance rate: 0.777, 0.579, 0.417, 0.288, 0.230, 0.204, 0.184, 0.100, 0.097, 0.094, 0.094, 0.094, 0.094, 0.094, 0.091, Avg Draft acceptance rate: 37.7%
+INFO:     172.17.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38582 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38584 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:18:04 [loggers.py:347] Engine 000: Avg prompt throughput: 336.1 tokens/s, Avg generation throughput: 254.9 tokens/s, Running: 3 reqs, Waiting: 0 reqs, Finished: 4 reqs, GPU KV cache usage: 22.9%, Prefix cache hit rate: 72.3%
+(APIServer pid=1) INFO 12-25 00:18:04 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 3.67, Accepted throughput: 185.56 tokens/s, Drafted throughput: 554.38 tokens/s, Accepted: 1856 tokens, Drafted: 5545 tokens, Verified: 5545 tokens, Per-position acceptance rate: 0.758, 0.560, 0.399, 0.239, 0.184, 0.135, 0.111, 0.043, 0.040, 0.039, 0.037, 0.037, 0.035, 0.027, 0.026, Avg Draft acceptance rate: 33.5%
+INFO:     172.17.0.1:59232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:59238 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:59244 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:59248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:59250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:18:14 [loggers.py:347] Engine 000: Avg prompt throughput: 873.0 tokens/s, Avg generation throughput: 170.9 tokens/s, Running: 2 reqs, Waiting: 0 reqs, Finished: 6 reqs, GPU KV cache usage: 16.4%, Prefix cache hit rate: 73.0%
+(APIServer pid=1) INFO 12-25 00:18:14 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 4.06, Accepted throughput: 128.99 tokens/s, Drafted throughput: 350.28 tokens/s, Accepted: 1290 tokens, Drafted: 3503 tokens, Verified: 3503 tokens, Per-position acceptance rate: 0.774, 0.589, 0.458, 0.292, 0.240, 0.209, 0.169, 0.050, 0.045, 0.043, 0.043, 0.040, 0.040, 0.036, 0.036, Avg Draft acceptance rate: 36.8%
+INFO:     172.17.0.1:57190 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57194 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:18:24 [loggers.py:347] Engine 000: Avg prompt throughput: 200.0 tokens/s, Avg generation throughput: 157.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 8.4%, Prefix cache hit rate: 73.4%
+(APIServer pid=1) INFO 12-25 00:18:24 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 4.14, Accepted throughput: 119.50 tokens/s, Drafted throughput: 337.99 tokens/s, Accepted: 1195 tokens, Drafted: 3380 tokens, Verified: 3380 tokens, Per-position acceptance rate: 0.755, 0.553, 0.426, 0.311, 0.253, 0.211, 0.174, 0.076, 0.068, 0.063, 0.058, 0.053, 0.050, 0.047, 0.047, Avg Draft acceptance rate: 35.4%
+INFO:     172.17.0.1:46226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46238 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46260 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46270 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46280 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46290 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46300 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46312 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46316 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46330 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46342 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46350 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-25 00:18:34 [loggers.py:347] Engine 000: Avg prompt throughput: 249.9 tokens/s, Avg generation throughput: 98.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 5 reqs, GPU KV cache usage: 12.6%, Prefix cache hit rate: 66.5%
+(APIServer pid=1) INFO 12-25 00:18:34 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 5.57, Accepted throughput: 80.90 tokens/s, Drafted throughput: 187.09 tokens/s, Accepted: 809 tokens, Drafted: 1871 tokens, Verified: 1871 tokens, Per-position acceptance rate: 0.797, 0.571, 0.475, 0.407, 0.345, 0.305, 0.277, 0.203, 0.198, 0.198, 0.175, 0.164, 0.158, 0.153, 0.147, Avg Draft acceptance rate: 43.2%
+(APIServer pid=1) INFO 12-25 00:18:44 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 18.8%, Prefix cache hit rate: 66.5%
+INFO:     172.17.0.1:51726 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:51732 - "GET /v1/models HTTP/1.1" 200 OK

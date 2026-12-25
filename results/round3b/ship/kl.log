@@ -1,0 +1,2 @@
+/inference/v1/generate -> HTTP 403: start the server with --enable-scale-out (VLLM_EXTRA=--enable-scale-out), or use --fallback.
+{"error":{"message":"Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.","type":"PermissionDeniedError","param":null,"code":403}}

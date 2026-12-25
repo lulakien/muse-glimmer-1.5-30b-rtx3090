@@ -1,0 +1,4 @@
+# [sampdraft] drafts are sampled at temperature x this scale (empty or 1 = vLLM's plain sampled drafts). Replayed agent
+# turns at temperature 1.0, tokens per step (thinking / tool calls), results/round3b/samp: greedy drafts 2.97 / 7.95,
+# scale 0.4 3.38 / 7.71, 0.6 3.71 / 8.27, 1.0 3.56 / 8.22
+MUSE_DRAFT_TEMP_SCALE=0.6

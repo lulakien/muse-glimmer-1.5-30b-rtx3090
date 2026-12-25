@@ -1,0 +1,96 @@
+{
+ "mode": "chat",
+ "wall_s": 16.635642051696777,
+ "rows": [
+  {
+   "turn": 0,
+   "prompt": 726,
+   "cached": 0,
+   "out": 261,
+   "lost": 0,
+   "ttft_s": 0.29157718799979193,
+   "finish": "tool_calls",
+   "calls": 1
+  },
+  {
+   "turn": 1,
+   "prompt": 1647,
+   "cached": 768,
+   "out": 325,
+   "lost": 219,
+   "ttft_s": 0.3596386080025695,
+   "finish": "tool_calls",
+   "calls": 1
+  },
+  {
+   "turn": 2,
+   "prompt": 2451,
+   "cached": 1792,
+   "out": 121,
+   "lost": 180,
+   "ttft_s": 0.26438448499902734,
+   "finish": "tool_calls",
+   "calls": 1
+  },
+  {
+   "turn": 3,
+   "prompt": 3124,
+   "cached": 2304,
+   "out": 610,
+   "lost": 268,
+   "ttft_s": 0.3210764929972356,
+   "finish": "tool_calls",
+   "calls": 1
+  },
+  {
+   "turn": 4,
+   "prompt": 4210,
+   "cached": 3328,
+   "out": 577,
+   "lost": 406,
+   "ttft_s": 0.3222300240013283,
+   "finish": "tool_calls",
+   "calls": 1
+  },
+  {
+   "turn": 5,
+   "prompt": 5223,
+   "cached": 4352,
+   "out": 111,
+   "lost": 435,
+   "ttft_s": 0.3259412549996341,
+   "finish": "tool_calls",
+   "calls": 1
+  },
+  {
+   "turn": 6,
+   "prompt": 5944,
+   "cached": 5120,
+   "out": 296,
+   "lost": 214,
+   "ttft_s": 0.3232906049997837,
+   "finish": "tool_calls",
+   "calls": 1
+  },
+  {
+   "turn": 7,
+   "prompt": 6749,
+   "cached": 6144,
+   "out": 432,
+   "lost": 96,
+   "ttft_s": 0.25860830799865653,
+   "finish": "tool_calls",
+   "calls": 1
+  },
+  {
+   "turn": 8,
+   "prompt": 7612,
+   "cached": 6912,
+   "out": 341,
+   "lost": 269,
+   "ttft_s": 0.2782132290012669,
+   "finish": "tool_calls",
+   "calls": 1
+  }
+ ]
+}

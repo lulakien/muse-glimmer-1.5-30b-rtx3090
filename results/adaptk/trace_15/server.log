@@ -1,0 +1,914 @@
+(APIServer pid=1) INFO 12-24 21:20:56 [startup.py:38] 
+(APIServer pid=1) INFO 12-24 21:20:56 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=1) INFO 12-24 21:20:56 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.1.dev26393+gf247de72b
+(APIServer pid=1) INFO 12-24 21:20:56 [startup.py:38]   █▄█▀ █     █     █     █  model   /models/model
+(APIServer pid=1) INFO 12-24 21:20:56 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1) INFO 12-24 21:20:56 [startup.py:38] 
+(APIServer pid=1) INFO 12-24 21:20:56 [startup.py:96] non-default args: {'model_tag': '/models/model', 'enable_auto_tool_choice': True, 'tool_call_parser': 'muse_glimmer', 'enable_prompt_tokens_details': True, 'model': '/models/model', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 262144, 'served_model_name': ['muse-glimmer-1.5-30b'], 'reasoning_parser': 'muse_glimmer', 'tensor_parallel_size': 2, 'disable_custom_all_reduce': True, 'gpu_memory_utilization': 0.94, 'enable_prefix_caching': True, 'language_model_only': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 8, 'prefill_schedule_interval': 8, 'cache_aware_admission_window': 8, 'cache_aware_admission_threshold': 0.0, 'speculative_config': {'method': 'dflash', 'model': '/models/muse-dflash2', 'num_speculative_tokens': 15, 'num_speculative_tokens_per_batch_size': [[1, 8, 15]]}, 'attention_config': AttentionConfig(backend=None, minimax_m3_msa_decode_backend='cutlass', backend_per_kind={'full_attention': <AttentionBackendEnum.FLASHINFER: 'vllm.v1.attention.backends.flashinfer.FlashInferBackend'>, 'sliding_window': <AttentionBackendEnum.FLASH_ATTN: 'vllm.v1.attention.backends.flash_attn.FlashAttentionBackend'>}, flash_attn_version=None, flash_attn_max_num_splits_for_cuda_graph=32, tokenspeed_mla_min_split_kv=1, tq_max_kv_splits_for_cuda_graph=32, use_trtllm_attention=None, disable_flashinfer_q_quantization=False, mla_prefill_backend=None, use_prefill_query_quantization=False, trtllm_ragged_backend='trtllm-gen', indexer_kv_dtype='auto', indexer_decode_cp=False, indexer_sparse_logits=None, indexer_logits_dtype='auto', sparse_mla_shard_q=True, sparse_mla_shard_q_min_tokens=1024, minimax_m3_indexer_cp=False, hisparse_config=None, use_non_causal=False, sparse_mla_force_mqa=False, sparse_mla_prefill_workspace_factor=None, flex_attn_block_m=None, flex_attn_block_n=None, flex_attn_q_block_size=None, flex_attn_kv_block_size=None)}
+(APIServer pid=1) WARNING 12-24 21:20:56 [interface.py:1691] Unknown vLLM environment variable detected: VLLM_HOST_ALLREDUCE
+(APIServer pid=1) WARNING 12-24 21:20:56 [interface.py:1691] Unknown vLLM environment variable detected: VLLM_HOST_ALLREDUCE_MAX_BYTES
+(APIServer pid=1) WARNING 12-24 21:20:56 [interface.py:1691] Unknown vLLM environment variable detected: VLLM_CE_ALLREDUCE_PIECES
+(APIServer pid=1) WARNING 12-24 21:20:56 [interface.py:1691] Unknown vLLM environment variable detected: VLLM_CE_ALLREDUCE_MAX_BYTES
+(APIServer pid=1) WARNING 12-24 21:20:56 [interface.py:1691] Unknown vLLM environment variable detected: VLLM_CE_ALLGATHER
+(APIServer pid=1) WARNING 12-24 21:20:56 [interface.py:1691] Unknown vLLM environment variable detected: VLLM_HOST_ALLREDUCE_DIR
+(APIServer pid=1) WARNING 12-24 21:20:56 [interface.py:1691] Unknown vLLM environment variable detected: VLLM_CE_ALLREDUCE
+(APIServer pid=1) INFO 12-24 21:20:56 [model.py:789] Resolved architecture: MuseGlimmerForConditionalGeneration
+(APIServer pid=1) WARNING 12-24 21:20:56 [model.py:2754] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=1) INFO 12-24 21:20:56 [model.py:2407] Using max model len 262144
+(APIServer pid=1) INFO 12-24 21:20:56 [muse_pov.py:486] [pov] prefill all-reduce overlap installed on vllm.model_executor.models.muse_glimmer.MuseGlimmerForCausalLM (parts=3, attn split=True, min tokens=1024)
+(APIServer pid=1) INFO 12-24 21:20:57 [model.py:1043] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(APIServer pid=1) INFO 12-24 21:20:57 [model.py:1100] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=1) INFO 12-24 21:20:58 [model.py:789] Resolved architecture: DFlash2DraftModel
+(APIServer pid=1) WARNING 12-24 21:20:58 [model.py:2754] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=1) INFO 12-24 21:20:58 [model.py:2407] Using max model len 1048576
+(APIServer pid=1) INFO 12-24 21:20:58 [speculative.py:1628] Overriding draft model max model len from 1048576 to 262144
+(APIServer pid=1) INFO 12-24 21:20:58 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=4096.
+(APIServer pid=1) INFO 12-24 21:20:58 [kernel.py:573] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=1) WARNING 12-24 21:20:58 [vllm.py:2478] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(APIServer pid=1) WARNING 12-24 21:20:58 [vllm.py:2329] Auto-initialization of reasoning token IDs failed. Please check whether your reasoning parser has implemented the `reasoning_start_str` and `reasoning_end_str`.
+(APIServer pid=1) INFO 12-24 21:21:05 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=101) INFO 12-24 21:21:11 [core.py:156] Initializing a V1 LLM engine (v0.1.dev26393+gf247de72b) with config: model='/models/model', speculative_config=SpeculativeConfig(method='dflash', model='/models/muse-dflash2', num_spec_tokens=15), tokenizer='/models/model', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=262144, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=humming, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='muse_glimmer', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=muse-glimmer-1.5-30b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 5, 8, 10, 11, 15, 16, 20, 22, 24, 25, 30, 32, 33, 35, 40, 44, 48, 55, 56, 64, 66, 72, 77, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 5, 8, 10, 11, 16, 20, 22, 24, 32, 40, 44, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_prefill_cudagraph_capture_tokens': 256, 'decode_cudagraph_capture_request_sizes': [1, 2, 3, 4, 5, 6, 7, 8], 'max_decode_cudagraph_capture_requests': 8, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 256, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=101) INFO 12-24 21:21:11 [multiproc_executor.py:192] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.17.0.4 (local), world_size=2, local_world_size=2
+(Worker pid=150) INFO 12-24 21:21:18 [parallel_state.py:1981] world_size=2 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_5e1ce5a0b3e14be895e166ce560d4b8f backend=nccl
+(Worker pid=151) INFO 12-24 21:21:18 [parallel_state.py:1981] world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_5e1ce5a0b3e14be895e166ce560d4b8f backend=nccl
+(Worker pid=150) INFO 12-24 21:21:19 [pynccl.py:148] vLLM is using nccl==2.31.2
+(Worker pid=150) WARNING 12-24 21:21:19 [symm_mem.py:71] SymmMemCommunicator: Device capability 8.6 not supported, communicator is not available.
+(Worker pid=150) WARNING 12-24 21:21:19 [flashinfer_all_reduce.py:467] FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+(Worker pid=151) WARNING 12-24 21:21:19 [symm_mem.py:71] SymmMemCommunicator: Device capability 8.6 not supported, communicator is not available.
+(Worker pid=150) INFO 12-24 21:21:19 [cuda_communicator.py:558] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=151) WARNING 12-24 21:21:19 [flashinfer_all_reduce.py:467] FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+(Worker pid=151) INFO 12-24 21:21:20 [cuda_communicator.py:77] Host-memory TP2 all-reduce enabled (max 1048576 bytes, 4 CTAs)
+(Worker pid=150) INFO 12-24 21:21:20 [cuda_communicator.py:77] Host-memory TP2 all-reduce enabled (max 1048576 bytes, 4 CTAs)
+(Worker pid=150) INFO 12-24 21:21:20 [cuda_communicator.py:77] Host-memory TP2 all-gather enabled (max 524288 bytes, 4 CTAs)
+(Worker pid=151) INFO 12-24 21:21:20 [cuda_communicator.py:77] Host-memory TP2 all-gather enabled (max 524288 bytes, 4 CTAs)
+(Worker pid=151) INFO 12-24 21:21:20 [cuda_communicator.py:142] Copy-engine TP2 all-reduce enabled (1048577..67108864 bytes, 10 pieces)
+(Worker pid=150) INFO 12-24 21:21:20 [cuda_communicator.py:142] Copy-engine TP2 all-reduce enabled (1048577..67108864 bytes, 10 pieces)
+(Worker pid=150) INFO 12-24 21:21:20 [parallel_state.py:2465] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=150) INFO 12-24 21:21:20 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(Worker pid=151) INFO 12-24 21:21:20 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(Worker pid=150) INFO 12-24 21:21:20 [muse_pov.py:486] [pov] prefill all-reduce overlap installed on vllm.model_executor.models.muse_glimmer.MuseGlimmerForCausalLM (parts=3, attn split=True, min tokens=1024)
+(Worker pid=151) INFO 12-24 21:21:20 [muse_pov.py:486] [pov] prefill all-reduce overlap installed on vllm.model_executor.models.muse_glimmer.MuseGlimmerForCausalLM (parts=3, attn split=True, min tokens=1024)
+(Worker pid=150) WARNING 12-24 21:21:20 [speculator.py:231] [draftopt] skip null-slot context rows: tail 2078 (prompt tail False)
+(Worker_TP0 pid=150) INFO 12-24 21:21:20 [model_runner.py:422] Loading model from scratch...
+(Worker pid=151) WARNING 12-24 21:21:20 [speculator.py:231] [draftopt] skip null-slot context rows: tail 2078 (prompt tail False)
+(Worker_TP1 pid=151) INFO 12-24 21:21:21 [muse_gqa_attn.py:377] [gqa_attn] GQA-packed verify attention enabled for FlashAttention layers (kinds ['draft', 'full', 'swa'], max_query_len <= 16)
+(Worker_TP0 pid=150) INFO 12-24 21:21:21 [muse_gqa_attn.py:377] [gqa_attn] GQA-packed verify attention enabled for FlashAttention layers (kinds ['draft', 'full', 'swa'], max_query_len <= 16)
+(Worker_TP0 pid=150) INFO 12-24 21:21:21 [flash_attn.py:1201] Using FlashAttention version 2
+(Worker_TP1 pid=151) INFO 12-24 21:21:21 [interfaces.py:308] Contains out of vocabulary multimodal tokens? False
+(Worker_TP0 pid=150) INFO 12-24 21:21:21 [interfaces.py:308] Contains out of vocabulary multimodal tokens? False
+(Worker_TP0 pid=150) INFO 12-24 21:21:21 [base_loader.py:149] Initializing model took 0.679089 seconds
+(Worker_TP0 pid=150) INFO 12-24 21:21:21 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 16.96 GiB. Available RAM: 27.97 GiB.
+(Worker_TP0 pid=150) INFO 12-24 21:21:21 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/6 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  17% Completed | 1/6 [00:01<00:08,  1.73s/it]
+Loading safetensors checkpoint shards:  33% Completed | 2/6 [00:03<00:07,  1.87s/it]
+Loading safetensors checkpoint shards:  50% Completed | 3/6 [00:05<00:05,  1.83s/it]
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.0.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.0.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.1.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.1.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.10.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.10.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.0.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.11.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.0.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.11.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.1.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.1.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.12.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.12.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.10.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.10.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.13.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.13.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.11.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.11.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.14.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.14.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.12.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.12.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.15.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.15.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.13.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.13.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.16.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.16.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.14.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.14.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.17.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.17.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.15.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.18.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.15.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.18.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.19.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.19.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.16.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.16.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.2.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.2.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.17.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.20.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.17.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.20.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.18.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.18.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.21.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.21.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.22.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.22.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.23.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.23.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.24.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.24.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.24.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.19.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.24.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.25.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.19.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.25.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.25.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.25.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.26.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.26.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.2.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.26.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.26.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.2.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.27.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.27.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.27.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.20.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.27.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.20.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.28.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.28.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.28.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.28.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.29.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.21.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.29.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.29.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.21.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.29.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.3.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.3.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.22.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.22.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.30.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.30.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.30.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.30.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.31.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.31.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.31.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.23.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.31.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.23.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.32.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.24.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.32.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.24.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.32.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.32.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.24.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.33.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.24.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.33.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.25.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.33.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.25.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.33.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.25.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.34.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.25.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.26.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.34.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.34.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.26.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.34.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.26.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.35.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.26.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.35.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.27.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.27.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.35.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.27.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.35.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.27.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.36.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.28.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.36.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.28.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.28.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.36.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.36.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.37.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.37.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.37.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.37.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.38.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.38.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.38.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.38.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.39.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.39.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.39.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.28.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.39.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.29.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.29.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.29.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.4.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.4.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.29.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.40.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.40.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.40.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.3.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.40.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.3.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.41.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.30.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.41.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.30.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.41.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.30.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.41.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.30.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.42.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.31.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.42.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.31.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.42.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.31.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.42.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.31.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.43.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.32.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.43.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.32.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.32.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.43.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.32.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.43.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.33.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.44.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.33.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.44.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.33.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.44.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.33.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.44.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.34.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.34.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.34.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.45.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.34.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.45.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.35.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.45.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.35.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.45.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.35.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.46.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.35.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.46.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.46.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.36.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.46.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.36.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.47.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.36.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.47.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.36.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.37.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.47.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.37.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.47.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.37.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.48.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.37.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.48.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.38.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.38.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.38.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.48.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.38.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.48.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.39.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.39.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.49.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.39.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.49.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.39.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.49.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.49.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.4.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.4.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.5.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.40.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.5.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.40.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.50.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.40.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.50.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.40.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.50.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.41.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.50.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.51.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.41.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.51.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.41.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.51.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.41.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.51.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.42.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.42.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.42.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.42.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.43.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.43.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.43.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.43.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.44.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.44.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.44.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.44.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.45.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.45.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.45.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.45.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.46.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.46.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.46.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.46.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.47.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.47.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.47.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.47.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.48.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.48.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.48.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.48.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.49.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.49.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.49.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.49.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.5.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.5.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.50.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.50.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.50.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.50.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.51.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.51.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.51.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.51.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.6.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.6.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.6.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.6.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.7.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.7.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.7.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.7.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.8.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.8.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.8.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.8.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.9.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.9.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.9.post_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [utils.py:344] Attempted to load weight model.layers.9.pre_feedforward_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+Loading safetensors checkpoint shards:  67% Completed | 4/6 [00:05<00:02,  1.25s/it]
+Loading safetensors checkpoint shards: 100% Completed | 6/6 [00:05<00:00,  1.59it/s]
+Loading safetensors checkpoint shards: 100% Completed | 6/6 [00:05<00:00,  1.00it/s]
+
+(Worker_TP0 pid=150) INFO 12-24 21:21:27 [default_loader.py:570] Loading weights took 6.01 seconds
+(Worker_TP0 pid=150) WARNING 12-24 21:21:27 [schema.py:277] Humming runs uint4 activations as unquantized. Set VLLM_STRICT_QUANT_SCHEME=1 to forbid this fallback.
+(Worker_TP0 pid=150) INFO 12-24 21:21:28 [utils.py:418] Backends selected for MuseGlimmerForCausalLM (/models/model):
+(Worker_TP0 pid=150) INFO 12-24 21:21:28 [utils.py:418]   layer     | count | backend             | modules
+(Worker_TP0 pid=150) INFO 12-24 21:21:28 [utils.py:418]   attention |    39 | FLASH_ATTN          | model.layers.[0-50 (39)].self_attn.attn
+(Worker_TP0 pid=150) INFO 12-24 21:21:28 [utils.py:418]   attention |    13 | FLASHINFER          | model.layers.[3-51 (13)].self_attn.attn
+(Worker_TP0 pid=150) INFO 12-24 21:21:28 [utils.py:418]   linear    |     1 | Int4EmbeddingMethod | model.embed_tokens
+(Worker_TP0 pid=150) INFO 12-24 21:21:28 [utils.py:418]   linear    |   261 | HummingLinearMethod | model.layers.[0-51].self_attn.{qkv_proj,o_proj,output_gate_proj}, model.layers.[0-51].mlp.{gate_up_proj,down_proj}, lm_head
+(Worker_TP0 pid=150) INFO 12-24 21:21:28 [eagle3_utils.py:30] Using Eagle3 auxiliary layers from config: (2, 14, 26, 38, 50)
+(Worker_TP0 pid=150) INFO 12-24 21:21:28 [kernel.py:573] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(Worker_TP0 pid=150) WARNING 12-24 21:21:28 [vllm.py:2478] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(Worker_TP1 pid=151) INFO 12-24 21:21:28 [eagle3_utils.py:30] Using Eagle3 auxiliary layers from config: (2, 14, 26, 38, 50)
+(Worker_TP1 pid=151) INFO 12-24 21:21:28 [kernel.py:573] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [vllm.py:2329] Auto-initialization of reasoning token IDs failed. Please check whether your reasoning parser has implemented the `reasoning_start_str` and `reasoning_end_str`.
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [qwen3_dflash2.py:663] [draftopt] fc column-parallel over 2 ranks + all-gather
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [qwen3_dflash2.py:681] [draftopt] context K/V: one GEMM over the K/V rows only
+(Worker_TP0 pid=150) INFO 12-24 21:21:30 [base_loader.py:149] Initializing model took 0.237111 seconds
+(Worker_TP0 pid=150) INFO 12-24 21:21:30 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 1.63 GiB. Available RAM: 25.20 GiB.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00, 45.26it/s]
+
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight candidate_selector.hidden_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight candidate_selector.predecessor_codebook with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight candidate_selector.successor_codebook with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [qwen3_dflash2.py:663] [draftopt] fc column-parallel over 2 ranks + all-gather
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [qwen3_dflash2.py:681] [draftopt] context K/V: one GEMM over the K/V rows only
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight candidate_selector.hidden_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight candidate_selector.predecessor_codebook with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight hidden_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight candidate_selector.successor_codebook with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight hidden_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.0.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.1.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.2.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.3.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.4.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:30 [utils.py:344] Attempted to load weight layers.4.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.3.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.3.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.3.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.3.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.attention_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.attention_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.mlp_conv.base_kernel with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.mlp_conv.kernel_projection.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight layers.4.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=151) WARNING 12-24 21:21:31 [utils.py:344] Attempted to load weight norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=150) INFO 12-24 21:21:31 [default_loader.py:570] Loading weights took 0.72 seconds
+(Worker_TP0 pid=150) INFO 12-24 21:21:31 [utils.py:418] Backends selected for DFlash2Qwen3ForCausalLM (/models/muse-dflash2):
+(Worker_TP0 pid=150) INFO 12-24 21:21:31 [utils.py:418]   layer     | count | backend                 | modules
+(Worker_TP0 pid=150) INFO 12-24 21:21:31 [utils.py:418]   attention |     5 | FLASH_ATTN              | model.layers.[0-4].self_attn.attn
+(Worker_TP0 pid=150) INFO 12-24 21:21:31 [utils.py:418]   linear    |    23 | HummingLinearMethod     | model.layers.[0-4].self_attn.{qkv_proj,o_proj}, model.layers.[0-4].mlp.{gate_up_proj,down_proj}, model.{fc,_context_kv_proj}, lm_head
+(Worker_TP0 pid=150) INFO 12-24 21:21:31 [utils.py:418]   linear    |    11 | unquantized [w=float16] | model.layers.[0-4].attention_conv.kernel_projection, model.layers.[0-4].mlp_conv.kernel_projection, model.candidate_selector.hidden_projection
+(Worker_TP0 pid=150) INFO 12-24 21:21:31 [utils.py:418]   linear    |     1 | Int4EmbeddingMethod     | model.embed_tokens
+(Worker_TP0 pid=150) INFO 12-24 21:21:31 [model_runner.py:462] Model loading took 8.05 GiB memory and 10.689060 seconds
+(Worker_TP1 pid=151) INFO 12-24 21:21:31 [model_runner.py:462] Model loading took 8.05 GiB memory and 10.693918 seconds
+(Worker_TP0 pid=150) INFO 12-24 21:21:31 [topk_topp_sampler.py:132] Using FlashInfer for top-p & top-k sampling.
+(Worker_TP0 pid=150) INFO 12-24 21:21:31 [torch_utils.py:302] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=101) INFO 12-24 21:21:31 [torch_utils.py:302] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=101) INFO 12-24 21:21:31 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=101) WARNING 12-24 21:21:31 [kv_cache_planning.py:390] Add 8 padding layers, may waste at most 160.00% KV cache memory
+(Worker_TP1 pid=151) INFO 12-24 21:21:34 [muse_had8.py:154] [had8] self-check gate_up (19968, 6656): relative error 0.0124
+(Worker_TP0 pid=150) INFO 12-24 21:21:34 [muse_had8.py:154] [had8] self-check gate_up (19968, 6656): relative error 0.0124
+(Worker_TP1 pid=151) INFO 12-24 21:21:36 [muse_had8.py:154] [had8] self-check down (6656, 9984): relative error 0.0129
+(Worker_TP1 pid=151) INFO 12-24 21:21:36 [muse_had8.py:142] [had8] Hadamard-128 INT8 prefill on: 104 linears (gate_up/down), scratch 190 MiB
+(Worker_TP0 pid=150) INFO 12-24 21:21:36 [muse_had8.py:154] [had8] self-check down (6656, 9984): relative error 0.0128
+(Worker_TP0 pid=150) INFO 12-24 21:21:36 [muse_had8.py:142] [had8] Hadamard-128 INT8 prefill on: 104 linears (gate_up/down), scratch 190 MiB
+(Worker_TP1 pid=151) INFO 12-24 21:21:37 [caching.py:357] reconstructed serializable fn from standalone compile artifacts. num_artifacts=5 num_submods=53
+(Worker_TP0 pid=150) INFO 12-24 21:21:37 [caching.py:357] reconstructed serializable fn from standalone compile artifacts. num_artifacts=5 num_submods=53
+(Worker_TP1 pid=151) INFO 12-24 21:21:37 [decorators.py:322] [backbone] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/0ea23a7109028c34bc3918f40948487626a16382c4b2d7fd39cb9eba7d8eeef0/rank_1_0/model
+(Worker_TP1 pid=151) INFO 12-24 21:21:37 [monitor.py:62] [backbone] torch.compile took 0.39 s in total
+(Worker_TP0 pid=150) INFO 12-24 21:21:37 [decorators.py:322] [backbone] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/0ea23a7109028c34bc3918f40948487626a16382c4b2d7fd39cb9eba7d8eeef0/rank_0_0/model
+(Worker_TP0 pid=150) INFO 12-24 21:21:37 [monitor.py:62] [backbone] torch.compile took 0.40 s in total
+(Worker_TP1 pid=151) INFO 12-24 21:21:44 [monitor.py:91] [backbone] Initial profiling/warmup run took 7.60 s
+(Worker_TP0 pid=150) INFO 12-24 21:21:44 [monitor.py:91] [backbone] Initial profiling/warmup run took 7.60 s
+(Worker_TP1 pid=151) INFO 12-24 21:21:49 [caching.py:357] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=6
+(Worker_TP0 pid=150) INFO 12-24 21:21:49 [caching.py:357] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=6
+(Worker_TP1 pid=151) INFO 12-24 21:21:49 [decorators.py:322] [dflash_head] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/b7f9229720d87d32de1e080f05450108d959a46e88f8ef965c5ad7cbb0489527/rank_1_0/model
+(Worker_TP1 pid=151) INFO 12-24 21:21:49 [monitor.py:62] [dflash_head] torch.compile took 0.12 s in total
+(Worker_TP0 pid=150) INFO 12-24 21:21:49 [decorators.py:322] [dflash_head] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/b7f9229720d87d32de1e080f05450108d959a46e88f8ef965c5ad7cbb0489527/rank_0_0/model
+(Worker_TP0 pid=150) INFO 12-24 21:21:49 [monitor.py:62] [dflash_head] torch.compile took 0.12 s in total
+(Worker_TP1 pid=151) INFO 12-24 21:21:52 [monitor.py:91] [dflash_head] Initial profiling/warmup run took 2.49 s
+(Worker_TP0 pid=150) INFO 12-24 21:21:52 [monitor.py:91] [dflash_head] Initial profiling/warmup run took 2.49 s
+(Worker_TP0 pid=150) INFO 12-24 21:21:54 [caching.py:357] reconstructed serializable fn from standalone compile artifacts. num_artifacts=1 num_submods=1
+(Worker_TP0 pid=150) INFO 12-24 21:21:54 [decorators.py:322] [dflash2_candidate_selector] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/1f6ed032bac3630523c58ad6bdd4d33b9731e7cf86f11de26bbe1d20e4a8c578/rank_0_0/model
+(Worker_TP0 pid=150) INFO 12-24 21:21:54 [monitor.py:62] [dflash2_candidate_selector] torch.compile took 0.01 s in total
+(Worker_TP1 pid=151) INFO 12-24 21:21:54 [caching.py:357] reconstructed serializable fn from standalone compile artifacts. num_artifacts=1 num_submods=1
+(Worker_TP1 pid=151) INFO 12-24 21:21:54 [decorators.py:322] [dflash2_candidate_selector] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/1f6ed032bac3630523c58ad6bdd4d33b9731e7cf86f11de26bbe1d20e4a8c578/rank_1_0/model
+(Worker_TP1 pid=151) INFO 12-24 21:21:54 [monitor.py:62] [dflash2_candidate_selector] torch.compile took 0.01 s in total
+(Worker_TP0 pid=150) INFO 12-24 21:21:54 [monitor.py:91] [dflash2_candidate_selector] Initial profiling/warmup run took 0.01 s
+(Worker_TP1 pid=151) INFO 12-24 21:21:54 [monitor.py:91] [dflash2_candidate_selector] Initial profiling/warmup run took 0.01 s
+(Worker_TP0 pid=150) INFO 12-24 21:21:55 [gpu_worker.py:862] Available KV cache memory: 12.86 GiB
+(EngineCore pid=101) INFO 12-24 21:21:55 [kv_cache_utils.py:908] kv cache group sizes (256, 256, 256, 256, 64)
+(EngineCore pid=101) INFO 12-24 21:21:55 [kv_cache_utils.py:909] kv lcm block sizes 256
+(Worker_TP0 pid=150) INFO 12-24 21:21:55 [flashinfer.py:1287] FlashInfer resolved query dtypes: prefill=torch.float16, decode=torch.float16, decode_backend=flashinfer-native, kv_cache_dtype=torch.float16, arch=sm86
+(Worker_TP0 pid=150) INFO 12-24 21:21:55 [kernel_warmup.py:298] JIT kernel warmup starting.
+(Worker_TP1 pid=151) INFO 12-24 21:21:55 [kernel_warmup.py:298] JIT kernel warmup starting.
+(Worker_TP1 pid=151) INFO 12-24 21:21:55 [kernel_warmup.py:308] JIT kernel warmup finished in 0.07s.
+(Worker_TP0 pid=150) INFO 12-24 21:21:55 [kernel_warmup.py:308] JIT kernel warmup finished in 0.09s.
+JIT kernel warmup (2 compile keys):   0%|          | 0/2 [00:00<?, ?kernel/s]JIT kernel warmup (2 compile keys): 100%|██████████| 2/2 [00:00<00:00, 131.29kernel/s, _DecoratedTritonJitKernel (1 keys)]
+(Worker_TP0 pid=150) INFO 12-24 21:21:55 [kernel_warmup.py:123] Warming up FlashInfer attention.
+(Worker_TP1 pid=151) INFO 12-24 21:21:55 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 2, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:21:55 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 2, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:21:55 [muse_gqa_attn.py:366] [gqa_attn] draft layers: heads 16/4, max_query_len 16, cfg (32, 32, 16, 4, 2, 1), kv strides (65536, 1024, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:21:55 [muse_gqa_attn.py:366] [gqa_attn] draft layers: heads 16/4, max_query_len 16, cfg (32, 32, 16, 4, 2, 1), kv strides (65536, 1024, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:21:55 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 16, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:21:55 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 16, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:21:56 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 1, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:21:56 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 1, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:21:57 [muse_pov.py:398] [pov] prefill overlap: n=4096 parts=[(0, 1408), (1408, 2688), (2688, 4096)] copy-engine=True split-attention layers: 0 FlashAttention + 0 FlashInfer of 52
+(Worker_TP1 pid=151) INFO 12-24 21:21:57 [muse_pov.py:398] [pov] prefill overlap: n=4096 parts=[(0, 1408), (1408, 2688), (2688, 4096)] copy-engine=True split-attention layers: 0 FlashAttention + 0 FlashInfer of 52
+(Worker_TP0 pid=150) INFO 12-24 21:22:00 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 15, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:00 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 15, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 14, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 14, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 13, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 13, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 12, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 12, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 11, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 11, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 10, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 10, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 9, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 9, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 8, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 8, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 7, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 7, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 6, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:01 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 6, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:02 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 5, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:02 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 5, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:02 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 4, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:02 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 4, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP0 pid=150) INFO 12-24 21:22:02 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 3, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+(Worker_TP1 pid=151) INFO 12-24 21:22:02 [muse_gqa_attn.py:366] [gqa_attn] swa layers: heads 16/1, max_query_len 3, cfg (64, 32, 32, 4, 2, 1), kv strides (65536, 256, 256, 1)
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/41 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/41 [00:00<00:07,  5.30it/s]Capturing CUDA graphs (PIECEWISE):   5%|▍         | 2/41 [00:00<00:07,  5.55it/s]Capturing CUDA graphs (PIECEWISE):   7%|▋         | 3/41 [00:00<00:06,  5.65it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 4/41 [00:00<00:06,  5.83it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 5/41 [00:00<00:06,  5.95it/s]Capturing CUDA graphs (PIECEWISE):  15%|█▍        | 6/41 [00:01<00:05,  5.97it/s]Capturing CUDA graphs (PIECEWISE):  17%|█▋        | 7/41 [00:01<00:05,  6.05it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 8/41 [00:01<00:05,  6.19it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 9/41 [00:01<00:05,  6.38it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▍       | 10/41 [00:01<00:04,  6.58it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 11/41 [00:01<00:04,  6.61it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 12/41 [00:01<00:04,  6.72it/s]Capturing CUDA graphs (PIECEWISE):  32%|███▏      | 13/41 [00:02<00:04,  6.79it/s]Capturing CUDA graphs (PIECEWISE):  34%|███▍      | 14/41 [00:02<00:03,  6.89it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 15/41 [00:02<00:03,  6.97it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 16/41 [00:02<00:03,  7.08it/s]Capturing CUDA graphs (PIECEWISE):  41%|████▏     | 17/41 [00:02<00:03,  7.51it/s]Capturing CUDA graphs (PIECEWISE):  44%|████▍     | 18/41 [00:02<00:03,  7.48it/s]Capturing CUDA graphs (PIECEWISE):  46%|████▋     | 19/41 [00:02<00:02,  7.61it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 20/41 [00:02<00:02,  7.74it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 21/41 [00:03<00:02,  7.45it/s]Capturing CUDA graphs (PIECEWISE):  54%|█████▎    | 22/41 [00:03<00:02,  7.78it/s]Capturing CUDA graphs (PIECEWISE):  56%|█████▌    | 23/41 [00:03<00:02,  8.09it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▊    | 24/41 [00:03<00:01,  8.54it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 25/41 [00:03<00:01,  8.42it/s]Capturing CUDA graphs (PIECEWISE):  66%|██████▌   | 27/41 [00:03<00:01,  8.63it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 29/41 [00:03<00:01,  9.51it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▌  | 31/41 [00:04<00:00, 10.23it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 33/41 [00:04<00:00, 11.12it/s]Capturing CUDA graphs (PIECEWISE):  85%|████████▌ | 35/41 [00:04<00:00, 11.74it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 37/41 [00:04<00:00, 11.93it/s]Capturing CUDA graphs (PIECEWISE):  95%|█████████▌| 39/41 [00:04<00:00, 11.84it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 41/41 [00:04<00:00, 12.24it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 41/41 [00:04<00:00,  8.31it/s]
+(Worker_TP0 pid=150) INFO 12-24 21:22:05 [speculator.py:170] Capturing model for DFlash2 speculator...
+Capturing CUDA graphs (FULL):   0%|          | 0/32 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▋         | 2/32 [00:00<00:02, 10.25it/s]Capturing CUDA graphs (FULL):  12%|█▎        | 4/32 [00:00<00:02, 11.16it/s]Capturing CUDA graphs (FULL):  19%|█▉        | 6/32 [00:00<00:02, 11.97it/s]Capturing CUDA graphs (FULL):  25%|██▌       | 8/32 [00:00<00:01, 12.21it/s]Capturing CUDA graphs (FULL):  31%|███▏      | 10/32 [00:00<00:01, 12.32it/s]Capturing CUDA graphs (FULL):  38%|███▊      | 12/32 [00:00<00:01, 12.94it/s]Capturing CUDA graphs (FULL):  44%|████▍     | 14/32 [00:01<00:01, 13.94it/s]Capturing CUDA graphs (FULL):  50%|█████     | 16/32 [00:01<00:01, 14.70it/s]Capturing CUDA graphs (FULL):  56%|█████▋    | 18/32 [00:01<00:00, 15.54it/s]Capturing CUDA graphs (FULL):  62%|██████▎   | 20/32 [00:01<00:00, 15.80it/s]Capturing CUDA graphs (FULL):  69%|██████▉   | 22/32 [00:01<00:00, 15.76it/s]Capturing CUDA graphs (FULL):  75%|███████▌  | 24/32 [00:01<00:00, 15.56it/s]Capturing CUDA graphs (FULL):  81%|████████▏ | 26/32 [00:01<00:00, 15.84it/s]Capturing CUDA graphs (FULL):  88%|████████▊ | 28/32 [00:01<00:00, 15.85it/s]Capturing CUDA graphs (FULL):  94%|█████████▍| 30/32 [00:02<00:00, 15.70it/s]Capturing CUDA graphs (FULL): 100%|██████████| 32/32 [00:02<00:00, 15.93it/s]Capturing CUDA graphs (FULL): 100%|██████████| 32/32 [00:02<00:00, 14.49it/s]
+(Worker_TP1 pid=151) INFO 12-24 21:22:05 [speculator.py:170] Capturing model for DFlash2 speculator...
+Capturing dflash2 CUDA graphs (FULL):   0%|          | 0/8 [00:00<?, ?it/s]Capturing dflash2 CUDA graphs (FULL):  38%|███▊      | 3/8 [00:00<00:00, 28.12it/s]Capturing dflash2 CUDA graphs (FULL):  75%|███████▌  | 6/8 [00:00<00:00, 24.69it/s]Capturing dflash2 CUDA graphs (FULL): 100%|██████████| 8/8 [00:00<00:00, 29.87it/s]
+(Worker_TP1 pid=151) INFO 12-24 21:22:06 [model_runner.py:1248] Graph capturing finished in 8 secs, took 1.35 GiB
+(Worker_TP1 pid=151) INFO 12-24 21:22:06 [gpu_worker.py:1233] Free memory on device (23.12/23.58 GiB) on startup. Desired GPU memory utilization is (0.94, 22.16 GiB). Actual usage is 8.64 GiB for consumed memory (weights + non-torch), 0.67 GiB for peak activation, and 1.35 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=12198488269` (11.36 GiB) to fit into requested memory, or `--kv-cache-memory=13229841408` (12.32 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.86 GiB.
+(Worker_TP0 pid=150) INFO 12-24 21:22:06 [model_runner.py:1248] Graph capturing finished in 8 secs, took 1.35 GiB
+(Worker_TP0 pid=150) INFO 12-24 21:22:06 [gpu_worker.py:1233] Free memory on device (23.12/23.58 GiB) on startup. Desired GPU memory utilization is (0.94, 22.16 GiB). Actual usage is 8.64 GiB for consumed memory (weights + non-torch), 0.67 GiB for peak activation, and 1.35 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=12198488269` (11.36 GiB) to fit into requested memory, or `--kv-cache-memory=13229841408` (12.32 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.86 GiB.
+(Worker_TP0 pid=150) INFO 12-24 21:22:07 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=151) INFO 12-24 21:22:07 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=150) INFO 12-24 21:22:07 [extensible_kv_cache.py:700] Memory after warmup: 12.6 GiB free, 0.03 GiB committed to the KV cache, 2.5 GiB kept for transient activations (1.46 GiB allocated at peak, 2.5 GiB of torch reservation growth); 5680 KV cache blocks (9.01 GiB) fit within the requested 22.16 GiB. Torch may reserve up to 12.87 GiB.
+(Worker_TP1 pid=151) INFO 12-24 21:22:07 [extensible_kv_cache.py:700] Memory after warmup: 12.6 GiB free, 0.03 GiB committed to the KV cache, 2.5 GiB kept for transient activations (1.46 GiB allocated at peak, 2.5 GiB of torch reservation growth); 5680 KV cache blocks (9.01 GiB) fit within the requested 22.16 GiB. Torch may reserve up to 12.87 GiB.
+(EngineCore pid=101) INFO 12-24 21:22:07 [kv_cache_utils.py:1218] GPU KV cache size: 1,192,136 tokens, Maximum concurrency for 262,144 tokens per request: 4.55x
+(Worker_TP0 pid=150) INFO 12-24 21:22:07 [extensible_kv_cache.py:536] Extended KV cache to 5680 blocks (9.01 GiB).
+(Worker_TP1 pid=151) INFO 12-24 21:22:07 [extensible_kv_cache.py:536] Extended KV cache to 5680 blocks (9.01 GiB).
+(EngineCore pid=101) INFO 12-24 21:22:07 [core.py:445] init engine (profile, create kv cache, warmup model) took 36.10 s (compilation: 0.53 s)
+(EngineCore pid=101) INFO 12-24 21:22:09 [adaptk.py:83] [adaptk] draft length from [4, 7, 10, 15], mode 15, cost 13.6 + 0.5 ms per row, decay 0.85
+(EngineCore pid=101) INFO 12-24 21:22:10 [kernel.py:573] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(EngineCore pid=101) WARNING 12-24 21:22:10 [vllm.py:2478] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(EngineCore pid=101) WARNING 12-24 21:22:10 [vllm.py:2329] Auto-initialization of reasoning token IDs failed. Please check whether your reasoning parser has implemented the `reasoning_start_str` and `reasoning_end_str`.
+(APIServer pid=1) INFO 12-24 21:22:10 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=1) INFO 12-24 21:22:10 [factories.py:109] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=1) INFO 12-24 21:22:10 [parser_manager.py:36] "auto" tool choice has been enabled.
+(APIServer pid=1) INFO 12-24 21:22:11 [hf.py:762] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1) WARNING 12-24 21:22:11 [model.py:2129] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 64, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1) WARNING 12-24 21:22:11 [serving.py:336] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system prompt. Each new one changes the prompt prefix, so the rest of the conversation misses the prefix cache. Pass a --chat-template that accepts non-leading system messages to avoid this.
+(APIServer pid=1) INFO 12-24 21:22:11 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:189] Available routes are:
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /docs, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /load, Methods: GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /version, Methods: GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /kv_event_sources, Methods: GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /health, Methods: GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /health_generate, Methods: GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /metrics, Methods: GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /tokenize, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /detokenize, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/models, Methods: GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/systemone, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/decisions, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /ping, Methods: GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /ping, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /invocations, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/responses, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/completions, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/messages, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /generative_scoring, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/messages/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/responses/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /v1/completions/derender, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /inference/v1/generate, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-24 21:22:11 [launcher.py:199] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     172.17.0.1:43124 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43126 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43138 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=150) WARNING 12-24 21:22:16 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+INFO:     172.17.0.1:43146 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43156 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43170 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43172 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43196 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43180 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43214 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43228 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43234 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43242 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43248 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:22:22 [loggers.py:347] Engine 000: Avg prompt throughput: 116.2 tokens/s, Avg generation throughput: 58.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 7 reqs, GPU KV cache usage: 0.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-24 21:22:22 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 2.96, Accepted throughput: 40.51 tokens/s, Drafted throughput: 309.29 tokens/s, Accepted: 503 tokens, Drafted: 3840 tokens, Verified: 3840 tokens, Per-position acceptance rate: 0.664, 0.418, 0.262, 0.184, 0.078, 0.066, 0.066, 0.059, 0.051, 0.051, 0.031, 0.023, 0.012, 0.000, 0.000, Avg Draft acceptance rate: 13.1%
+INFO:     172.17.0.1:35486 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35496 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35510 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35514 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35530 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35546 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35556 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:22:32 [loggers.py:347] Engine 000: Avg prompt throughput: 101.5 tokens/s, Avg generation throughput: 139.1 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 1.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-24 21:22:32 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 2.71, Accepted throughput: 87.78 tokens/s, Drafted throughput: 767.85 tokens/s, Accepted: 878 tokens, Drafted: 7680 tokens, Verified: 7680 tokens, Per-position acceptance rate: 0.619, 0.363, 0.223, 0.158, 0.082, 0.070, 0.055, 0.039, 0.029, 0.025, 0.016, 0.016, 0.014, 0.004, 0.002, Avg Draft acceptance rate: 11.4%
+INFO:     172.17.0.1:46854 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46858 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:46872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:22:42 [loggers.py:347] Engine 000: Avg prompt throughput: 20.1 tokens/s, Avg generation throughput: 183.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 4 reqs, GPU KV cache usage: 0.4%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-24 21:22:42 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 2.33, Accepted throughput: 104.69 tokens/s, Drafted throughput: 1181.86 tokens/s, Accepted: 1047 tokens, Drafted: 11820 tokens, Verified: 11820 tokens, Per-position acceptance rate: 0.572, 0.338, 0.188, 0.107, 0.051, 0.027, 0.013, 0.011, 0.008, 0.005, 0.005, 0.004, 0.001, 0.000, 0.000, Avg Draft acceptance rate: 8.9%
+INFO:     172.17.0.1:43316 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43324 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43332 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43342 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43354 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43364 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:22:52 [loggers.py:347] Engine 000: Avg prompt throughput: 39.9 tokens/s, Avg generation throughput: 108.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 0.4%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-24 21:22:52 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 2.24, Accepted throughput: 59.79 tokens/s, Drafted throughput: 721.42 tokens/s, Accepted: 598 tokens, Drafted: 7215 tokens, Verified: 7215 tokens, Per-position acceptance rate: 0.545, 0.272, 0.150, 0.085, 0.052, 0.040, 0.027, 0.019, 0.017, 0.012, 0.008, 0.008, 0.004, 0.002, 0.002, Avg Draft acceptance rate: 8.3%
+INFO:     172.17.0.1:43380 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43384 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43398 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43388 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43392 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:23:02 [loggers.py:347] Engine 000: Avg prompt throughput: 81.8 tokens/s, Avg generation throughput: 192.3 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 1.6%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-24 21:23:02 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 2.40, Accepted throughput: 112.19 tokens/s, Drafted throughput: 1198.43 tokens/s, Accepted: 1122 tokens, Drafted: 11985 tokens, Verified: 11985 tokens, Per-position acceptance rate: 0.568, 0.300, 0.164, 0.109, 0.079, 0.049, 0.034, 0.024, 0.023, 0.018, 0.015, 0.010, 0.005, 0.005, 0.003, Avg Draft acceptance rate: 9.4%
+INFO:     172.17.0.1:49666 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:49674 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:49690 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41844 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41860 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41868 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41878 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41882 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41892 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41904 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41912 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41956 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41928 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:23:12 [loggers.py:347] Engine 000: Avg prompt throughput: 145.8 tokens/s, Avg generation throughput: 245.2 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 7 reqs, GPU KV cache usage: 1.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-24 21:23:12 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 4.19, Accepted throughput: 187.97 tokens/s, Drafted throughput: 883.34 tokens/s, Accepted: 1880 tokens, Drafted: 8835 tokens, Verified: 8835 tokens, Per-position acceptance rate: 0.711, 0.525, 0.406, 0.299, 0.241, 0.197, 0.165, 0.134, 0.109, 0.092, 0.083, 0.075, 0.063, 0.049, 0.044, Avg Draft acceptance rate: 21.3%
+INFO:     172.17.0.1:55614 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55628 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55644 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55658 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55672 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55680 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55684 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55690 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55700 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55710 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55720 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55732 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55734 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55758 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55766 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:23:22 [loggers.py:347] Engine 000: Avg prompt throughput: 145.2 tokens/s, Avg generation throughput: 316.2 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 7 reqs, GPU KV cache usage: 0.9%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-24 21:23:22 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 5.53, Accepted throughput: 260.28 tokens/s, Drafted throughput: 860.92 tokens/s, Accepted: 2603 tokens, Drafted: 8610 tokens, Verified: 8610 tokens, Per-position acceptance rate: 0.824, 0.666, 0.552, 0.439, 0.354, 0.300, 0.263, 0.228, 0.181, 0.160, 0.143, 0.125, 0.113, 0.099, 0.087, Avg Draft acceptance rate: 30.2%
+INFO:     172.17.0.1:37934 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37938 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37942 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37948 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37954 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37956 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37968 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37984 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38000 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38014 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38018 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38024 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38040 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38054 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38068 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=151) INFO 12-24 21:23:26 [muse_pov.py:398] [pov] prefill overlap: n=4096 parts=[(0, 1408), (1408, 2688), (2688, 4096)] copy-engine=True split-attention layers: 39 FlashAttention + 0 FlashInfer of 52
+(Worker_TP0 pid=150) INFO 12-24 21:23:26 [muse_pov.py:398] [pov] prefill overlap: n=4096 parts=[(0, 1408), (1408, 2688), (2688, 4096)] copy-engine=True split-attention layers: 39 FlashAttention + 0 FlashInfer of 52
+INFO:     172.17.0.1:38074 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38088 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38092 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38108 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38120 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38124 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:23:32 [loggers.py:347] Engine 000: Avg prompt throughput: 1693.9 tokens/s, Avg generation throughput: 208.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 6 reqs, GPU KV cache usage: 3.5%, Prefix cache hit rate: 28.9%
+(APIServer pid=1) INFO 12-24 21:23:32 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 5.95, Accepted throughput: 176.20 tokens/s, Drafted throughput: 534.00 tokens/s, Accepted: 1762 tokens, Drafted: 5340 tokens, Verified: 5340 tokens, Per-position acceptance rate: 0.829, 0.697, 0.593, 0.480, 0.393, 0.348, 0.303, 0.261, 0.213, 0.183, 0.160, 0.138, 0.126, 0.115, 0.110, Avg Draft acceptance rate: 33.0%
+INFO:     172.17.0.1:34478 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34492 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34508 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34518 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34542 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34552 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34564 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34572 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34576 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34580 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34584 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34598 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34608 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34620 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34622 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34630 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34644 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:23:42 [loggers.py:347] Engine 000: Avg prompt throughput: 3386.9 tokens/s, Avg generation throughput: 51.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 4 reqs, GPU KV cache usage: 3.5%, Prefix cache hit rate: 28.5%
+(APIServer pid=1) INFO 12-24 21:23:42 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 6.69, Accepted throughput: 45.50 tokens/s, Drafted throughput: 120.00 tokens/s, Accepted: 455 tokens, Drafted: 1200 tokens, Verified: 1200 tokens, Per-position acceptance rate: 0.725, 0.625, 0.500, 0.438, 0.412, 0.362, 0.338, 0.338, 0.312, 0.300, 0.300, 0.275, 0.263, 0.250, 0.250, Avg Draft acceptance rate: 37.9%
+(APIServer pid=1) INFO 12-24 21:23:52 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 7.3%, Prefix cache hit rate: 28.5%
+INFO:     172.17.0.1:37750 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37758 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37770 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37776 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37792 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:37806 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:24:02 [loggers.py:347] Engine 000: Avg prompt throughput: 6571.1 tokens/s, Avg generation throughput: 25.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 5.1%, Prefix cache hit rate: 37.7%
+(APIServer pid=1) INFO 12-24 21:24:02 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 6.92, Accepted throughput: 23.10 tokens/s, Drafted throughput: 58.50 tokens/s, Accepted: 231 tokens, Drafted: 585 tokens, Verified: 585 tokens, Per-position acceptance rate: 0.846, 0.590, 0.462, 0.436, 0.410, 0.359, 0.333, 0.333, 0.333, 0.333, 0.308, 0.308, 0.308, 0.308, 0.256, Avg Draft acceptance rate: 39.5%
+(APIServer pid=1) INFO 12-24 21:24:12 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 7.9%, Prefix cache hit rate: 37.7%
+INFO:     172.17.0.1:55444 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55446 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55462 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55470 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55472 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55480 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-24 21:24:22 [loggers.py:347] Engine 000: Avg prompt throughput: 6571.4 tokens/s, Avg generation throughput: 25.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 5.7%, Prefix cache hit rate: 41.4%
+(APIServer pid=1) INFO 12-24 21:24:22 [metrics.py:136] SpecDecoding metrics: Mean acceptance length: 7.10, Accepted throughput: 23.80 tokens/s, Drafted throughput: 58.50 tokens/s, Accepted: 238 tokens, Drafted: 585 tokens, Verified: 585 tokens, Per-position acceptance rate: 0.769, 0.590, 0.513, 0.487, 0.487, 0.436, 0.410, 0.359, 0.359, 0.333, 0.282, 0.282, 0.282, 0.256, 0.256, Avg Draft acceptance rate: 40.7%
+(APIServer pid=1) INFO 12-24 21:24:32 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 8.4%, Prefix cache hit rate: 41.4%
+INFO:     172.17.0.1:60696 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:60702 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:60718 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:51440 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:51442 - "GET /v1/models HTTP/1.1" 200 OK

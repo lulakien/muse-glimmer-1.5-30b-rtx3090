@@ -1,0 +1,32 @@
+built agent 0: 64068 tokens
+built agent 1: 64054 tokens
+built agent 2: 63993 tokens
+built agent 3: 64107 tokens
+built agent 4: 64245 tokens
+[agent 0] turn 1: prompt=64219 ttft=15.7s recall=3/3 at t=17s
+[agent 0] turn 2: ttft=4.84s decode=94.5 tok/s at t=25s
+[agent 0] turn 3: ttft=5.20s decode=36.0 tok/s at t=37s
+[agent 1] turn 1: prompt=64205 ttft=37.3s recall=3/3 at t=42s
+[agent 0] turn 4: ttft=6.47s decode=45.5 tok/s at t=49s
+[agent 1] turn 2: ttft=5.60s decode=80.0 tok/s at t=51s
+[agent 0] turn 5: ttft=4.14s decode=74.1 tok/s at t=57s
+[agent 1] turn 3: ttft=6.79s decode=62.5 tok/s at t=62s
+[agent 1] turn 4: ttft=5.31s decode=45.3 tok/s at t=73s
+[agent 2] turn 1: prompt=64144 ttft=71.2s recall=3/3 at t=79s
+[agent 1] turn 5: ttft=7.30s decode=58.9 tok/s at t=84s
+[agent 2] turn 2: ttft=5.47s decode=67.7 tok/s at t=88s
+[agent 2] turn 3: ttft=5.08s decode=37.4 tok/s at t=100s
+[agent 3] turn 1: prompt=64258 ttft=96.4s recall=3/3 at t=106s
+[agent 2] turn 4: ttft=8.04s decode=44.0 tok/s at t=114s
+[agent 3] turn 2: ttft=6.62s decode=80.3 tok/s at t=115s
+[agent 2] turn 5: ttft=3.96s decode=74.0 tok/s at t=121s
+[agent 3] turn 3: ttft=6.82s decode=48.9 tok/s at t=128s
+[agent 4] turn 1: prompt=64396 ttft=124.8s recall=3/3 at t=138s
+[agent 3] turn 4: ttft=11.92s decode=63.7 tok/s at t=143s
+[agent 4] turn 2: ttft=4.58s decode=70.4 tok/s at t=147s
+[agent 3] turn 5: ttft=3.47s decode=66.6 tok/s at t=151s
+[agent 4] turn 3: ttft=3.79s decode=173.6 tok/s at t=152s
+[agent 4] turn 4: ttft=2.61s decode=224.8 tok/s at t=156s
+[agent 4] turn 5: ttft=2.74s decode=269.1 tok/s at t=159s
+wall 159.3 s, peak KV usage 0.1646940512106444, preemptions 0.0
+wrote results/round3c/release/agents5.json

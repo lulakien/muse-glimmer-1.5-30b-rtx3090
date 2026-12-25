@@ -1,0 +1,313 @@
+{
+ "compare": {
+  "0+24": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+64": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+100": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+128": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+129": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+136": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+192": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+228": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+256": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+300": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+700": {
+   "mean_abs_dlogprob": 0.0,
+   "max_abs_dlogprob": 0.0,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+1500": {
+   "mean_abs_dlogprob": 0.11147757708550553,
+   "max_abs_dlogprob": 0.40216922760009766,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+5000": {
+   "mean_abs_dlogprob": 0.1796441313432821,
+   "max_abs_dlogprob": 1.6874351501464844,
+   "top1": 1,
+   "same_text": 0.8333333333333334
+  },
+  "16384+24": {
+   "mean_abs_dlogprob": 0.08027735154821565,
+   "max_abs_dlogprob": 0.4785490036010742,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+64": {
+   "mean_abs_dlogprob": 0.06764284095061922,
+   "max_abs_dlogprob": 0.570277214050293,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+100": {
+   "mean_abs_dlogprob": 0.10870212988307824,
+   "max_abs_dlogprob": 0.47922420501708984,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+128": {
+   "mean_abs_dlogprob": 0.10339464341533337,
+   "max_abs_dlogprob": 0.7147541046142578,
+   "top1": 1,
+   "same_text": 0.8333333333333334
+  },
+  "16384+129": {
+   "mean_abs_dlogprob": 0.11121948488766191,
+   "max_abs_dlogprob": 0.560450553894043,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+136": {
+   "mean_abs_dlogprob": 0.22260761519713992,
+   "max_abs_dlogprob": 1.267512321472168,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+192": {
+   "mean_abs_dlogprob": 0.12961174522663582,
+   "max_abs_dlogprob": 0.6370744705200195,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+228": {
+   "mean_abs_dlogprob": 0.20638796806944304,
+   "max_abs_dlogprob": 1.7066049575805664,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+256": {
+   "mean_abs_dlogprob": 0.18255692891642836,
+   "max_abs_dlogprob": 1.234328269958496,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+300": {
+   "mean_abs_dlogprob": 0.1395733574125439,
+   "max_abs_dlogprob": 0.7206687927246094,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+700": {
+   "mean_abs_dlogprob": 0.12841267916117335,
+   "max_abs_dlogprob": 0.6893949508666992,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+1500": {
+   "mean_abs_dlogprob": 0.2721344170620363,
+   "max_abs_dlogprob": 2.106654167175293,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+5000": {
+   "mean_abs_dlogprob": 0.1764077510212371,
+   "max_abs_dlogprob": 0.8235573768615723,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+24": {
+   "mean_abs_dlogprob": 0.029668590922422786,
+   "max_abs_dlogprob": 0.20702838897705078,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+64": {
+   "mean_abs_dlogprob": 0.05738086836967248,
+   "max_abs_dlogprob": 0.376953125,
+   "top1": 1,
+   "same_text": 0.8333333333333334
+  },
+  "65536+100": {
+   "mean_abs_dlogprob": 0.07089378191492376,
+   "max_abs_dlogprob": 0.3615913391113281,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+128": {
+   "mean_abs_dlogprob": 0.10013061781781991,
+   "max_abs_dlogprob": 1.13653564453125,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+129": {
+   "mean_abs_dlogprob": 0.07197485962968067,
+   "max_abs_dlogprob": 0.3567819595336914,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+136": {
+   "mean_abs_dlogprob": 0.08327282480071221,
+   "max_abs_dlogprob": 0.5156059265136719,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+192": {
+   "mean_abs_dlogprob": 0.1621816209629295,
+   "max_abs_dlogprob": 1.5350961685180664,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+228": {
+   "mean_abs_dlogprob": 0.1781361569555234,
+   "max_abs_dlogprob": 1.5349950790405273,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+256": {
+   "mean_abs_dlogprob": 0.31698945648226334,
+   "max_abs_dlogprob": 3.2991933822631836,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+300": {
+   "mean_abs_dlogprob": 0.1254642254961685,
+   "max_abs_dlogprob": 0.6581096649169922,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+700": {
+   "mean_abs_dlogprob": 0.08577279936158949,
+   "max_abs_dlogprob": 0.5937557220458984,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+1500": {
+   "mean_abs_dlogprob": 0.18087704631669263,
+   "max_abs_dlogprob": 1.3789196014404297,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+5000": {
+   "mean_abs_dlogprob": 0.13942627148388279,
+   "max_abs_dlogprob": 0.4716835021972656,
+   "top1": 1,
+   "same_text": 1
+  }
+ },
+ "meta": {
+  "timestamp": "2026-12-25T18:34:19+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 278.51,
+    "clocks_sm": 1500,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21922,
+    "temperature_gpu": 73.53,
+    "utilization_gpu": 100
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 277.52,
+    "clocks_sm": 1425,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21922,
+    "temperature_gpu": 66.59,
+    "utilization_gpu": 100
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61396,
+   "available_mib": 36150,
+   "used_mib": 25246
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1798212859,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 262144,
+     "permission": [
+      {
+       "id": "modelperm-8bc3a5933c23633a",
+       "object": "model_permission",
+       "created": 1798212859,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "mode": "compare",
+   "ref": "/home/eren/ai/bench-deepswe/queue/run/out/ref.json",
+   "out": "/home/eren/ai/bench-deepswe/queue/run/out/aa.json",
+   "prefixes": "0,16384,65536",
+   "new": "24,64,100,128,129,136,192,228,256,300,700,1500,5000",
+   "reps": 6
+  }
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "texts": {
+  "prose": {
+   "tokens": 168,
+   "nll": 1.3844237253111347,
+   "ppl": 3.9925244509597575
+  },
+  "code": {
+   "tokens": 179,
+   "nll": 0.23656161559741865,
+   "ppl": 1.2668856131292434
+  },
+  "math": {
+   "tokens": 192,
+   "nll": 0.5583560290598939,
+   "ppl": 1.7477968100032715
+  },
+  "news": {
+   "tokens": 92,
+   "nll": 1.6029430353592033,
+   "ppl": 4.9676308452528115
+  },
+  "json": {
+   "tokens": 141,
+   "nll": 0.9601060478398529,
+   "ppl": 2.6119734528787526
+  },
+  "spanish": {
+   "tokens": 68,
+   "nll": 1.8440878730207795,
+   "ppl": 6.322330391468255
+  }
+ },
+ "tokens": 840,
+ "mean_nll": 0.9409235237947465,
+ "ppl": 2.5623467141185663,
+ "reference_published_mean_nll": 0.979,
+ "meta": {
+  "timestamp": "2026-12-25T19:23:33+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 249.8,
+    "clocks_sm": 1515,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 22230,
+    "temperature_gpu": 71.88,
+    "utilization_gpu": 93
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 247.98,
+    "clocks_sm": 1455,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 22230,
+    "temperature_gpu": 66.91,
+    "utilization_gpu": 88
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61396,
+   "available_mib": 35180,
+   "used_mib": 26216
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1798215813,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 262144,
+     "permission": [
+      {
+       "id": "modelperm-b865cbd350dbee20",
+       "object": "model_permission",
+       "created": 1798215813,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "out": "results/round3c/release/nll.json"
+  }
+ }
+}

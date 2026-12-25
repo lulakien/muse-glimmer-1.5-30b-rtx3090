@@ -1,0 +1,4 @@
+answer   400, new   500: prefilled    530 tokens, TTFT   183 ms, acceptance 5.98
+answer  1000, new   500: prefilled    574 tokens, TTFT   195 ms, acceptance 9.91
+answer  1000, new  1500: prefilled   1586 tokens, TTFT   430 ms, acceptance 8.70
+answer  3000, new   500: prefilled    566 tokens, TTFT   201 ms, acceptance 11.52

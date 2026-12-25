@@ -1,5 +1,18 @@
-1062a1063
+34a35
+> import os
+108a110,118
+> # [embexp] MUSE_EMBED_FULL=1: every TP rank holds the whole token embedding table, so the lookup needs no all-reduce
+> # (the drafter shares this module). lm_head stays sharded.
+> _EMBED_FULL = os.environ.get("MUSE_EMBED_FULL", "0") == "1"
+> # Part of the torch.compile cache key (as in patches/mgfuse): otherwise flipping the switch would load the graph
+> # compiled for the other setting, with or without the all-reduce.
+> from vllm import envs as _vllm_envs  # noqa: E402
+> 
+> _vllm_envs.environment_variables.setdefault("MUSE_EMBED_FULL", lambda: os.environ.get("MUSE_EMBED_FULL", "0"))
+> 
+1062a1073
 >         # [embed4] pass the quant config so a checkpoint with embed_quantized=true keeps Meta's INT4 embedding
-1065a1067,1068
+1065a1077,1079
 >             quant_config=quant_config,
 >             prefix=f"{prefix}.embed_tokens",
+>             disable_tp=_EMBED_FULL,

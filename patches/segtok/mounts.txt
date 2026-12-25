@@ -1,0 +1,3 @@
+# segtok: tokenizer cache per message piece, so a warm turn does not re-encode the whole conversation (API server only).
+segtok.py /usr/local/lib/python3.14/dist-packages/segtok.py
+segtok.pth /usr/local/lib/python3.14/dist-packages/segtok.pth

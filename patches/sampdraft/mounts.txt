@@ -1,0 +1,5 @@
+# sampdraft: sharpened sampled drafts for requests with temperature > 0 (hook on the DFlash-2 speculator, works with or
+# without draftopt) and a verifier that cannot return a token of probability 0 (stock.diff). Needs DRAFT_SAMPLE=block (launch/serve.sh); see sampdraft.py and env.
+sampdraft.py /usr/local/lib/python3.14/dist-packages/sampdraft.py
+sampdraft.pth /usr/local/lib/python3.14/dist-packages/sampdraft.pth
+rejection_sampler_utils.py /usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py

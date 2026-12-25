@@ -1,8 +1,15 @@
 # [pov] prefill all-reduce overlap (A/B: MUSE_PREFILL_OVERLAP=0 keeps the stock path with the same mounts)
 MUSE_PREFILL_OVERLAP=1
-MUSE_POV_SPLITS=3
+# two parts of whole 128-row blocks (humming's prefill tiles are 128 rows high): against three, 320 new tokens 171 -> 123 ms,
+# 1,024 287 -> 277, a cold 4,096-token chunk the same (results/round3b/shortturn.txt)
+MUSE_POV_SPLITS=2
 MUSE_POV_ATTN_SPLIT=1
-MUSE_POV_MIN_TOKENS=1024
+# every step too large for a CUDA graph (CG_MAX=128 in launch/general.sh) overlaps: 256 new tokens 128 -> 100 ms
+MUSE_POV_MIN_TOKENS=129
+# chunks that do not finish a prompt need only the last layer's KV: skip its attention output and MLP
+MUSE_POV_SKIP_LAST=1
+# the chunk that ends a prompt samples from its last row only: the last layer runs attention output and MLP for that row alone
+MUSE_POV_LAST_ROW=1
 # opt-in: per-part attention on the 13 FlashInfer global layers too (measured ~0 gain, changes the global attention's
 # rounding; notes/pov.md round 2)
 # MUSE_POV_ATTN_SPLIT_FI=1

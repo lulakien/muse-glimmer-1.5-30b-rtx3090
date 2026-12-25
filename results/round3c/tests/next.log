@@ -1,0 +1,135 @@
+cold 3840: [16k] rep 1/2: cold ttft=3550ms [16k] rep 2/2: cold ttft=3543ms [64k] rep 1/2: cold ttft=15752ms [64k] rep 2/2: cold ttft=16003ms [131k] rep 1/2: cold ttft=36752ms [131k] rep 2/2: cold ttft=37081ms 
+cold 4096_b128: [16k] rep 1/2: cold ttft=3633ms [16k] rep 2/2: cold ttft=3621ms [64k] rep 1/2: cold ttft=16162ms [64k] rep 2/2: cold ttft=16125ms [131k] rep 1/2: cold ttft=37186ms [131k] rep 2/2: cold ttft=37247ms 
+#### stage 2 18:28:41
+== ce_small exit 0
+[rank0] 3400 calls, 0 wrong elements
+[rank1] 3400 calls, 0 wrong elements
+== p7_caps exit 0
+/usr/local/lib/python3.14/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+caps ok: eager up to 100 rows, graphs up to 157
+== p7_soak exit 0
+/usr/local/lib/python3.14/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0] soak: 904000 calls, 0 wrong elements, sizes on the packed path: 14/14
+[rank1] soak: 904000 calls, 0 wrong elements, sizes on the packed path: 14/14
+== gqa exit 0
+swa     q=24 ctx= 16384: fa2    62.1  flashinfer    14.8  gqa    18.0 us (64, 32, 32, 4, 2, 1)
+swa     q=64 ctx= 16384: fa2    62.9  flashinfer    25.0  gqa    31.3 us (64, 32, 32, 4, 2, 1)
+swa     q=128 ctx= 16384: fa2    66.7  flashinfer    37.4  gqa    50.1 us (64, 32, 32, 4, 2, 1)
+swa     q=192 ctx= 16384: fa2    69.5  flashinfer    53.7  gqa    81.6 us (64, 32, 32, 4, 2, 1)
+swa1g   q=24 ctx= 16384: fa2    61.7  flashinfer    23.0  gqa    25.1 us (64, 32, 32, 4, 2, 1)
+swa1g   q=64 ctx= 16384: fa2    62.8  flashinfer    37.3  gqa    63.6 us (64, 32, 32, 4, 2, 1)
+swa1g   q=128 ctx= 16384: fa2    69.4  flashinfer    64.2  gqa    98.9 us (64, 32, 32, 4, 2, 1)
+swa1g   q=192 ctx= 16384: fa2   136.0  flashinfer    97.1  gqa   150.9 us (64, 32, 32, 4, 2, 1)
+full    q=24 ctx= 16384: fa2   424.7  flashinfer    40.3  gqa    72.7 us (128, 32, 64, 8, 2, 4)
+full    q=24 ctx=131072: fa2  3267.4  flashinfer   226.0  gqa   510.4 us (128, 32, 64, 8, 2, 4)
+full    q=64 ctx= 16384: fa2   430.2  flashinfer    85.0  gqa   150.1 us (128, 32, 64, 8, 2, 4)
+full    q=64 ctx=131072: fa2  3294.0  flashinfer   632.3  gqa  1012.1 us (128, 32, 64, 8, 2, 4)
+full    q=128 ctx= 16384: fa2   445.5  flashinfer   158.8  gqa   276.1 us (128, 32, 64, 8, 2, 4)
+full    q=128 ctx=131072: fa2  3436.9  flashinfer  1462.9  gqa  1971.9 us (128, 32, 64, 8, 2, 4)
+full    q=192 ctx= 16384: fa2   479.2  flashinfer   262.9  gqa   434.2 us (128, 32, 64, 8, 2, 4)
+full    q=192 ctx=131072: fa2  3642.5  flashinfer  2308.4  gqa  3700.4 us (128, 32, 64, 8, 2, 4)
+full1g  q=24 ctx= 16384: fa2   431.4  flashinfer    65.4  gqa   148.7 us (128, 32, 64, 8, 2, 4)
+full1g  q=24 ctx=131072: fa2  3391.1  flashinfer   439.0  gqa   889.0 us (128, 32, 64, 8, 2, 4)
+full1g  q=64 ctx= 16384: fa2   438.7  flashinfer   159.3  gqa   318.5 us (128, 32, 64, 8, 2, 4)
+full1g  q=64 ctx=131072: fa2  3410.3  flashinfer  1466.4  gqa  2221.1 us (128, 32, 64, 8, 2, 4)
+full1g  q=128 ctx= 16384: fa2   488.9  flashinfer   327.0  gqa   593.6 us (128, 32, 64, 8, 2, 4)
+full1g  q=128 ctx=131072: fa2  3921.0  flashinfer  2958.9  gqa  4439.6 us (128, 32, 64, 8, 2, 4)
+full1g  q=192 ctx= 16384: fa2   903.3  flashinfer   536.4  gqa   790.4 us (128, 32, 64, 8, 2, 4)
+full1g  q=192 ctx=131072: fa2  7338.3  flashinfer  4605.7  gqa  6603.8 us (128, 32, 64, 8, 2, 4)
+recorded 234 turns -> /home/eren/ai/bench-deepswe/queue/run/out/ref.json
+-- noise floor
+   65536+300: mean |dlogprob| 0.1255  max 0.658  top-1 1.00  same text 1.00
+   65536+700: mean |dlogprob| 0.0858  max 0.594  top-1 1.00  same text 1.00
+  65536+1500: mean |dlogprob| 0.1809  max 1.379  top-1 1.00  same text 1.00
+  65536+5000: mean |dlogprob| 0.1394  max 0.472  top-1 1.00  same text 1.00
+-- off prefix 16384
+cold 16384: 3445 ms
++   24 new tokens: median 31 ms  (min 31, max 37)
++   64 new tokens: median 43 ms  (min 43, max 43)
++  100 new tokens: median 70 ms  (min 70, max 71)
++  128 new tokens: median 76 ms  (min 76, max 76)
++  136 new tokens: median 86 ms  (min 85, max 87)
++  160 new tokens: median 98 ms  (min 97, max 98)
++  192 new tokens: median 109 ms  (min 108, max 109)
++  224 new tokens: median 122 ms  (min 121, max 124)
++  256 new tokens: median 102 ms  (min 101, max 103)
+-- off prefix 131072
+cold 131072: 37178 ms
++   24 new tokens: median 81 ms  (min 79, max 85)
++   64 new tokens: median 92 ms  (min 91, max 93)
++  100 new tokens: median 120 ms  (min 120, max 125)
++  128 new tokens: median 127 ms  (min 127, max 130)
++  136 new tokens: median 139 ms  (min 138, max 142)
++  160 new tokens: median 185 ms  (min 183, max 187)
++  192 new tokens: median 198 ms  (min 195, max 200)
++  224 new tokens: median 211 ms  (min 210, max 214)
++  256 new tokens: median 189 ms  (min 188, max 291)
+-- patches on
+   65536+300: mean |dlogprob| 0.1260  max 0.523  top-1 1.00  same text 1.00
+   65536+700: mean |dlogprob| 0.0871  max 1.006  top-1 1.00  same text 1.00
+  65536+1500: mean |dlogprob| 0.1890  max 1.371  top-1 1.00  same text 0.83
+  65536+5000: mean |dlogprob| 0.2309  max 0.960  top-1 1.00  same text 1.00
+-- on prefix 16384
+cold 16384: 3419 ms
++   24 new tokens: median 27 ms  (min 26, max 30)
++   64 new tokens: median 40 ms  (min 38, max 41)
++  100 new tokens: median 62 ms  (min 61, max 62)
++  128 new tokens: median 67 ms  (min 66, max 67)
++  136 new tokens: median 73 ms  (min 73, max 75)
++  160 new tokens: median 74 ms  (min 74, max 75)
++  192 new tokens: median 79 ms  (min 77, max 81)
++  224 new tokens: median 88 ms  (min 86, max 99)
++  256 new tokens: median 97 ms  (min 96, max 97)
+-- on prefix 131072
+cold 131072: 37160 ms
++   24 new tokens: median 42 ms  (min 41, max 45)
++   64 new tokens: median 60 ms  (min 60, max 62)
++  100 new tokens: median 93 ms  (min 93, max 181)
++  128 new tokens: median 99 ms  (min 98, max 193)
++  136 new tokens: median 104 ms  (min 104, max 106)
++  160 new tokens: median 112 ms  (min 110, max 112)
++  192 new tokens: median 121 ms  (min 120, max 124)
++  224 new tokens: median 138 ms  (min 137, max 140)
++  256 new tokens: median 148 ms  (min 146, max 149)
+n=129 parts=[(0, 128), (128, 129)] copy-engine=True
+n=136 parts=[(0, 128), (128, 136)] copy-engine=True
+n=4096 parts=[(0, 2048), (2048, 4096)] copy-engine=True
+n=700 parts=[(0, 384), (384, 700)] copy-engine=True
+#### stage 3 18:38:12
+rows 512-2048 exit 0
+weight expansion             GLU             525.2 us  [519.6, 540.5]    +0.4%    +0.12 ms per step
+weight expansion             GLU+FASTEXP     508.3 us  [499.4, 524.1]    -2.8%    -0.76 ms per step
+sandwich + quant, 512        today            61.4 us  [61.3, 61.9]    +0.0%    +0.00 ms per step
+sandwich + quant, 512        FUSEQ            63.6 us  [63.4, 64.5]    +3.6%    +0.23 ms per step
+gate_up GEMM + SiLU, 512     today           868.9 us  [855.7, 890.5]    +0.0%    +0.00 ms per step
+gate_up GEMM + SiLU, 512     GLU             878.2 us  [856.0, 915.9]    +1.1%    +0.97 ms per step
+MLP of a layer, 2 x 512      today          3202.5 us  [3161.8, 3239.4]    +0.0%    +0.00 ms per step
+MLP of a layer, 2 x 512      GLU            3253.8 us  [3218.1, 3293.2]    +1.6%    +2.66 ms per step
+MLP of a layer, 2 x 512      FUSEQ          3213.6 us  [3191.3, 3257.7]    +0.3%    +0.58 ms per step
+MLP of a layer, 2 x 512      FASTEXP        3168.1 us  [3142.1, 3198.4]    -1.1%    -1.79 ms per step
+MLP of a layer, 2 x 512      all three      3233.6 us  [3190.4, 3249.9]    +1.0%    +1.62 ms per step
+sandwich + quant, 1024       today           114.8 us  [114.6, 115.1]    +0.0%    +0.00 ms per step
+sandwich + quant, 1024       FUSEQ           114.5 us  [114.3, 116.2]    -0.3%    -0.04 ms per step
+gate_up GEMM + SiLU, 1024    today          1582.5 us  [1546.1, 1611.8]    +0.0%    +0.00 ms per step
+gate_up GEMM + SiLU, 1024    GLU            1548.4 us  [1532.9, 1588.8]    -2.2%    -3.54 ms per step
+MLP of a layer, 2 x 1024     today          5614.1 us  [5576.1, 5680.2]    +0.0%    +0.00 ms per step
+MLP of a layer, 2 x 1024     GLU            5529.8 us  [5492.1, 5590.3]    -1.5%    -4.38 ms per step
+MLP of a layer, 2 x 1024     FUSEQ          5616.6 us  [5579.5, 5719.4]    +0.0%    +0.13 ms per step
+MLP of a layer, 2 x 1024     FASTEXP        5603.4 us  [5555.6, 5637.8]    -0.2%    -0.55 ms per step
+MLP of a layer, 2 x 1024     all three      5506.0 us  [5449.8, 5544.8]    -1.9%    -5.62 ms per step
+sandwich + quant, 2048       today           219.2 us  [219.0, 219.4]    +0.0%    +0.00 ms per step
+sandwich + quant, 2048       FUSEQ           198.5 us  [197.9, 198.7]    -9.5%    -2.16 ms per step
+gate_up GEMM + SiLU, 2048    today          3093.9 us  [3067.1, 3108.0]    +0.0%    +0.00 ms per step
+gate_up GEMM + SiLU, 2048    GLU            3031.3 us  [2999.2, 3058.9]    -2.0%    -6.51 ms per step
+MLP of a layer, 2 x 2048     today         10126.6 us  [10082.0, 10155.4]    +0.0%    +0.00 ms per step
+MLP of a layer, 2 x 2048     GLU            9974.4 us  [9920.7, 10039.7]    -1.5%    -7.91 ms per step
+MLP of a layer, 2 x 2048     FUSEQ         10109.1 us  [10062.6, 10162.3]    -0.2%    -0.91 ms per step
+MLP of a layer, 2 x 2048     FASTEXP       10079.9 us  [10033.5, 10110.8]    -0.5%    -2.43 ms per step
+MLP of a layer, 2 x 2048     all three      9884.3 us  [9877.4, 9959.8]    -2.4%   -12.60 ms per step
+timing: 22 s
+1-GPU shapes exit 0
+rows 256-512 exit 0
+tail: option used in invalid context -- 2
+done 18:39:25

@@ -1,0 +1,34 @@
+swa     B=3 q= 8 ctx= 2100 hnd2: gqa 6.25e-05 (cfgs 6.9e-05 6.3e-05 6.3e-05) fa2 7.44e-05
+swa     B=3 q= 8 ctx= 2100 nhd: gqa 6.12e-05 (cfgs 6.1e-05 7.4e-05 6.1e-05) fa2 7.86e-05
+swa1g   B=3 q= 8 ctx= 2100 hnd2: gqa 7.55e-05 (cfgs 7.6e-05 7.6e-05 7.6e-05) fa2 7.22e-05
+swa1g   B=3 q= 8 ctx= 2100 nhd: gqa 7.18e-05 (cfgs 7.2e-05 6.3e-05 7.2e-05) fa2 7.01e-05
+full    B=3 q= 8 ctx= 2100 hnd2: gqa 6.54e-05 (cfgs 7.5e-05 7.5e-05 6.5e-05) fa2 9.04e-05
+full    B=3 q= 8 ctx= 2100 nhd: gqa 6.41e-05 (cfgs 6.9e-05 6.4e-05 6.4e-05) fa2 6.18e-05
+full1g  B=3 q= 8 ctx= 2100 hnd2: gqa 7.24e-05 (cfgs 7.1e-05 7.1e-05 7.2e-05) fa2 6.97e-05
+full1g  B=3 q= 8 ctx= 2100 nhd: gqa 6.50e-05 (cfgs 6.8e-05 6.2e-05 6.8e-05) fa2 6.77e-05
+correctness OK (240 cases); max err ratio gqa/fa2 = 1.38
+short prefills OK (360 cases)
+swa     q=24 ctx= 16384: fa2    62.1  flashinfer    14.8  gqa    18.0 us (64, 32, 32, 4, 2, 1)
+swa     q=64 ctx= 16384: fa2    62.9  flashinfer    25.0  gqa    31.3 us (64, 32, 32, 4, 2, 1)
+swa     q=128 ctx= 16384: fa2    66.7  flashinfer    37.4  gqa    50.1 us (64, 32, 32, 4, 2, 1)
+swa     q=192 ctx= 16384: fa2    69.5  flashinfer    53.7  gqa    81.6 us (64, 32, 32, 4, 2, 1)
+swa1g   q=24 ctx= 16384: fa2    61.7  flashinfer    23.0  gqa    25.1 us (64, 32, 32, 4, 2, 1)
+swa1g   q=64 ctx= 16384: fa2    62.8  flashinfer    37.3  gqa    63.6 us (64, 32, 32, 4, 2, 1)
+swa1g   q=128 ctx= 16384: fa2    69.4  flashinfer    64.2  gqa    98.9 us (64, 32, 32, 4, 2, 1)
+swa1g   q=192 ctx= 16384: fa2   136.0  flashinfer    97.1  gqa   150.9 us (64, 32, 32, 4, 2, 1)
+full    q=24 ctx= 16384: fa2   424.7  flashinfer    40.3  gqa    72.7 us (128, 32, 64, 8, 2, 4)
+full    q=24 ctx=131072: fa2  3267.4  flashinfer   226.0  gqa   510.4 us (128, 32, 64, 8, 2, 4)
+full    q=64 ctx= 16384: fa2   430.2  flashinfer    85.0  gqa   150.1 us (128, 32, 64, 8, 2, 4)
+full    q=64 ctx=131072: fa2  3294.0  flashinfer   632.3  gqa  1012.1 us (128, 32, 64, 8, 2, 4)
+full    q=128 ctx= 16384: fa2   445.5  flashinfer   158.8  gqa   276.1 us (128, 32, 64, 8, 2, 4)
+full    q=128 ctx=131072: fa2  3436.9  flashinfer  1462.9  gqa  1971.9 us (128, 32, 64, 8, 2, 4)
+full    q=192 ctx= 16384: fa2   479.2  flashinfer   262.9  gqa   434.2 us (128, 32, 64, 8, 2, 4)
+full    q=192 ctx=131072: fa2  3642.5  flashinfer  2308.4  gqa  3700.4 us (128, 32, 64, 8, 2, 4)
+full1g  q=24 ctx= 16384: fa2   431.4  flashinfer    65.4  gqa   148.7 us (128, 32, 64, 8, 2, 4)
+full1g  q=24 ctx=131072: fa2  3391.1  flashinfer   439.0  gqa   889.0 us (128, 32, 64, 8, 2, 4)
+full1g  q=64 ctx= 16384: fa2   438.7  flashinfer   159.3  gqa   318.5 us (128, 32, 64, 8, 2, 4)
+full1g  q=64 ctx=131072: fa2  3410.3  flashinfer  1466.4  gqa  2221.1 us (128, 32, 64, 8, 2, 4)
+full1g  q=128 ctx= 16384: fa2   488.9  flashinfer   327.0  gqa   593.6 us (128, 32, 64, 8, 2, 4)
+full1g  q=128 ctx=131072: fa2  3921.0  flashinfer  2958.9  gqa  4439.6 us (128, 32, 64, 8, 2, 4)
+full1g  q=192 ctx= 16384: fa2   903.3  flashinfer   536.4  gqa   790.4 us (128, 32, 64, 8, 2, 4)
+full1g  q=192 ctx=131072: fa2  7338.3  flashinfer  4605.7  gqa  6603.8 us (128, 32, 64, 8, 2, 4)

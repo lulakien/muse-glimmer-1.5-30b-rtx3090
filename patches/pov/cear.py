@@ -130,6 +130,13 @@ class CopyEngineAllReduce:
         """start() takes x: eligible and within one call's slot (the async start/finish API is unchunked)."""
         return self.eligible(x) and x.numel() * x.element_size() <= self.cap
 
+    def fits_part(self, x: torch.Tensor) -> bool:
+        """start() takes x as one part of an overlapped step. Unlike eligible() without the lower bound: min_bytes says
+        when a call that blocks the compute stream should run on the SMs instead; a part's copies run beside the GEMMs."""
+        nbytes = x.numel() * x.element_size()
+        return (x.is_cuda and x.device == self.device and x.is_contiguous() and x.dtype in SUPPORTED
+                and nbytes % 16 == 0 and 0 < nbytes <= self.cap and not torch.cuda.is_current_stream_capturing())
+
     # -- piece layout -------------------------------------------------------------------------
     def pieces_for(self, nbytes: int) -> int:
         return max(2, min(self.pieces, -(-nbytes // PIECE_TARGET)))

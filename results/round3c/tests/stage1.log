@@ -1,0 +1,28 @@
+## 1 block verifier, both cards at once: ours must pass, stock vLLM must fail the empty-residual case
+ours exit 0
+stock exit 1
+ok   scale 0.4, 128 of 1024 requests at T 0: n=999936 p(first token)=0.59 p(first 3)=0.92 accepted 1.1466 (enumeration 1.1464, z +0.2)
+ok   scale 0.4, standard verification: n=999424 p(first token)=0.29 p(first 3)=0.19 accepted 1.0899
+ok   WRONG: scale 0.4 hidden from the verifier (must be detected): n=999424 p(first token)=0 p(first 3)=0 accepted 1.3927
+ALL OK
+ok   scale 0.4, standard verification: n=999424 p(first token)=0.29 p(first 3)=0.19 accepted 1.0899
+ok   WRONG: scale 0.4 hidden from the verifier (must be detected): n=999424 p(first token)=0 p(first 3)=0 accepted 1.3927
+FAILED
+## 2 current tree
+== base: GPU KV cache size: 1,339,893 [keepmsg] status messages kept, string arguments kept kv cache group sizes (256, 256, 256, 256, 64) 
+replies with a status line AND a tool call, of 5 {'chat': 5, 'chat stream': 5, 'messages': 5, 'messages stream': 5}
+(tokens the server had, tokens reused, had a status line) [(836, 768, True), (841, 768, True), (841, 768, True), (843, 768, True), (842, 768, True)]
+PASS
+72 replies, 24913 tokens, 0 impossible, 66 s
+64:41 128:74 192:110 256:104 384:140 512:164 768:220 1024:275  <- ms server prefill at 16384
+64:78 128:113 192:179 256:172 384:220 512:251 768:388 1024:454  <- ms server prefill at 131072
+## 3 128-token cache blocks
+== b128: GPU KV cache size: 1,343,119 [keepmsg] status messages kept, string arguments kept kv cache group sizes (128, 128, 128, 128, 32) 
+64:38 128:73 192:103 256:98 384:141 512:162 768:221 1024:272  <- ms server prefill at 16384
+64:77 128:114 192:184 256:173 384:223 512:250 768:385 1024:454  <- ms server prefill at 131072
+(tokens the server had, tokens reused, had a status line) [(851, 768, True), (804, 768, True), (841, 768, True), (840, 768, True), (814, 768, True)]
+PASS
+## 4 smaller chunks
+== mnbt3840: GPU KV cache size: 1,363,233 [keepmsg] status messages kept, string arguments kept kv cache group sizes (256, 256, 256, 256, 64) 
+64:39 128:73 192:112 256:103 384:142 512:163 768:219 1024:271  <- ms server prefill at 16384
+64:76 128:110 192:179 256:173 384:219 512:248 768:383 1024:452  <- ms server prefill at 131072

@@ -1,0 +1,5 @@
+# [adaptk] draft lengths to choose from ("/"-separated; empty = off, vLLM's own schedule).
+# Start the server with NSPEC=15 SPEC_SCHEDULE=[[1,8,15]]: NSPEC = the largest K; without a schedule it refuses to start
+MUSE_ADAPTK=3/7/11/15
+# the drafter runs at the chosen length too (code in patches/draftopt); steptable.json was measured with it on
+MUSE_DRAFT_KWIDTH=1

@@ -5,7 +5,7 @@
 #   modes (space separated): ttft ttft128 needle needle128 nll lp tool greedyrec greedycmp decode kl
 set -u; cd "$(dirname "$0")/.."
 label=$1; profile=$2; envs=$3; modes=$4
-R=results/w4a8/$label; mkdir -p "$R"
+R=${RDIR:-results/w4a8}/$label; mkdir -p "$R"
 if [ "$profile" = onegpu ]; then export NAME=muse-glimmer-1gpu BASE=http://127.0.0.1:8031; PORT=8031
 else export NAME=muse-glimmer BASE=http://127.0.0.1:8030; PORT=8030; fi
 echo "=== $label [$profile] ($envs) modes='$modes' $(date +%T)"
@@ -20,7 +20,7 @@ done
 if [ $ok != 1 ]; then echo BOOT FAILED; docker logs "$NAME" > "$R/server.log" 2>&1; docker rm -f "$NAME" >/dev/null 2>&1; exit 1; fi
 echo "$envs" > "$R/config.env"; cp "logs/$NAME.last_cmd.txt" "$R/command.txt"
 echo "booted $(date +%T)"
-docker logs "$NAME" 2>&1 | grep -oE "GPU KV cache size: [0-9,]+ tokens|\[w4a8\][^$]*|Model loading took[^$]*" | sort -u | head -6
+docker logs "$NAME" 2>&1 | grep -oE "GPU KV cache size: [0-9,]+ tokens|\[(w4a8|had8)\][^$]*|Model loading took[^$]*" | sort -u | head -6
 nvidia-smi --query-gpu=index,memory.used,clocks.sm --format=csv,noheader | tr '\n' ' '; echo
 for m in $modes; do case $m in
   ttft) nice python3 bench/agent_stream.py --contexts 16k,64k --reps 1 --warmup 1 --max-tokens 128 --out "$R/ttft.json" > "$R/ttft.log" 2>&1; grep -E "cold|warm" "$R/ttft.log" | tail -6 ;;
@@ -34,7 +34,24 @@ for m in $modes; do case $m in
   greedycmp) nice python3 bench/greedy_ref.py compare --ref "$GREF" --out "$R/greedy_cmp.json" 2>&1 | tail -3 ;;
   decode) nice python3 bench/decode_ab.py --out "$R/decode.json" > "$R/decode.log" 2>&1; tail -4 "$R/decode.log" ;;
   kl) nice python3 bench/kl_ref.py compare --label "w4a8_$label" > "$R/kl.log" 2>&1; tail -6 "$R/kl.log" ;;
-  stats) docker logs "$NAME" 2>&1 | grep -E "\[w4a8\]|\[pov\]" | tail -5 ;;
+  tcids|tcchat|tcidle) nice python3 bench/turn_cache.py ${m#tc} --out "$R/$m.json" 2>&1 | tee "$R/$m.log" | cut -c1-260 ;;
+  adaptab) nice python3 tests/adaptk_ab.py --modefile ~/.cache/muse-glimmer/adaptk_mode --out "$R/adaptab" --reps "${REPS:-1}" --modes "${MODES:-auto,11/7,7/3}" 2>&1 | tail -32 ;;
+  calib) nice python3 tests/adaptk_calib.py | tail -1 ;;
+  replay|replay1) nice python3 bench/agent_replay.py --seeds $([ $m = replay ] && echo "${SEEDS:-1}" || echo 1) --out "$R/replay.json" > "$R/replay.log" 2>&1; python3 - "$R/replay.json" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1])); d = d.get("result", d)
+for k in ("solo", "copy_probe", "three_agents"):
+    t = d[k]; print(k, " ".join(f"{r} {t[r]['tok_s']:.0f} tok/s ({t[r]['tok_per_step']:.2f}/step)" for r in ("reasoning", "reply", "call") if r in t),
+                    "warm ttft", (t.get("ttft_warm_s") or {}).get("p50"), "std turn ms", t.get("std_turn_ms"), "turns", t["turns"])
+PY
+  ;;
+  turn) nice python3 bench/turn_ttft.py --out "$R/turn.json" 2>&1 | tee "$R/turn.log" ;;
+  cold) nice python3 bench/agent_stream.py --contexts 16k,64k --reps 1 --warmup 0 --max-tokens 256 --out "$R/cold.json" > "$R/cold.log" 2>&1; grep -E "cold|warm" "$R/cold.log" | tail -8 | cut -c1-220 ;;
+  cold131) nice python3 bench/agent_stream.py --contexts 131k --reps 1 --warmup 0 --max-tokens 256 --out "$R/cold131.json" > "$R/cold131.log" 2>&1; grep -E "cold|warm" "$R/cold131.log" | tail -3 | cut -c1-220 ;;
+  needle250) nice python3 bench/needle.py --lengths 250000 --out "$R/needle250.json" > "$R/needle250.log" 2>&1; grep -iE "recall|[0-9]/3" "$R/needle250.log" | tail -3 ;;
+  needle131) nice python3 bench/needle.py --lengths 131000 --out "$R/needle131.json" > "$R/needle131.log" 2>&1; grep -iE "recall|[0-9]/3" "$R/needle131.log" | tail -3 ;;
+  agents5) nice python3 bench/multi_agent.py --agents 64000,64000,64000,64000,64000 --out "$R/agents5.json" > "$R/agents5.log" 2>&1; tail -14 "$R/agents5.log" ;;
+  stats) docker logs "$NAME" 2>&1 | grep -E "\[(w4a8|had8|pov)\]" | tail -5 ;;
 esac; done
 docker logs "$NAME" > "$R/server.log" 2>&1
 docker rm -f "$NAME" >/dev/null 2>&1

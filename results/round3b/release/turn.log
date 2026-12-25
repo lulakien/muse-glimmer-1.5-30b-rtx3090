@@ -1,0 +1,8 @@
+cold 16384: 3434 ms
++  256 new tokens: median 129 ms  (min 128, max 148)
++  512 new tokens: median 187 ms  (min 186, max 195)
++  768 new tokens: median 232 ms  (min 231, max 237)
++ 1000 new tokens: median 290 ms  (min 288, max 292)
++ 1500 new tokens: median 402 ms  (min 400, max 403)
++ 3000 new tokens: median 729 ms  (min 727, max 730)
++ 8000 new tokens: median 1830 ms  (min 1830, max 1831)

@@ -4,13 +4,15 @@
 #   e.g. scripts/combined.sh c1 gqa_attn,fi_nosync,draftopt gqa_attn,fi_nosync,draftopt
 # Per config: greedy_ref (record for base / compare vs base), decode_ab, agent_stream (cold TTFT + warm decode);
 # candidates also get NLL, toolcall_parity, needles, prompt-logprob compare vs the bf16 reference.
+# BASE2 / BASE1 / XENV1 (environment) override the baseline overlay sets and add 1-GPU candidate env.
 # Skips a phase with SKIP_TP2=1 / SKIP_1GPU=1 / SKIP_BASE=1 (reuses results/combined/<RUN>/*_base).
 set -u
 cd "$(dirname "$0")/.."
 RUN=$1; X2=$2; X1=$3; XENV=${4:-}
 OUT=results/combined/$RUN; mkdir -p "$OUT"
-BASE2=hostar_ce,hostll,lmhead4,embed4,pov
-BASE1=lmhead4,embed4
+BASE2=${BASE2:-hostar_ce,hostll,lmhead4,embed4,pov}
+BASE1=${BASE1:-lmhead4,embed4}
+XENV1=${XENV1:-}  # like TP2_EXTRA_ENV, for the 1-GPU candidate
 LP_BF16=results/ab_dtype/lp_bf16.json
 
 stop_all() { NAME=muse-glimmer launch/stop.sh >/dev/null 2>&1; NAME=muse-glimmer-1gpu launch/stop.sh >/dev/null 2>&1; }
@@ -21,6 +23,7 @@ boot() {
   mkdir -p "$R"; stop_all
   echo "=== $1 ($prof OVERLAYS=$ov) $(date +%T)"
   local ml=196608 xe=""; [ "$prof" = general ] && { ml=300000; xe=$XENV; }
+  [ "$1" = g1_cand ] && xe=$XENV1
   env FORCE=1 MAXLEN=$ml OVERLAYS="$ov" EXTRA_ENV="$xe" launch/$prof.sh > "$R/launch.txt" 2>&1
   for i in $(seq 1 180); do
     sleep 5
@@ -31,7 +34,7 @@ boot() {
   cp "logs/$name.last_cmd.txt" "$R/command.txt" 2>/dev/null
   echo "  booted $(date +%T)"
   docker logs "$name" 2>&1 | grep -oE "GPU KV cache size: [0-9,]+ tokens|Model loading took [0-9.]+ GiB" | sort -u | sed 's/^/  /'
-  docker logs "$name" 2>&1 | grep -E "\[gqa_attn\]|\[fi_nosync\]|\[draftopt\]|\[lgreedy\]|\[hostpf\]|\[pov\] prefill overlap" | sed 's/^.*\] \[/[/' | sort | uniq -c | head -12 | sed 's/^/  /'
+  docker logs "$name" 2>&1 | grep -E "\[gqa_attn\]|\[fi_nosync\]|\[draftopt\]|\[lgreedy\]|\[hostpf\]|\[pov\] prefill overlap|\[had8\] Hada" | sed 's/^.*\] \[/[/' | sort | uniq -c | head -12 | sed 's/^/  /'
 }
 
 # measure LABEL PORT NAME CONTEXTS KIND(base|cand) BASEREF NEEDLES

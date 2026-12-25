@@ -1,0 +1,10 @@
+merge_lists: 256 tokens forced=True
+lru_cache: 256 tokens forced=True
+pipe_problem: 256 tokens forced=True
+lighthouse: 256 tokens forced=True
+order_json: 256 tokens forced=True
+weather_call: 256 tokens forced=True
+top_customers: 256 tokens forced=True
+tcp_explain: 256 tokens forced=True
+{"tokens_compared": 2048, "exact_match_rate": 0.8876953125, "mean_abs_dlogprob": 0.04023667811217009, "identical_prompts": 6, "prompts": 8}
+wrote results/combined/c3/tp2_cand/greedy_cmp.json

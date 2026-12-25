@@ -1,3 +1,23 @@
+# Status after round 3 (2026-12-25): read this first
+
+`general.sh` is the 2-GPU profile (`agent.sh` calls it), `onegpu.sh` the 1-GPU one; both use the overlays of round 3
+(`notes/round3.md`). Open, by expected value for coding agents:
+
+1. **More DeepSWE passes.** One pass gave 79 of 113 (69.9%; Meta: 74.1, average of four). Repeat with `keepmsg`, then with
+   `MUSE_HAD8=0`, to see where the gap comes from.
+2. **Drafter for thinking text.** Tool calls accept ~9 tokens per step, thinking ~3.4, and thinking is most of a turn.
+   Training on synthetic or public agent transcripts only.
+3. **o_proj in INT8.** It has the largest INT8 error (median 1.5%, max 3.7%) and most of the extra KL. A per-group scale or
+   a larger rotation could make the last 5% of prefill time cheap in quality.
+4. **Meta's chat template and reused tool-call ids.** If one id appears twice in a chat, the earlier result gets the later tool's name
+   (checked on the served template; fix proposed in PR 30 of Meta's Hugging Face repo). Agents normally use unique ids.
+5. **1M profile with 1,968-token chunks** (estimate: 16% faster cold prefill at 1M; not run).
+6. **Growth of running answers is not reserved** in `prefillsched`'s memory check: very long answers can still push out a
+   held prefill on one GPU.
+7. **Vision** (vLLM PR #75696).
+
+# Older notes
+
 # Round 2 status (2026-12-19 evening) — read this first
 
 Audit round 2 (notes/audit-round2.md) was split over subagents; the owner then cut scope: W4A16 only (W4A8 dropped), no

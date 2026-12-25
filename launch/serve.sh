@@ -8,11 +8,19 @@
 #   MODEL_DIR [~/data/models/muse-glimmer-1.5-30b-w4a16]
 #   SPEC [none]      none | dflash2 (Meta's DFlash-2 assistant at DRAFT_DIR, NSPEC draft tokens)
 #   DRAFT_DIR [~/data/models/muse-glimmer-1.5-30b-dflash2-w4a16]  NSPEC [15]
+#   SPEC_SCHEDULE [] draft tokens by number of running requests, e.g. "[[1,1,10],[2,8,7]]" (NSPEC is the maximum)
+#   DRAFT_SAMPLE [greedy]  block = sampled drafts + block verification for requests with temperature > 0 (same output
+#                    distribution; overlay sampdraft sharpens the drafts)
 #   KV [auto]        auto = BF16 KV; fp8 = --kv-cache-dtype fp8
 #   ATTN [fa]        fa = FlashAttention-2 everywhere; fi = FlashInfer everywhere; fi_global = FlashInfer on the 13
 #                    global layers, FA2 on the 39 SWA layers
 #   DTYPE []         e.g. float16 (default: checkpoint dtype, bf16)
-#   MAXLEN [262144]  UTIL [0.94]  MAXSEQS [8]  MNBT []  CG_MAX []
+#   PREFILL_INTERVAL [1]  vLLM: while others decode, run a prefill chunk only every Nth step; vLLM ignores it while any
+#                         request waits, overlay prefillsched replaces it (MUSE_PS_STEPS)
+#   ADMIT_WINDOW [0]      vLLM: waiting requests with a cached prefix go ahead of cold ones within this window
+#   RETAIN [0]            256 = keep sliding-window prefix-cache blocks everywhere, not only at prompt ends: up to 4x the
+#                         cache space per idle token. Overlay keepans reuses the previous answer without that cost
+#   MAXLEN [262144]  UTIL [0.94]  MAXSEQS [8]  MNBT []  CG_MAX []  BLOCK_SIZE []
 #   TEXT_ONLY [1]    1 = --language-model-only
 #   OVERLAYS []      opt-in patch names under patches/ (patches/<name>/mounts.txt: "<file> <abs path in image>")
 #   EXTRA_ENV []     extra "-e K=V" docker args (comma/space separated)   VLLM_EXTRA [] extra vLLM flags (comma sep)
@@ -36,6 +44,15 @@ ARGS=(--served-model-name muse-glimmer-1.5-30b --trust-remote-code
       --enable-auto-tool-choice --tool-call-parser muse_glimmer --reasoning-parser muse_glimmer)
 [ "${TEXT_ONLY:-1}" = 1 ] && ARGS+=(--language-model-only) || ARGS+=(--limit-mm-per-prompt '{"image":4,"video":0}')
 case "${KV:-auto}" in auto) ;; fp8) ARGS+=(--kv-cache-dtype fp8) ;; *) echo "KV=auto|fp8"; exit 1 ;; esac
+ARGS+=(--prefill-schedule-interval "${PREFILL_INTERVAL:-1}" --prefix-cache-retention-interval "${RETAIN:-0}"
+       --cache-aware-admission-window "${ADMIT_WINDOW:-0}" --cache-aware-admission-threshold 0)
+# At boot vLLM test-renders the chat template without knowing Meta's training-only {% generation %} tag, fails, and then
+# folds every inline system message of a /v1/messages client (Claude Code's reminders) into the first system prompt:
+# each one empties the prefix cache for the whole conversation. Serve the same template without the two tag lines.
+if [ -f "$MODEL_DIR/chat_template.jinja" ]; then
+  sed -E '/^ *\{%-? *(end)?generation *-?%\} *$/d' "$MODEL_DIR/chat_template.jinja" > "$CACHE_DIR/chat_template.serve.jinja"
+  ARGS+=(--chat-template /root/.cache/chat_template.serve.jinja)
+fi
 [ -n "${DTYPE:-}" ] && ARGS+=(--dtype "$DTYPE")
 case "${ATTN:-fa}" in   # FA2 re-reads KV once per query head on multi-token (spec verify) decode -> slow at long context
   fa) ;;
@@ -47,13 +64,19 @@ EXTRA_MOUNTS=()
 case "${SPEC:-none}" in
   none) ;;
   dflash2)
+    case "${DRAFT_SAMPLE:-greedy}" in  # the two options only make sense together
+      greedy) DRAFT_OPTS= ;;
+      block) DRAFT_OPTS=',"draft_sample_method":"probabilistic","rejection_sample_method":"block"' ;;
+      *) echo "DRAFT_SAMPLE=greedy|block"; exit 1 ;;
+    esac
     # vLLM picks the DFlash speculator only when the drafter path contains "dflash"
     EXTRA_MOUNTS=(-v "${DRAFT_DIR:-$HOME/data/models/muse-glimmer-1.5-30b-dflash2-w4a16}:/models/muse-dflash2:ro")
-    ARGS+=(--speculative-config "{\"method\":\"dflash\",\"model\":\"/models/muse-dflash2\",\"num_speculative_tokens\":${NSPEC:-15}}") ;;
+    ARGS+=(--speculative-config "{\"method\":\"dflash\",\"model\":\"/models/muse-dflash2\",\"num_speculative_tokens\":${NSPEC:-15}${SPEC_SCHEDULE:+,\"num_speculative_tokens_per_batch_size\":$SPEC_SCHEDULE}$DRAFT_OPTS}") ;;
   *) echo "SPEC=none|dflash2"; exit 1 ;;
 esac
 [ -n "${CG_MAX:-}" ] && ARGS+=(--compilation-config "{\"max_cudagraph_capture_size\":$CG_MAX}")
 [ -n "${MNBT:-}" ] && ARGS+=(--max-num-batched-tokens "$MNBT")
+[ -n "${BLOCK_SIZE:-}" ] && ARGS+=(--block-size "$BLOCK_SIZE")
 
 MOUNTS=(${EXTRA_MOUNTS[@]+"${EXTRA_MOUNTS[@]}"})
 declare -A MSRC=(); MORDER=()

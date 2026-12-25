@@ -1,0 +1,3 @@
+# keepans: the next agent turn reuses the previous answer's KV; tails of outdated turns are evicted first.
+keepans.py /usr/local/lib/python3.14/dist-packages/keepans.py
+keepans.pth /usr/local/lib/python3.14/dist-packages/keepans.pth

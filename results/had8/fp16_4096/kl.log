@@ -1,0 +1,168 @@
+[1/125] vllm:vllm/v1/core/sched/scheduler.py             kl=0.08638 top1=0.9231     1.0s
+[2/125] vllm:vllm/sampling_params.py                     kl=0.06019 top1=0.9329     1.8s
+[3/125] vllm:vllm/model_executor/layers/rotary_embedding kl=0.04266 top1=0.9456     2.7s
+[4/125] vllm:vllm/model_executor/models/llama.py         kl=0.05343 top1=0.9512     3.5s
+[5/125] vllm:vllm/config/cache.py                        kl=0.04628 top1=0.9354     4.4s
+[6/125] vllm:vllm/entrypoints/openai/chat_completion/ser kl=0.04803 top1=0.9410     5.1s
+[7/125] vllm:vllm/v1/core/kv_cache_utils.py              kl=0.04391 top1=0.9328     6.0s
+[8/125] vllm:vllm/model_executor/layers/layernorm.py     kl=0.02241 top1=0.9719     6.9s
+[9/125] vllm:vllm/utils/mem_utils.py                     kl=0.02988 top1=0.9549     7.7s
+[10/125] vllm:vllm/v1/worker/gpu/sample/prompt_logprob.py kl=0.02910 top1=0.9572     8.5s
+[11/125] torch:torch/optim/adamw.py                       kl=0.08832 top1=0.9367     9.3s
+[12/125] torch:torch/nn/modules/conv.py                   kl=0.08415 top1=0.9430    10.1s
+[13/125] torch:torch/utils/data/dataloader.py             kl=0.12934 top1=0.9036    10.8s
+[14/125] torch:torch/_tensor_str.py                       kl=0.04756 top1=0.9441    11.5s
+[15/125] torch:torch/include/ATen/core/TensorBase.h       kl=0.05103 top1=0.9228    12.3s
+[16/125] torch:torch/include/c10/core/ScalarType.h        kl=0.03148 top1=0.9659    13.2s
+[17/125] llamacpp:ssm-conv.cu                             kl=0.02445 top1=0.9620    14.2s
+[18/125] llamacpp:pad.cu                                  kl=0.01543 top1=0.9830    14.9s
+[19/125] llamacpp:inkling2.cu                             kl=0.02568 top1=0.9602    15.9s
+[20/125] llamacpp:topk-moe.cu                             kl=0.02128 top1=0.9672    16.7s
+[21/125] cpython:__future__.py                            kl=0.07015 top1=0.9321    17.3s
+[22/125] cpython:_aix_support.py                          kl=0.03249 top1=0.9353    17.8s
+[23/125] cpython:_collections_abc.py                      kl=0.04758 top1=0.9455    18.6s
+[24/125] specforge:69129706ba                             kl=0.02595 top1=0.9343    19.1s
+[25/125] specforge:b909482c3d                             kl=0.02367 top1=0.9488    20.0s
+[26/125] specforge:33ffc00257                             kl=0.01555 top1=0.9639    20.7s
+[27/125] specforge:ffc570e5fb                             kl=0.02484 top1=0.9278    21.1s
+[28/125] specforge:b44e0cdf86                             kl=0.02265 top1=0.9399    21.8s
+[29/125] specforge:29bc478021                             kl=0.02042 top1=0.9415    22.7s
+[30/125] specforge:c2358449ab                             kl=0.01531 top1=0.9541    23.1s
+[31/125] specforge:953d43a0c1                             kl=0.03728 top1=0.9278    23.5s
+[32/125] specforge:e2be546f63                             kl=0.01834 top1=0.9535    24.2s
+[33/125] usbmuxd:7de9ac3ed9                               kl=0.03223 top1=0.9175    24.6s
+[34/125] usbmuxd:45dd28e6a1                               kl=0.02860 top1=0.9286    25.1s
+[35/125] usbmuxd:fa03b9bb31                               kl=0.06473 top1=0.9254    25.6s
+[36/125] wikitext-test:0                                  kl=0.03758 top1=0.9360    26.2s
+[37/125] wikitext-test:1                                  kl=0.05803 top1=0.9073    26.8s
+[38/125] wikitext-test:2                                  kl=0.03603 top1=0.9041    27.3s
+[39/125] wikitext-test:3                                  kl=0.03581 top1=0.9093    27.9s
+[40/125] wikitext-test:4                                  kl=0.06087 top1=0.9123    28.6s
+[41/125] wikitext-test:5                                  kl=0.03349 top1=0.9167    29.2s
+[42/125] wiki-de:Volcano                                  kl=0.03068 top1=0.9274    29.6s
+[43/125] wiki-fr:Tea                                      kl=0.03088 top1=0.9154    30.1s
+[44/125] wiki-es:Bicycle                                  kl=0.05088 top1=0.9064    30.6s
+[45/125] wiki-tr:Mediterranean_Sea                        kl=0.04524 top1=0.9232    31.0s
+[46/125] wiki-zh:Printing_press                           kl=0.08246 top1=0.9136    31.5s
+[47/125] wiki-ja:Photosynthesis                           kl=0.04858 top1=0.9285    32.5s
+[48/125] gsm8k-test:0                                     kl=0.01568 top1=0.9669    33.5s
+[49/125] gsm8k-test:1                                     kl=0.01224 top1=0.9619    34.3s
+[50/125] chat:tools0211                                   kl=0.16033 top1=0.8597    34.8s
+[51/125] chat:tools0198                                   kl=0.19596 top1=0.8545    35.3s
+[52/125] chat:tools0218                                   kl=0.19122 top1=0.8485    35.8s
+[53/125] chat:tools0207                                   kl=0.19273 top1=0.8191    36.3s
+[54/125] chat:tools0240                                   kl=0.21366 top1=0.8457    36.7s
+[55/125] chat:tools0216                                   kl=0.20463 top1=0.8429    37.2s
+[56/125] chat:tools0204                                   kl=0.20936 top1=0.8370    37.7s
+[57/125] chat:tools0202                                   kl=0.21819 top1=0.8235    38.2s
+[58/125] chat:tools0197                                   kl=0.17964 top1=0.8377    38.7s
+[59/125] chat:tools0236                                   kl=0.21588 top1=0.8374    39.1s
+[60/125] chat:tools0220                                   kl=0.19174 top1=0.8355    39.6s
+[61/125] chat:tools0209                                   kl=0.20961 top1=0.8379    40.1s
+[62/125] chat:tools0239                                   kl=0.22045 top1=0.8269    40.6s
+[63/125] chat:tools0215                                   kl=0.20489 top1=0.8152    41.0s
+[64/125] chat:tools0227                                   kl=0.17810 top1=0.8444    41.5s
+[65/125] chat:tools0201                                   kl=0.21040 top1=0.8397    41.9s
+[66/125] chat:tools0230                                   kl=0.19900 top1=0.8363    42.4s
+[67/125] chat:tools0212                                   kl=0.18689 top1=0.8411    42.9s
+[68/125] chat:tools0195                                   kl=0.17494 top1=0.8400    43.4s
+[69/125] chat:tools0225                                   kl=0.20028 top1=0.8353    44.0s
+[70/125] chat:tools0210                                   kl=0.22448 top1=0.8319    44.4s
+[71/125] chat:tools0194                                   kl=0.19438 top1=0.8568    44.9s
+[72/125] chat:prose0077                                   kl=0.06716 top1=0.9193    45.3s
+[73/125] chat:prose0079                                   kl=0.05147 top1=0.9231    45.9s
+[74/125] chat:prose0073                                   kl=0.06572 top1=0.9186    46.4s
+[75/125] chat:prose0089                                   kl=0.09092 top1=0.8751    46.8s
+[76/125] chat:prose0080                                   kl=0.04707 top1=0.9285    48.0s
+[77/125] chat:prose0081                                   kl=0.07874 top1=0.8903    48.7s
+[78/125] chat:prose0114                                   kl=0.04894 top1=0.9284    49.9s
+[79/125] chat:prose0115                                   kl=0.05661 top1=0.9162    50.6s
+[80/125] chat:general0247                                 kl=0.07007 top1=0.9089    52.1s
+[81/125] chat:general0264                                 kl=0.06665 top1=0.9178    52.5s
+[82/125] chat:general0274                                 kl=0.08759 top1=0.9016    52.9s
+[83/125] chat:general0261                                 kl=0.07723 top1=0.9057    53.2s
+[84/125] chat:general0249                                 kl=0.11172 top1=0.8661    53.5s
+[85/125] chat:general0271                                 kl=0.07223 top1=0.9239    54.0s
+[86/125] chat:general0276                                 kl=0.08778 top1=0.8830    55.1s
+[87/125] chat:general0256                                 kl=0.07208 top1=0.9034    56.1s
+[88/125] chat:math0045                                    kl=0.07803 top1=0.8858    56.5s
+[89/125] chat:math0018                                    kl=0.05855 top1=0.9318    56.9s
+[90/125] chat:math0017                                    kl=0.07237 top1=0.9062    57.2s
+[91/125] chat:math0025                                    kl=0.06278 top1=0.9058    57.7s
+[92/125] chat:math0062                                    kl=0.05536 top1=0.9258    58.2s
+[93/125] chat:multilingual0126                            kl=0.05908 top1=0.9243    58.9s
+[94/125] chat:multilingual0149                            kl=0.07034 top1=0.9128    59.4s
+[95/125] chat:multilingual0124                            kl=0.04290 top1=0.9426    60.7s
+[96/125] chat:multilingual0130                            kl=0.04703 top1=0.9341    62.0s
+[97/125] chat:code0191                                    kl=0.07187 top1=0.9104    62.8s
+[98/125] chat:code0161                                    kl=0.14982 top1=0.8942    63.5s
+[99/125] chat:code0181                                    kl=0.06961 top1=0.9303    64.6s
+[100/125] chat:code0169                                    kl=0.04573 top1=0.9455    66.1s
+[101/125] chat:code0163                                    kl=0.09551 top1=0.9200    67.8s
+[102/125] chat:code0188                                    kl=0.04769 top1=0.9110    69.7s
+[103/125] chat:code0155                                    kl=0.05959 top1=0.9210    70.3s
+[104/125] chat:code0159                                    kl=0.06472 top1=0.9216    71.6s
+[105/125] chat:code0192                                    kl=0.04681 top1=0.9352    73.5s
+[106/125] chat:code0185                                    kl=0.06981 top1=0.9136    74.3s
+[107/125] chat:code0158                                    kl=0.05783 top1=0.9105    76.3s
+[108/125] chat:code0183                                    kl=0.06456 top1=0.9138    77.4s
+[109/125] agent:c06_ascii_hist                             kl=0.30242 top1=0.8349    79.7s
+[110/125] agent:c15_ring_buffer                            kl=0.42532 top1=0.7969    82.3s
+[111/125] agent:c19_perm_flags                             kl=0.36550 top1=0.8059    84.5s
+[112/125] agent:c04_month_lengths                          kl=0.38284 top1=0.8145    86.4s
+[113/125] agent:c27_base32                                 kl=0.20431 top1=0.8664    90.5s
+[114/125] agent:c32_sudoku                                 kl=0.59079 top1=0.7143    93.4s
+[115/125] agent:c28_playlist                               kl=0.39050 top1=0.8012    95.5s
+[116/125] agent:c36_fraction_solver                        kl=0.51381 top1=0.7653    99.4s
+[117/125] agent:c14_parking_fees                           kl=0.40288 top1=0.7959   101.4s
+[118/125] agent:c10_human_size                             kl=0.29838 top1=0.8374   104.0s
+[119/125] agent:c03_rot_cipher                             kl=0.39777 top1=0.8053   105.9s
+[120/125] agent:c02_bill_split                             kl=0.31708 top1=0.8425   108.9s
+[121/125] agent:c11_anagram_groups                         kl=0.45529 top1=0.7961   112.4s
+[122/125] agent:c33_build_graph                            kl=0.48779 top1=0.7759   115.8s
+[123/125] agent:c12_text_columns                           kl=0.32352 top1=0.8143   117.6s
+[124/125] agent:c22_ttl_cache                              kl=0.34843 top1=0.8110   119.7s
+[125/125] agent:c17_timetable                              kl=0.52881 top1=0.7688   122.7s
+wrote /home/eren/ai/muse-glimmer-3090/results/quality/w4a8_fp16_4096.npz (293824 rows, 123s)
+
+### all  (293824 tokens, reference mass in top-K support 0.9590)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref |
+|---|---|---|---|---|---|
+| w4a8_fp16_4096 | 195.92 [146.97, 240.40] | 0.4192 [0.3443, 0.4851] | 87.42 [85.80, 89.21] | 1.7146 | 1.7635 |
+
+### code  (98942 tokens, reference mass in top-K support 0.9803)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref |
+|---|---|---|---|---|---|
+| w4a8_fp16_4096 | 51.10 [43.76, 59.67] | 0.1644 [0.1499, 0.1792] | 93.56 [92.96, 94.19] | 0.8890 | 0.8995 |
+
+### tool  (134381 tokens, reference mass in top-K support 0.9374)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref |
+|---|---|---|---|---|---|
+| w4a8_fp16_4096 | 365.96 [312.80, 412.86] | 0.6965 [0.6270, 0.7595] | 80.85 [79.21, 82.50] | 2.4619 | 2.5351 |
+
+### prose  (60501 tokens, reference mass in top-K support 0.9721)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref |
+|---|---|---|---|---|---|
+| w4a8_fp16_4096 | 55.07 [48.16, 62.00] | 0.2197 [0.1994, 0.2428] | 91.96 [91.22, 92.68] | 1.4052 | 1.4625 |
+
+### gen  (98346 tokens, reference mass in top-K support 0.9971)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref |
+|---|---|---|---|---|---|
+| w4a8_fp16_4096 | 33.43 [29.03, 38.33] | 0.1052 [0.0934, 0.1173] | 94.54 [93.91, 95.16] | 0.3989 | 0.4304 |
+
+### ctx  (147470 tokens, reference mass in top-K support 0.9453)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref |
+|---|---|---|---|---|---|
+| w4a8_fp16_4096 | 248.70 [168.90, 324.78] | 0.4724 [0.3545, 0.5838] | 86.52 [83.76, 89.37] | 1.7860 | 1.7888 |
+
+### sys  (48008 tokens, reference mass in top-K support 0.9230)
+
+| config | KL(ref‖served) x1e3 | mean abs dlogprob | top-1 agree % | NLL served | NLL ref |
+|---|---|---|---|---|---|
+| w4a8_fp16_4096 | 366.62 [333.22, 393.43] | 0.8988 [0.8727, 0.9256] | 75.60 [74.81, 76.52] | 4.1910 | 4.4166 |

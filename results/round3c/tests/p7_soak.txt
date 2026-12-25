@@ -1,0 +1,4 @@
+/usr/local/lib/python3.14/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0] soak: 904000 calls, 0 wrong elements, sizes on the packed path: 14/14
+[rank1] soak: 904000 calls, 0 wrong elements, sizes on the packed path: 14/14

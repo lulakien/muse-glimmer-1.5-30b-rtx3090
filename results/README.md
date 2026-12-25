@@ -5,7 +5,35 @@ One folder per server configuration or experiment. Folders hold the raw JSON fro
 (`command.txt`, `launch.txt`) and usually the server log. Profiler trace summaries are in `profile/*.md` (the raw
 `.json.gz` traces are not in the repo).
 
-## Current profiles (the README numbers)
+## Round 3 (the README numbers)
+
+Write-up: [`notes/round3.md`](../notes/round3.md), [`notes/had8.md`](../notes/had8.md).
+
+| folder | what |
+|---|---|
+| `round3c/release`, `release1`, `long1m` | **the shipped profiles (2 GPUs, 1 GPU, 1M): the README numbers** |
+| `round3c/tests` | the last A/B tests: chunk size, cache steps, short turns, MLP fusions, repeatability, verifier |
+| `round3b/release`, `round3b/g1_speed`, `round3b/g1_quality` | the 2-GPU and 1-GPU profiles one day earlier: speed and all quality gates |
+| `round3b/r2_general`, `r2_agent`, `r2_onegpu` | the version published on 2026-12-20, measured again with the new benches ("before" in the README) |
+| `round3b/release_sched` | five agents, replay, needles and tool calls again after the last `prefillsched` fixes |
+| `round3b/ship` | the same 2-GPU profile before the last kernel changes |
+| `round3b/stress` | rare request types mixed for 7-10 minutes, once with a very small KV pool (`tests/stress.py`) |
+| `round3b/deep_fa`, `deep_fi` | 120K and 250K prompts with `ATTN=fa` and `fi_global` |
+| `round3b/k0`, `kw` | first runs with adaptive draft length and a drafter that runs only as wide as needed |
+| `round3b/f1`, `f2`, `g1cal` | step-time calibration for `adaptk` |
+| `round3b/g1_m4096`, `long1m_*`, `srank` | 1 GPU with 4,096-token chunks; `long1m` boot and 64K needle, 1M-token prompts with both attention settings; sampled drafts compared between the two GPUs |
+| `round3b/c1`, `c2`, `c3` | `ATTN=fi_global` against `fa`, `mgfuse` on and off, step times per draft length |
+| `round3b/s0`, `s0.4`, `s0.6`, `s1.0`, `samp` | sampled drafts: greedy against three sharpening factors on replayed agent turns |
+| `round3b/k1` | adaptive draft length against fixed ones in one boot |
+| `round3b/t_*` | short follow-up turns |
+| `had8`, `had8_gemm` | INT8 prefill: KL per set of layers, our GEMM tile against vLLM's |
+| `tiles` | tile searches (`search` output per shape and row range) and the check of the chosen table |
+| `hostp7` | packed all-reduce: bit comparison and soak |
+| `adaptk` | step tables, acceptance traces, first server runs |
+| `combined/c3` | first server A/B of INT8 prefill against the published version |
+| `profile/longdec_*` | prefill traces with fp16 and INT8 GEMMs |
+
+## Published on 2026-12-20
 
 | folder | what |
 |---|---|

@@ -1,0 +1,96 @@
+{
+ "solo": {
+  "reasoning": {
+   "tokens": 2511,
+   "tok_per_step": 2.859908883826879,
+   "ms_per_tok": 5.77612112345324,
+   "tok_s": 173.1265634198045,
+   "step_ms_p50": 16.4557540028909,
+   "gap_ms_max": 39.12714100079029
+  },
+  "call": {
+   "tokens": 3477,
+   "tok_per_step": 7.920273348519363,
+   "ms_per_tok": 2.231587868851875,
+   "tok_s": 448.11141607186096,
+   "step_ms_p50": 17.835672999353847,
+   "gap_ms_max": 47.332997997727944
+  },
+  "ttft_warm_s": {
+   "p50": 0.24630014699869207,
+   "max": 0.8939153149985941
+  },
+  "ttft_cold_s": [
+   3.94,
+   3.87,
+   3.89
+  ],
+  "uncached_warm_p50": 518,
+  "turns": 26,
+  "out_tokens": 6014,
+  "no_tool_call": 0,
+  "truncated": 0,
+  "std_turn_ms": 2129.4330913145886
+ },
+ "copy_probe": {
+  "reasoning": {
+   "tokens": 71,
+   "tok_per_step": 4.733333333333333,
+   "ms_per_tok": 3.8920884084368033,
+   "tok_s": 256.93147098928165,
+   "step_ms_p50": 18.845925998903112,
+   "gap_ms_max": 23.491669999202713
+  },
+  "call": {
+   "tokens": 53,
+   "tok_per_step": 5.3,
+   "ms_per_tok": 3.5034152830155776,
+   "tok_s": 285.4357588858967,
+   "step_ms_p50": 18.448503500621882,
+   "gap_ms_max": 25.79935299945646
+  },
+  "ttft_warm_s": null,
+  "ttft_cold_s": [
+   0.49
+  ],
+  "uncached_warm_p50": null,
+  "turns": 1,
+  "out_tokens": 125,
+  "no_tool_call": 0,
+  "truncated": 0
+ },
+ "three_agents": {
+  "reasoning": {
+   "tokens": 5329,
+   "tok_per_step": 2.8421333333333334,
+   "ms_per_tok": 9.654127292551747,
+   "tok_s": 103.58264084331161,
+   "step_ms_p50": 19.983565998700215,
+   "gap_ms_max": 977.784494003572
+  },
+  "call": {
+   "tokens": 3316,
+   "tok_per_step": 7.131182795698924,
+   "ms_per_tok": 4.955796714113166,
+   "tok_s": 201.78390230418253,
+   "step_ms_p50": 20.21103500010213,
+   "gap_ms_max": 930.9295210005075
+  },
+  "ttft_warm_s": {
+   "p50": 0.3065710860028048,
+   "max": 1.3858364230000007
+  },
+  "ttft_cold_s": [
+   2.69,
+   4.79,
+   7.04
+  ],
+  "uncached_warm_p50": 467,
+  "turns": 24,
+  "out_tokens": 8669,
+  "no_tool_call": 4,
+  "truncated": 4,
+  "std_turn_ms": 3631.775978538186
+ },
+ "wall_s": 80.34270572662354
+}

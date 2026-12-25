@@ -1,0 +1,3 @@
+target=250000 built=251123 err=0.45% limit=262144
+  rep 1: recall=3/3 prompt=251274 ttft=167.00835022600222 total=167.86919029099954 hits=0
+wrote results/round3b/g1_speed/needle250.json

@@ -1,0 +1,3 @@
+# prefillsched: shortest prefill first, guaranteed decode steps between chunks
+prefillsched.py /usr/local/lib/python3.14/dist-packages/prefillsched.py
+prefillsched.pth /usr/local/lib/python3.14/dist-packages/prefillsched.pth

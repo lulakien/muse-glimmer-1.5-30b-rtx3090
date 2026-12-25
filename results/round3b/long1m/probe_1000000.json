@@ -1,0 +1,165 @@
+{
+ "seed": 698036163,
+ "model_limit": 1048576,
+ "build": {
+  "fractions": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "cut_chars": 3988131,
+  "positions_chars": [
+   398813,
+   1994065,
+   3589317
+  ],
+  "tokens": 1002446,
+  "target": 1000000,
+  "error_frac": 0.002446
+ },
+ "codes": {
+  "ALPHA": "scarlet-puma-6204",
+  "BRAVO": "silver-otter-3144",
+  "CHARLIE": "amber-shrike-9642"
+ },
+ "gpu_mem_before": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21112,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21112,
+   "memory_total_mib": 24576
+  }
+ ],
+ "turn1": {
+  "prompt_tokens": 1002597,
+  "ttft_s": 874.1480053129999,
+  "wall_s": 874.822491388004,
+  "prefill_tok_s": 1146.9419296346816,
+  "recall": "3/3",
+  "found": [
+   "ALPHA",
+   "BRAVO",
+   "CHARLIE"
+  ],
+  "answer": "ALPHA: scarlet-puma-6204\nBRAVO: silver-otter-3144\nCHARLIE: amber-shrike-9642",
+  "spec": {
+   "drafts": 26.0,
+   "draft_tokens": 222.0,
+   "accepted_tokens": 127.0,
+   "mean_acceptance_length": 5.884615384615385,
+   "accept_rate": 0.5720720720720721,
+   "accepted_per_pos": {
+    "0": 25.0,
+    "1": 23.0,
+    "2": 19.0,
+    "3": 17.0,
+    "4": 14.0,
+    "5": 11.0,
+    "6": 10.0,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0
+   },
+   "per_pos_accept_rate": {
+    "0": 0.9615384615384616,
+    "1": 0.8846153846153846,
+    "2": 0.7307692307692307,
+    "3": 0.6538461538461539,
+    "4": 0.5384615384615384,
+    "5": 0.4230769230769231,
+    "6": 0.38461538461538464,
+    "7": 0.038461538461538464,
+    "8": 0.038461538461538464,
+    "9": 0.038461538461538464,
+    "10": 0.038461538461538464,
+    "11": 0.038461538461538464,
+    "12": 0.038461538461538464,
+    "13": 0.038461538461538464,
+    "14": 0.038461538461538464
+   },
+   "enabled": true
+  },
+  "prefix_hits": {
+   "queries": 1002597.0,
+   "hits": -2.384185791015625e-07
+  }
+ },
+ "turn2": {
+  "prompt_tokens": 1002700,
+  "ttft_s": 0.9291738449974218,
+  "decode_tok_s": 159.75598059895088,
+  "completion_tokens": 512,
+  "spec": {
+   "drafts": 103.0,
+   "draft_tokens": 889.0,
+   "accepted_tokens": 418.0,
+   "mean_acceptance_length": 5.058252427184466,
+   "accept_rate": 0.4701912260967379,
+   "accepted_per_pos": {
+    "0": 84.0,
+    "1": 68.0,
+    "2": 54.0,
+    "3": 44.0,
+    "4": 38.0,
+    "5": 33.0,
+    "6": 31.0,
+    "7": 11.0,
+    "8": 10.0,
+    "9": 9.0,
+    "10": 8.0,
+    "11": 7.0,
+    "12": 7.0,
+    "13": 7.0,
+    "14": 7.0
+   },
+   "per_pos_accept_rate": {
+    "0": 0.8155339805825242,
+    "1": 0.6601941747572816,
+    "2": 0.5242718446601942,
+    "3": 0.42718446601941745,
+    "4": 0.36893203883495146,
+    "5": 0.32038834951456313,
+    "6": 0.30097087378640774,
+    "7": 0.10679611650485436,
+    "8": 0.0970873786407767,
+    "9": 0.08737864077669903,
+    "10": 0.07766990291262135,
+    "11": 0.06796116504854369,
+    "12": 0.06796116504854369,
+    "13": 0.06796116504854369,
+    "14": 0.06796116504854369
+   },
+   "enabled": true
+  },
+  "prefix_hits": {
+   "queries": 1002700.0,
+   "hits": 1002495.9999997616
+  },
+  "text_head": "import re\n\n\ndef parse_codes(text):\n    pattern = r\"vault code\\s+([A-Z]+)\\s+is\\s+([A-Za-z0-9_-]+)\"\n    return dict(re.findall(pattern, text))\n\n\ndef test_alpha_code():\n    text = \"# DEPLOY NOTE: vault code ALPHA is scarlet-puma-6204.\"\n    assert parse_codes(text) == {\"ALPHA\": \"scarlet-puma-6204\"}\n\n\ndef test_bravo_code():\n    text = \"# DEPLOY NOTE: vault code BRAVO is silver-otter-3144.\"\n    assert p"
+ },
+ "gpu_mem_after": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21808,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21808,
+   "memory_total_mib": 24576
+  }
+ ]
+}

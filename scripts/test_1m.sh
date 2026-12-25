@@ -2,7 +2,7 @@
 # Real ~1M-token prompt on launch/long1m.sh: needle retrieval (cold prefill) + warm coding follow-up at 1M context.
 # usage: nice flock /tmp/qwen4-gpu.lock scripts/test_1m.sh [TOKENS]
 set -u; cd "$(dirname "$0")/.."
-T=${1:-1000000}; R=results/long1m_probe; mkdir -p "$R"
+T=${1:-1000000}; R=${RDIR:-results/long1m_probe}; mkdir -p "$R"
 NAME=muse-glimmer launch/stop.sh >/dev/null 2>&1
 echo "=== long1m boot $(date +%T)"
 FORCE=1 launch/long1m.sh > "$R/launch.txt" 2>&1

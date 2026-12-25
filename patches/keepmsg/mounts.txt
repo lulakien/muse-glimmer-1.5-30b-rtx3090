@@ -1,0 +1,3 @@
+# keepmsg: the parsers return the model's status messages, and string tool arguments as strings (API server only).
+keepmsg.py /usr/local/lib/python3.14/dist-packages/keepmsg.py
+keepmsg.pth /usr/local/lib/python3.14/dist-packages/keepmsg.pth

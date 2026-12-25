@@ -37,7 +37,15 @@ _POV_SPLITS = max(1, int(_os.environ.get("MUSE_POV_SPLITS", "2")))
 # attention
 _POV_PARTS = [float(w) for w in _os.environ.get("MUSE_POV_PARTS", "").replace("/", ",").split(",") if w.strip()]
 _POV_ALIGN = max(1, int(_os.environ.get("MUSE_POV_ALIGN", "128")))
+# parts of any size go through the copy engines (0 = a step with a part under the host all-reduce's cap runs unoverlapped)
+_POV_SMALL_PARTS = _os.environ.get("MUSE_POV_SMALL_PARTS", "1") == "1"
 _POV_LOGGED: set = set()
+# [had8] MUSE_HAD8=1 (patches/had8): the prefill parts' linears run as Hadamard-128 INT8 GEMMs
+_HAD8 = _os.environ.get("MUSE_HAD8", "0") == "1"
+# ... from this many tokens per step on; smaller overlapped steps (MUSE_POV_MIN_TOKENS below it) keep the fp16 GEMMs
+_HAD8_MIN_TOKENS = int(_os.environ.get("MUSE_HAD8_MIN_TOKENS", "1024"))
+# [embexp] MUSE_HAD8_EARLY=1: expand a layer's MLP weights while its first o_proj all-reduce is in flight
+_HAD8_EARLY = _os.environ.get("MUSE_HAD8_EARLY", "0") == "1"
 
 @triton.jit
 def _pov_norm_kernel(x_ptr, w_ptr, out_ptr, N, eps, BLOCK: tl.constexpr):
@@ -121,8 +129,21 @@ def _pov_gate_kernel(g_ptr, a_ptr, out_ptr, numel, BLOCK: tl.constexpr):
     tl.store(out_ptr + offs, (sg * a).to(dt), mask=m)
 
 
+@triton.jit
+def _pov_gate_rows_kernel(g_ptr, a_ptr, out_ptr, stride_g, D: tl.constexpr):
+    row, off = tl.program_id(0), tl.arange(0, D)
+    g = tl.load(g_ptr + row * stride_g + off)
+    a = tl.load(a_ptr + row * D + off)
+    s = (1.0 / (1.0 + tl.exp(-g.to(tl.float32)))).to(g.dtype)
+    tl.store(out_ptr + row * D + off, (s.to(tl.float32) * a.to(tl.float32)).to(a.dtype))
+
+
 def _pov_gate_mul(gate: torch.Tensor, attn: torch.Tensor) -> torch.Tensor:
-    assert gate.is_contiguous() and attn.is_contiguous() and gate.shape == attn.shape
+    assert attn.is_contiguous() and gate.shape == attn.shape
+    if not gate.is_contiguous():  # column view of mgfuse's fused [q | k | v | gate] output
+        out = torch.empty_like(attn)
+        _pov_gate_rows_kernel[(gate.shape[0],)](gate, attn, out, gate.stride(0), D=gate.shape[1], num_warps=4)
+        return out
     out = torch.empty_like(attn)
     numel = attn.numel()
     _pov_gate_kernel[(triton.cdiv(numel, 4096),)](gate, attn, out, numel, BLOCK=4096, num_warps=8)
@@ -197,8 +218,15 @@ def _pov_sandwich(x, res, norm1, norm2):
     return r, (out if norm2 is not None else None)
 
 
-def _pov_proj(at: nn.Module, h: torch.Tensor):
+def _pov_proj(at: nn.Module, h: torch.Tensor, h8=None):
     """The layer-input projections of one part (column parallel: no communication)."""
+    if h8 is not None and ("qkv" in h8.slots or "gate" in h8.slots):
+        from muse_had8 import quant
+
+        q = quant(h)
+        return h8.linear("qkv", at.qkv_proj, h, q), h8.linear("gate", at.output_gate_proj, h, q)
+    if getattr(at, "qkvg_mode", ""):  # mgfuse: one GEMM, column views (gate is not contiguous)
+        return at.project(h)
     return at.qkv_proj(h)[0], at.output_gate_proj(h)[0]
 
 
@@ -356,6 +384,44 @@ def _pov_attn_part(at: nn.Module, ctx, qkv_i: torch.Tensor, positions: torch.Ten
     return out
 
 
+# [pov-last] MUSE_POV_SKIP_LAST=1: a step made only of prefill chunks that do not reach the end of their prompt needs
+# no logits, so the last layer only has to write its K/V: its attention, o_proj and MLP are skipped (the drafter reads
+# earlier layers). muse_pov_hook sets NO_LOGITS per step from the runner's batch; prompt logprobs keep the full pass.
+NO_LOGITS = False
+# [pov-lastrow] MUSE_POV_LAST_ROW=1: the chunk that finishes a prompt samples from its last row only, so the last layer runs its
+# attention, o_proj and MLP for that one row (K/V still for all). Set per step by muse_pov_hook: one prefilling request, no
+# prompt logprobs. The other rows of the returned hidden states are those of the layer before; nobody reads them.
+LAST_ROW = False
+
+
+def _pov_last_kv(at: nn.Module, qkv: torch.Tensor, positions: torch.Tensor, n: int) -> bool:
+    """Write the K/V of all n rows of the last layer. False (nothing written) if its cache has another write path."""
+    from vllm.model_executor.layers.attention.attention import get_attention_context
+
+    attn = at.attn
+    _, layer, kv_cache, slot = get_attention_context(attn.layer_name)
+    if (slot is None or slot.shape[0] != n or attn.kv_sharing_target_layer_name is not None
+            or attn.attn_backend.forward_includes_kv_cache_update):
+        return False
+    _, k, v = _pov_qkv(at, qkv, positions)
+    layer.impl.do_kv_cache_update(layer, k.view(-1, at.num_kv_heads, at.head_dim),
+                                  v.view(-1, at.num_kv_heads, at.head_dim), kv_cache, slot)
+    return True
+
+
+def _pov_last_row(layer: nn.Module, ctx, qkv, gate, res, positions, n: int, mds: dict) -> torch.Tensor:
+    """Output of the last layer for row n - 1: qkv of all rows, gate and res (residual stream) of the last one."""
+    from vllm.distributed import tensor_model_parallel_all_reduce as all_reduce
+
+    at, mlp = layer.self_attn, layer.mlp
+    attn = _pov_attn_part(at, ctx, qkv[n - 1:], positions, n - 1, n, n, mds)
+    o = all_reduce(at.o_proj.quant_method.apply(at.o_proj, _pov_gate_mul(gate, attn)))
+    y, h = _pov_sandwich(o, res, layer.post_attention_layernorm, layer.pre_feedforward_layernorm)
+    act = mlp.act_fn.forward_cuda(mlp.gate_up_proj(h)[0])
+    d = all_reduce(mlp.down_proj.quant_method.apply(mlp.down_proj, act))
+    return _pov_sandwich(d, y, layer.post_feedforward_layernorm, None)[0]
+
+
 def _pov_forward(model: nn.Module, input_ids, positions, inputs_embeds):
     from vllm.distributed import tensor_model_parallel_all_reduce
     from vllm.distributed.parallel_state import get_tp_group
@@ -369,8 +435,11 @@ def _pov_forward(model: nn.Module, input_ids, positions, inputs_embeds):
     tp = get_tp_group()
     ce = getattr(tp.device_communicator, "ce_ar", None) if tp.world_size > 1 else None
     # o_proj / down_proj part outputs have the shape of the hidden-state parts
-    if ce is not None and not all(getattr(ce, "fits", ce.eligible)(hs[a:b]) for a, b in bounds):
-        ce = None
+    if ce is not None:
+        # a last part under the SM path's cap (100 rows with hostp7) must not switch the overlap off for the whole step
+        fits = ce.fits_part if _POV_SMALL_PARTS and len(bounds) > 1 else ce.fits
+        if not all(fits(hs[a:b]) for a, b in bounds):
+            ce = None
     if tp.world_size == 1:
         start = finish = lambda t: t
     elif ce is None:
@@ -381,25 +450,38 @@ def _pov_forward(model: nn.Module, input_ids, positions, inputs_embeds):
 
     layers = list(islice(model.layers, model.start_layer, model.end_layer))
     aux_layers = getattr(model, "aux_hidden_state_layers", ())
+    last = len(layers) - 1
+    skip_last = NO_LOGITS and last > 0 and model.start_layer + last + 1 not in aux_layers
     # per layer: split-attention context (FlashAttention layer, one prefill request) or None
     ctxs = [_pov_split_ctx(l.self_attn, n) if len(bounds) > 1 else None for l in layers]
+    last_row = (LAST_ROW and not skip_last and last > 0 and ctxs[last] is not None
+                and model.start_layer + last + 1 not in aux_layers)
+    short_last = skip_last or last_row  # the last layer only projects its input; the loop does the rest
     mds: dict = {}
+    h8 = getattr(model, "_had8", None) if n >= _HAD8_MIN_TOKENS else None
     key = (len(bounds), ce is not None, sum(c is not None and c[0] == "fa" for c in ctxs),
-           sum(c is not None and c[0] == "fi" for c in ctxs))
+           sum(c is not None and c[0] == "fi" for c in ctxs), h8 is not None)
     if key not in _POV_LOGGED:
         _POV_LOGGED.add(key)
         logger.info("[pov] prefill overlap: n=%d parts=%s copy-engine=%s split-attention layers: %d FlashAttention "
-                    "+ %d FlashInfer of %d", n, bounds, ce is not None, key[2], key[3], len(layers))
+                    "+ %d FlashInfer of %d, INT8 %s", n, bounds, ce is not None, key[2], key[3], len(layers),
+                    "on" if h8 is not None else "off")
+
+    if h8 is not None:
+        h8.reset()
+
+    def lin(role, m, x):  # this rank's GEMM only, no communication
+        return m.quant_method.apply(m, x) if h8 is None else h8.linear(role, m, x)
 
     def gated_o(at, gate, attn_part):  # o_proj partial sum of sigmoid(gate) * attn_output
-        return at.o_proj.quant_method.apply(at.o_proj, _pov_gate_mul(gate, attn_part))
+        return lin("o", at.o_proj, _pov_gate_mul(gate, attn_part))
 
     def head(li, i, h):
         """Layer li's input projections for part i; with split attention also its attention, o_proj and the
         start of its o_proj all-reduce (returns the handle), else (qkv, gate) for the unsplit core."""
         at = layers[li].self_attn
-        qkv_i, gate_i = _pov_proj(at, h)
-        if ctxs[li] is None:
+        qkv_i, gate_i = _pov_proj(at, h, h8)
+        if ctxs[li] is None or (short_last and li == last):
             return qkv_i, gate_i
         a, b = bounds[i]
         return start(gated_o(at, gate_i, _pov_attn_part(at, ctxs[li], qkv_i, positions, a, b, n, mds)))
@@ -411,12 +493,22 @@ def _pov_forward(model: nn.Module, input_ids, positions, inputs_embeds):
     pend = [head(0, i, _pov_norm(x, layers[0].input_layernorm)) for i, x in enumerate(xs)]
     for li, layer in enumerate(layers):
         at = layer.self_attn
-        if ctxs[li] is None:
+        if short_last and li == last:
+            qkv = pend[0][0] if len(pend) == 1 else torch.cat([p[0] for p in pend])
+            if _pov_last_kv(at, qkv, positions, n):
+                if last_row:
+                    x = _pov_last_row(layer, ctxs[li], qkv, pend[-1][1][-1:], xs[-1][-1:], positions, n, mds)
+                    xs[-1] = torch.cat([xs[-1][:-1], x])
+                break  # xs = the previous layer's output: finite values for logits nobody reads
+            del qkv
+        if ctxs[li] is None or (short_last and li == last):
             qkv = pend[0][0] if len(pend) == 1 else torch.cat([p[0] for p in pend])
             attn_out = _pov_attn_core(at, qkv, positions)
             del qkv
             oh = [start(gated_o(at, pend[i][1], attn_out[a:b])) for i, (a, b) in enumerate(bounds)]
             del attn_out
+            if h8 is not None and _HAD8_EARLY:
+                h8.prepare(layer)  # all o_proj parts are queued, the stream waits for the first all-reduce next
         else:
             oh = pend
         del pend
@@ -425,8 +517,9 @@ def _pov_forward(model: nn.Module, input_ids, positions, inputs_embeds):
         for i in range(len(bounds)):
             y, h2 = _pov_sandwich(finish(oh[i]), xs[i], layer.post_attention_layernorm,
                                   layer.pre_feedforward_layernorm)
-            act = mlp.act_fn.forward_cuda(mlp.gate_up_proj(h2)[0])
-            mh.append(start(mlp.down_proj.quant_method.apply(mlp.down_proj, act)))
+            act = mlp.act_fn.forward_cuda(lin("gate_up", mlp.gate_up_proj, h2) if h8 is not None
+                                          else mlp.gate_up_proj(h2)[0])
+            mh.append(start(lin("down", mlp.down_proj, act)))
             ys.append(y)
         del oh, h2, act
         nxt = li + 1 if li + 1 < len(layers) else None
@@ -448,6 +541,26 @@ def _pov_forward(model: nn.Module, input_ids, positions, inputs_embeds):
     return hs
 
 
+# debug: MUSE_POV_TIME=1 logs, per prefill-sized step, when the host had queued all work and when the GPU was done. If the two
+# are close, the step is limited by the launches, not by the GPU. Syncs every step: never leave it on.
+_TIME = _os.environ.get("MUSE_POV_TIME", "0") == "1"
+
+
+def _timed(self, orig, input_ids, positions, intermediate_tensors, inputs_embeds, kwargs):
+    import time
+
+    torch.cuda.synchronize()
+    t0 = time.perf_counter()
+    pov = intermediate_tensors is None and _pov_use(self.model, positions)
+    out = (_pov_forward(self.model, input_ids, positions, inputs_embeds) if pov
+           else orig(self, input_ids, positions, intermediate_tensors, inputs_embeds, **kwargs))
+    t1 = time.perf_counter()
+    torch.cuda.synchronize()
+    logger.info("[pov-time] n=%d %s queued %.1f ms, done %.1f ms", positions.shape[0], "pov" if pov else "stock",
+                (t1 - t0) * 1e3, (time.perf_counter() - t0) * 1e3)
+    return out
+
+
 def install(module) -> None:
     """Wrap MuseGlimmerForCausalLM.forward of the freshly imported model module (the model file itself stays as
     shipped, or as another overlay left it, so its torch.compile cache key and decode graphs are unchanged)."""
@@ -458,6 +571,12 @@ def install(module) -> None:
 
     @functools.wraps(orig)
     def forward(self, input_ids, positions, intermediate_tensors=None, inputs_embeds=None, **kwargs):
+        if _HAD8 and not hasattr(self.model, "_had8"):  # first (memory-profiling) call: the KV sizing sees the scratch
+            from muse_had8 import Had8
+
+            self.model._had8 = Had8.build(self.model)
+        if _TIME and positions.shape[0] > 40 and not torch.cuda.is_current_stream_capturing():
+            return _timed(self, orig, input_ids, positions, intermediate_tensors, inputs_embeds, kwargs)
         if intermediate_tensors is None and _pov_use(self.model, positions):
             return _pov_forward(self.model, input_ids, positions, inputs_embeds)
         return orig(self, input_ids, positions, intermediate_tensors, inputs_embeds, **kwargs)

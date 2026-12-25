@@ -1,0 +1,4 @@
+# had8: Hadamard-128 INT8 prefill GEMMs inside pov's prefill forward (needs pov; decode-only steps untouched). Notes: notes/had8.md.
+muse_had8.py /usr/local/lib/python3.14/dist-packages/muse_had8.py
+had8.cu /usr/local/lib/python3.14/dist-packages/had8.cu
+had8_gemm.cu /usr/local/lib/python3.14/dist-packages/had8_gemm.cu

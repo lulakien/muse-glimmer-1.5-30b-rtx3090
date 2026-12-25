@@ -1,0 +1,6 @@
+system prompt 442 tokens; model_limit=262144
+[16k] target=16384 user~15982 err=0.35%
+[16k] rep 1/1: cold ttft=3807ms prefill=4357 tok/s; warm ttft=309ms hits=16384 decode=352.0 tok/s AL=6.365853658536586
+[64k] target=65536 user~64819 err=0.40%
+[64k] rep 1/1: cold ttft=16290ms prefill=4016 tok/s; warm ttft=333ms hits=65280 decode=325.7 tok/s AL=6.119047619047619
+wrote results/round3b/c3/cold.json

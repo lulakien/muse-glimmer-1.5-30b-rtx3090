@@ -9,6 +9,7 @@ import torch
 
 from vllm.config import VllmConfig
 from vllm.config.compilation import CUDAGraphMode
+from vllm.model_executor.models import qwen3_dflash2
 from vllm.triton_utils import tl, triton
 from vllm.v1.worker.gpu.sample.gumbel import gumbel_noised_argmax, spec_step_seed
 from vllm.v1.worker.gpu.spec_decode.dflash.speculator import DFlashSpeculator
@@ -29,6 +30,7 @@ def _selector_walk_kernel(
     tokens_ptr,
     realized_scores_ptr,
     num_steps: tl.constexpr,
+    MAX_STEPS: tl.constexpr,  # [draftopt] row stride of tokens_ptr (num_steps can be smaller, MUSE_DRAFT_KWIDTH)
     top_k: tl.constexpr,
     BLOCK_K: tl.constexpr,
     SAMPLE_PROBABILISTIC: tl.constexpr,
@@ -77,7 +79,7 @@ def _selector_walk_kernel(
             mask=mask & valid,
         )
         token = tl.load(candidate_ptr + candidate_base + index, mask=valid, other=0)
-        tl.store(tokens_ptr + flat, token, mask=valid)
+        tl.store(tokens_ptr + row * MAX_STEPS + step, token, mask=valid)
         previous = index
 
 
@@ -92,6 +94,7 @@ def _cache_draft_logits_kernel(
     draft_logits_stride_0,
     draft_logits_stride_1,
     num_steps: tl.constexpr,
+    MAX_STEPS: tl.constexpr,  # [draftopt] row stride of cached_candidate_ptr
     top_k: tl.constexpr,
     BLOCK_K: tl.constexpr,
 ):
@@ -102,7 +105,7 @@ def _cache_draft_logits_kernel(
     row = draft_logits_row(req_state, draft_logits_row_mapping_ptr)
     mask = (row >= 0) & (offsets < top_k)
     candidate_base = flat * top_k
-    cache_base = (row * num_steps + step) * top_k
+    cache_base = (row * MAX_STEPS + step) * top_k
     old_token_ids = tl.load(cached_candidate_ptr + cache_base + offsets, mask=mask)
     logits_base = (
         draft_logits_ptr + row * draft_logits_stride_0 + step * draft_logits_stride_1
@@ -121,6 +124,7 @@ class CandidateSampler:
         self, max_num_reqs: int, num_steps: int, top_k: int, device: torch.device
     ):
         self.num_steps = num_steps
+        self.max_steps = num_steps  # [draftopt] num_steps follows the scheduled draft length, this stays
         self.top_k = top_k
         self.scores = torch.empty(
             max_num_reqs, num_steps, top_k, dtype=torch.float32, device=device
@@ -156,6 +160,7 @@ class CandidateSampler:
             draft_tokens,
             self.scores,
             num_steps=self.num_steps,
+            MAX_STEPS=self.max_steps,
             top_k=self.top_k,
             BLOCK_K=block_k,
             SAMPLE_PROBABILISTIC=draft_logits is not None,
@@ -189,6 +194,7 @@ class CandidateSampler:
             draft_logits.values.stride(0),
             draft_logits.values.stride(1),
             num_steps=self.num_steps,
+            MAX_STEPS=self.max_steps,
             top_k=self.top_k,
             BLOCK_K=block_k,
             num_warps=1,
@@ -204,6 +210,11 @@ class CandidateSampler:
 _SKIP_PAD = os.environ.get("MUSE_DRAFT_SKIP_PAD", "0") == "1"
 _PROMPT_TAIL = os.environ.get("MUSE_DRAFT_TAIL", "0") == "1"
 _CHECK = os.environ.get("MUSE_DRAFT_SKIP_PAD_CHECK", "0") == "1"  # debug: verify skipped rows are PAD (syncs)
+# [draftopt] MUSE_DRAFT_KWIDTH=1: run the drafter at the draft length the scheduler picked for the step. Stock DFlash
+# always runs num_speculative_tokens + 1 query rows per request and the runner drops the drafts past the step's K, so
+# with NSPEC=15 a K=7 step pays for 16 rows. Here every K of MUSE_ADAPTK (or of the SPEC_SCHEDULE) gets its own graphs
+# and its own convolution block. Context rows are those of the previous K; rows past the graph's run eagerly.
+_KWIDTH = os.environ.get("MUSE_DRAFT_KWIDTH", "0") == "1"
 _log = logging.getLogger(__name__)
 
 
@@ -231,6 +242,39 @@ class DFlash2Speculator(DFlashSpeculator):
             _log.warning("[draftopt] skip null-slot context rows: tail %d (prompt tail %s)",
                          self._ctx_tail, _PROMPT_TAIL)
         self.ctx_rows_skipped = 0
+        self._full_steps = self.num_speculative_steps
+        self._query_extra = self.num_query_per_req - self.num_speculative_steps
+        self._widths = [self._full_steps]
+        if _KWIDTH and not self.enable_adaptive_verification:
+            ks = [int(k) for k in os.environ.get("MUSE_ADAPTK", "").replace("/", " ").split()]
+            if not ks:
+                schedule = getattr(vllm_config.speculative_config, "num_speculative_tokens_per_batch_size", None) or []
+                ks = [int(entry[-1]) for entry in schedule]
+            self._widths = sorted({k for k in ks if 0 < k < self._full_steps} | {self._full_steps})
+            _log.warning("[draftopt] drafter width follows the scheduled draft length: %s", self._widths)
+
+    def _use_width(self, steps: int) -> None:
+        self.num_speculative_steps = self.candidate_sampler.num_steps = steps
+        self.num_query_per_req = steps + self._query_extra
+        qwen3_dflash2.CONV_BLOCK_OVERRIDE = self.num_query_per_req
+        self.query_cudagraph_manager = getattr(self, f"_query_graphs_{steps}", None)
+
+    def init_cudagraph_manager(self, cudagraph_mode: CUDAGraphMode) -> None:
+        if len(self._widths) == 1:
+            return super().init_cudagraph_manager(cudagraph_mode)
+        for steps in self._widths:  # the largest last, so the stock width stays active
+            self._use_width(steps)
+            super().init_cudagraph_manager(cudagraph_mode)
+            # one attribute per width: vLLM's graph memory profiling drops the managers it finds in vars(self)
+            setattr(self, f"_query_graphs_{steps}", self.query_cudagraph_manager)
+
+    def capture(self) -> None:
+        if len(self._widths) == 1:
+            return super().capture()
+        for steps in reversed(self._widths):  # largest first: the graph pool is sized once
+            self._use_width(steps)
+            super().capture()
+        self._use_width(self._full_steps)
 
     def _context_keep_ranges(self, input_batch) -> list[tuple[int, int]] | None:
         """Row ranges of this step's context whose drafter KV can be backed; None = every row (stock)."""
@@ -261,6 +305,17 @@ class DFlash2Speculator(DFlashSpeculator):
         return keep
 
     def propose(self, input_batch, *args, dummy_run: bool = False, **kwargs):
+        if len(self._widths) > 1:
+            k = kwargs.get("num_speculative_tokens")
+            if k:  # None = full width (warmup); 0 = context K/V only
+                self._use_width(next(w for w in self._widths if w >= k))
+                try:
+                    return self._propose(input_batch, *args, dummy_run=dummy_run, **kwargs)
+                finally:
+                    self._use_width(self._full_steps)
+        return self._propose(input_batch, *args, dummy_run=dummy_run, **kwargs)
+
+    def _propose(self, input_batch, *args, dummy_run: bool = False, **kwargs):
         self._ctx_keep = None
         if self._ctx_tail and not dummy_run and input_batch.has_prefill:
             self._ctx_keep = self._context_keep_ranges(input_batch)
@@ -387,7 +442,11 @@ class DFlash2Speculator(DFlashSpeculator):
         scores = self._score_candidates(
             candidate_ids, unary_logits.view_as(candidate_ids), hidden_states
         )
-        return candidate_ids, scores
+        # [draftopt] A NaN score passes the block verifier (every comparison with it is false), so one overflow in the
+        # drafter puts a wrong token into sampled output. Draw such a step uniformly from its candidates instead: a
+        # valid proposal like any other, which the target accepts or rejects correctly.
+        finite = torch.isfinite(scores).flatten(2).all(-1)[:, :, None, None]
+        return candidate_ids, torch.where(finite, scores, torch.zeros_like(scores))
 
     def _score_candidates(
         self,
@@ -399,6 +458,8 @@ class DFlash2Speculator(DFlashSpeculator):
         anchor_token_ids = self.input_buffers.input_ids[
             : num_reqs * self.num_query_per_req : self.num_query_per_req
         ]
-        return self.model.model.candidate_selector(
-            candidate_ids, unary_logits, hidden_states, anchor_token_ids
-        )
+        selector = self.model.model.candidate_selector
+        if self.num_speculative_steps != self._full_steps:
+            # compiled for the full width only; the plain forward launches the same kernels inside the graph
+            selector = selector.forward
+        return selector(candidate_ids, unary_logits, hidden_states, anchor_token_ids)

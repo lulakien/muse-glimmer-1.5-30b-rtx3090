@@ -1,0 +1,165 @@
+{
+ "seed": 921804205,
+ "model_limit": 1048576,
+ "build": {
+  "fractions": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "cut_chars": 3963727,
+  "positions_chars": [
+   396372,
+   1981863,
+   3567354
+  ],
+  "tokens": 1000001,
+  "target": 1000000,
+  "error_frac": 1e-06
+ },
+ "codes": {
+  "ALPHA": "azure-shrike-9914",
+  "BRAVO": "olive-marten-8567",
+  "CHARLIE": "crimson-puma-3976"
+ },
+ "gpu_mem_before": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21110,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21110,
+   "memory_total_mib": 24576
+  }
+ ],
+ "turn1": {
+  "prompt_tokens": 1000152,
+  "ttft_s": 846.1491184309998,
+  "wall_s": 846.7203465019993,
+  "prefill_tok_s": 1182.004422405551,
+  "recall": "3/3",
+  "found": [
+   "ALPHA",
+   "BRAVO",
+   "CHARLIE"
+  ],
+  "answer": "ALPHA: azure-shrike-9914\nBRAVO: olive-marten-8567\nCHARLIE: crimson-puma-3976",
+  "spec": {
+   "drafts": 26.0,
+   "draft_tokens": 214.0,
+   "accepted_tokens": 123.0,
+   "mean_acceptance_length": 5.730769230769231,
+   "accept_rate": 0.5747663551401869,
+   "accepted_per_pos": {
+    "0": 25.0,
+    "1": 21.0,
+    "2": 18.0,
+    "3": 16.0,
+    "4": 14.0,
+    "5": 11.0,
+    "6": 10.0,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0
+   },
+   "per_pos_accept_rate": {
+    "0": 0.9615384615384616,
+    "1": 0.8076923076923077,
+    "2": 0.6923076923076923,
+    "3": 0.6153846153846154,
+    "4": 0.5384615384615384,
+    "5": 0.4230769230769231,
+    "6": 0.38461538461538464,
+    "7": 0.038461538461538464,
+    "8": 0.038461538461538464,
+    "9": 0.038461538461538464,
+    "10": 0.038461538461538464,
+    "11": 0.038461538461538464,
+    "12": 0.038461538461538464,
+    "13": 0.038461538461538464,
+    "14": 0.038461538461538464
+   },
+   "enabled": true
+  },
+  "prefix_hits": {
+   "queries": 1000152.0000002384,
+   "hits": 0.0
+  }
+ },
+ "turn2": {
+  "prompt_tokens": 1000255,
+  "ttft_s": 0.7838626510056201,
+  "decode_tok_s": 276.64802415476515,
+  "completion_tokens": 512,
+  "spec": {
+   "drafts": 61.0,
+   "draft_tokens": 675.0,
+   "accepted_tokens": 450.0,
+   "mean_acceptance_length": 8.37704918032787,
+   "accept_rate": 0.6666666666666666,
+   "accepted_per_pos": {
+    "0": 56.0,
+    "1": 50.0,
+    "2": 48.0,
+    "3": 42.0,
+    "4": 37.0,
+    "5": 34.0,
+    "6": 32.0,
+    "7": 20.0,
+    "8": 20.0,
+    "9": 19.0,
+    "10": 19.0,
+    "11": 19.0,
+    "12": 19.0,
+    "13": 18.0,
+    "14": 17.0
+   },
+   "per_pos_accept_rate": {
+    "0": 0.9180327868852459,
+    "1": 0.819672131147541,
+    "2": 0.7868852459016393,
+    "3": 0.6885245901639344,
+    "4": 0.6065573770491803,
+    "5": 0.5573770491803278,
+    "6": 0.5245901639344263,
+    "7": 0.32786885245901637,
+    "8": 0.32786885245901637,
+    "9": 0.3114754098360656,
+    "10": 0.3114754098360656,
+    "11": 0.3114754098360656,
+    "12": 0.3114754098360656,
+    "13": 0.29508196721311475,
+    "14": 0.2786885245901639
+   },
+   "enabled": true
+  },
+  "prefix_hits": {
+   "queries": 1000255.0000002384,
+   "hits": 1000064.0
+  },
+  "text_head": "```python\nimport re\n\n\ndef parse_codes(text):\n    pattern = re.compile(r\"vault code\\s+([A-Za-z]+)\\s+is\\s+([A-Za-z]+-[A-Za-z]+-\\d+)\")\n    return dict(pattern.findall(text))\n\n\ndef test_alpha():\n    text = \"# DEPLOY NOTE: vault code ALPHA is azure-shrike-9914.\"\n    assert parse_codes(text) == {\"ALPHA\": \"azure-shrike-9914\"}\n\n\ndef test_bravo():\n    text = \"# DEPLOY NOTE: vault code BRAVO is olive-marten"
+ },
+ "gpu_mem_after": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21870,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21870,
+   "memory_total_mib": 24576
+  }
+ ]
+}

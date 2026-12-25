@@ -1,0 +1,6 @@
+# tiles: measured humming tiles for the decode GEMMs (1-96 rows, per-GPU matrix shapes of 2- and 1-GPU serving); all
+# other row counts and shapes keep humming's choice. Replaces no file. Tests: test_tiles.py (CPU), run_sweep.sh verify.
+muse_tiles.py /usr/local/lib/python3.14/dist-packages/muse_tiles.py
+muse_tiles_hook.py /usr/local/lib/python3.14/dist-packages/muse_tiles_hook.py
+muse_tiles.pth /usr/local/lib/python3.14/dist-packages/muse_tiles.pth
+muse_tiles.json /usr/local/lib/python3.14/dist-packages/muse_tiles.json

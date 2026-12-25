@@ -1,0 +1,5 @@
+target=16000 built=16015 err=0.09% limit=262144
+  rep 1: recall=3/3 prompt=16166 ttft=6.320432126998639 total=6.681025212001259 hits=0
+target=64000 built=63764 err=0.37% limit=262144
+  rep 1: recall=3/3 prompt=63915 ttft=28.375560618002055 total=29.006384275002347 hits=0
+wrote results/round3b/g1_speed/needle.json

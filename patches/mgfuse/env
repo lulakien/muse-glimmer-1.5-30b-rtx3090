@@ -1,3 +1,7 @@
-# [mgfuse] A/B with the same mounts: EXTRA_ENV=-e,MUSE_FUSE_NORM=0 (later -e wins in docker run)
+# [mgfuse] one GEMM for q/k/v + output gate. 1 = humming's tuning table for the fused shape, which patches/tiles fills
+# with measured data-parallel tiles; "dp" (without the tiles overlay) = humming's tiles without Stream-K up to DP_MAX rows.
+# A/B with the same mounts: EXTRA_ENV=-e,MUSE_FUSE_QKVG=0 (later -e wins in docker run)
+MUSE_FUSE_QKVG=1
+MUSE_FUSE_QKVG_DP_MAX=11
+# sandwich norms: 0.16 ms per step, not bitwise, never served
 MUSE_FUSE_NORM=0
-MUSE_FUSE_QKVG=0

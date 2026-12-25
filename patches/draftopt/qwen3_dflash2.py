@@ -11,6 +11,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
+from vllm import envs as _vllm_envs  # [draftopt]
 from vllm.compilation.backends import set_model_tag
 from vllm.compilation.decorators import support_torch_compile
 from vllm.config import CacheConfig, VllmConfig
@@ -47,12 +48,19 @@ from .utils import maybe_prefix
 #   MUSE_DRAFT_FC_TP   1: fc (aux hidden states -> hidden) column-parallel + all-gather instead of replicated
 #   MUSE_DRAFT_CTXKV   1: context K/V projected by one GEMM over the K/V rows only (stock runs every layer's
 #                      full qkv_proj on the context rows and drops q, 2/3 of the work)
+#   MUSE_DRAFT_RESID_DIV  16 (1 = stock): the residual stream runs at 1/16. In fp16 the MLP convolution's output passes
+#                      65504 in layers 0 and 4 (~1.5% of the steps on agent text), which made the hidden state NaN: greedy
+#                      drafts were just rejected, sampled ones passed the verifier. RMSNorm divides the factor out again
+#                      (its eps is scaled along), so the function is the same.
 _log = logging.getLogger(__name__)
 _KPROJ = os.environ.get("MUSE_DRAFT_KPROJ", "").strip().lower()
 _VOCAB = os.environ.get("MUSE_DRAFT_VOCAB", "").strip()
 _VOCAB_K = int(os.environ.get("MUSE_DRAFT_VOCAB_K", "65536"))
 _FC_TP = os.environ.get("MUSE_DRAFT_FC_TP", "0") == "1"
 _CTXKV = os.environ.get("MUSE_DRAFT_CTXKV", "0") == "1"
+_RESID_DIV = float(os.environ.get("MUSE_DRAFT_RESID_DIV", "16") or 1)
+# the factor is a constant in the compiled graph: make it part of vLLM's compile-cache key, or a changed value loads the old graph
+_vllm_envs.environment_variables.setdefault("MUSE_DRAFT_RESID_DIV", lambda: os.environ.get("MUSE_DRAFT_RESID_DIV", "16"))
 
 _KPROJ_SCHEMAS = {
     "int8": {"dtype": "uint8", "group_size": 0, "has_zero_point": True, "is_fp_zero_point": True},
@@ -136,6 +144,7 @@ def _dflash2_grouped_conv_kernel(
     delta_stride_tap,
     base_stride_tap,
     output_stride_row,
+    scale,  # [draftopt] MUSE_DRAFT_RESID_DIV
     NUM_CHANNELS: tl.constexpr,
     BLOCK_SIZE: tl.constexpr,
     GROUP_SIZE: tl.constexpr,
@@ -176,9 +185,12 @@ def _dflash2_grouped_conv_kernel(
 
     tl.store(
         output_ptr + row * output_stride_row + channels,
-        accumulator,
+        accumulator * scale,
         mask=mask,
     )
+
+
+CONV_BLOCK_OVERRIDE = 0  # [draftopt] rows per request of the running draft step; 0 = as compiled
 
 
 def dflash2_grouped_conv_impl(
@@ -187,9 +199,13 @@ def dflash2_grouped_conv_impl(
     base: torch.Tensor,
     block_size: int,
     group_size: int,
+    scale: float = 1.0,
 ) -> torch.Tensor:
     """DFlash2 grouped convolution adapted from LightSeek TokenSpeed PR #1399."""
     num_rows, num_channels = x.shape
+    # [draftopt] MUSE_DRAFT_KWIDTH: the compiled drafter carries block_size as a constant, so the speculator overrides
+    # it here, where the op runs (graph capture and eager steps).
+    block_size = CONV_BLOCK_OVERRIDE or block_size
     output = torch.empty_like(x)
     if num_rows == 0:
         return output
@@ -206,6 +222,7 @@ def dflash2_grouped_conv_impl(
         delta.stride(1),
         base.stride(0),
         output.stride(0),
+        scale,
         NUM_CHANNELS=num_channels,
         BLOCK_SIZE=block_size,
         GROUP_SIZE=group_size,
@@ -222,6 +239,7 @@ def dflash2_grouped_conv_fake(
     base: torch.Tensor,
     block_size: int,
     group_size: int,
+    scale: float = 1.0,
 ) -> torch.Tensor:
     return torch.empty_like(x)
 
@@ -240,8 +258,9 @@ def dflash2_grouped_conv(
     base: torch.Tensor,
     block_size: int,
     group_size: int,
+    scale: float = 1.0,
 ) -> torch.Tensor:
-    return torch.ops.vllm.dflash2_grouped_conv(x, delta, base, block_size, group_size)
+    return torch.ops.vllm.dflash2_grouped_conv(x, delta, base, block_size, group_size, scale)
 
 
 def _grouped_conv(
@@ -252,9 +271,10 @@ def _grouped_conv(
     num_groups: int,
     group_size: int,
     taps: int,
+    scale: float = 1.0,
 ) -> torch.Tensor:
     if hidden_states.is_cuda:
-        return dflash2_grouped_conv(hidden_states, delta, base, block_size, group_size)
+        return dflash2_grouped_conv(hidden_states, delta, base, block_size, group_size, scale)
 
     blocks = hidden_states.unflatten(-1, (num_groups, group_size))
     coefficients = base.view(1, taps, num_groups, group_size) + delta.unsqueeze(-1)
@@ -267,7 +287,7 @@ def _grouped_conv(
     for tap in range(1, taps):
         shifted = F.pad(blocks[:-tap], (0, 0, 0, 0, tap, 0))
         output += coefficients[:, tap] * shifted * (position >= tap).view(-1, 1, 1)
-    return output.flatten(-2)
+    return output.flatten(-2) * scale
 
 
 class DFlashGroupedConv(nn.Module):
@@ -315,6 +335,7 @@ class DFlashGroupedConv(nn.Module):
             self.num_groups,
             self.group_size,
             self.taps,
+            1.0 / _RESID_DIV if side == 1 else 1.0,  # side 1 is added to the residual stream
         )
 
     def prepare(self, hidden_states: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -371,6 +392,8 @@ class DFlash2Qwen3DecoderLayer(DFlashQwen3DecoderLayer):
         self.mlp_conv = DFlashGroupedConv(
             **conv_args, prefix=maybe_prefix(prefix, "mlp_conv")
         )
+        for norm in (self.input_layernorm, self.post_attention_layernorm):  # [draftopt] MUSE_DRAFT_RESID_DIV
+            norm.variance_epsilon /= _RESID_DIV**2
 
     def forward(
         self,
@@ -379,6 +402,8 @@ class DFlash2Qwen3DecoderLayer(DFlashQwen3DecoderLayer):
         residual: torch.Tensor | None,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         if residual is None:
+            if _RESID_DIV != 1:
+                hidden_states = hidden_states * (1.0 / _RESID_DIV)
             residual = hidden_states
             hidden_states = self.input_layernorm(hidden_states)
         else:
@@ -633,6 +658,7 @@ class DFlash2Qwen3Model(DFlashQwen3Model):
         self.input_embedding_scale = float(
             draft_config.get("input_embedding_scale", 1.0)
         )
+        self.norm.variance_epsilon /= _RESID_DIV**2  # [draftopt] MUSE_DRAFT_RESID_DIV
         # Without its own tag the selector shares the draft head's compile cache.
         with set_model_tag("dflash2_candidate_selector"):
             self.candidate_selector = CandidateSelector(
@@ -661,7 +687,18 @@ class DFlash2Qwen3Model(DFlashQwen3Model):
             )
             del old
             _log.warning("[draftopt] fc column-parallel over %d ranks + all-gather", tp)
-        if _CTXKV and self._context_kv_proj is None:
+        # Only layouts whose K/V rows are fully described by per-row tensors can be stacked: NVFP4 and similar formats
+        # carry extra per-layer scales (weight_scale_2 / weight_global_scale) that _tee_context_kv does not copy.
+        extra = {
+            name
+            for layer in self.layers
+            for name, _ in layer.self_attn.qkv_proj.named_parameters()
+        } - {"weight", "weight_scale", "zero_point", "bias"}
+        if _CTXKV and extra:
+            _log.warning(
+                "[draftopt] MUSE_DRAFT_CTXKV off: this drafter's qkv_proj has %s", sorted(extra)
+            )
+        elif _CTXKV and self._context_kv_proj is None:
             # [draftopt] MUSE_DRAFT_CTXKV: the stock MXFP8 context-K/V projection, reused for humming: one GEMM over
             # every layer's (this rank's) K/V rows, loaded from the k_proj/v_proj tensors (_tee_context_kv).
             self._context_kv_proj = self._make_mxfp8_context_kv_proj(

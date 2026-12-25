@@ -1,0 +1,10 @@
+system prompt 442 tokens; model_limit=262144
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/2: cold ttft=3814ms prefill=4349 tok/s; warm ttft=207ms hits=16384 decode=199.6 tok/s AL=3.742857142857143
+[16k] rep 2/2: cold ttft=3818ms prefill=4346 tok/s; warm ttft=205ms hits=16384 decode=196.1 tok/s AL=3.638888888888889
+[64k] target=65536 user~64819 err=0.40%
+[64k] warmup 1/1 done
+[64k] rep 1/2: cold ttft=16610ms prefill=3939 tok/s; warm ttft=247ms hits=65280 decode=249.9 tok/s AL=5.074074074074074
+[64k] rep 2/2: cold ttft=16687ms prefill=3921 tok/s; warm ttft=308ms hits=65280 decode=236.7 tok/s AL=4.821428571428571
+wrote results/adaptk/trace_cycle/ttft2.json

@@ -1,0 +1,3 @@
+target=250000 built=250013 err=0.01% limit=262144
+  rep 1: recall=3/3 prompt=250164 ttft=166.1159811999969 total=166.9056337390066 hits=128
+wrote results/round3c/release1/needle250.json

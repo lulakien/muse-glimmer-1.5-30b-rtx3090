@@ -1,0 +1,7 @@
+target=16000 built=16074 err=0.46% limit=262144
+  rep 1: recall=3/3 prompt=16225 ttft=3.4203926199988928 total=3.6769786830009252 hits=0
+target=64000 built=64094 err=0.15% limit=262144
+  rep 1: recall=3/3 prompt=64245 ttft=15.335303167001257 total=15.784233407001011 hits=0
+target=128000 built=128170 err=0.13% limit=262144
+  rep 1: recall=3/3 prompt=128321 ttft=35.97454706699864 total=36.4502307340008 hits=0
+wrote results/round3b/release/needle.json

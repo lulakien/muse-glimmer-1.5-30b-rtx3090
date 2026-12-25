@@ -1,0 +1,811 @@
+{
+ "seed": 329413647,
+ "model_limit": 262144,
+ "sizes": [
+  64000,
+  64000,
+  64000,
+  64000,
+  64000
+ ],
+ "built_tokens": [
+  63998,
+  63813,
+  63687,
+  63986,
+  63849
+ ],
+ "gpu_mem_before": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 20414,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 20414,
+   "memory_total_mib": 24576
+  }
+ ],
+ "agents": [
+  {
+   "idx": 0,
+   "start_s": 0.0,
+   "turns": [
+    {
+     "turn": 1,
+     "at_s": 34.9,
+     "prompt_tokens": 64149,
+     "ttft_s": 17.25537518800047,
+     "decode_tok_s": 5.274641640037285,
+     "recall": "3/3",
+     "answer": "ALPHA: silver-falcon-4886\nBRAVO: cobalt-otter-8874\nCHARLIE: copper-otter-6329"
+    },
+    {
+     "turn": 2,
+     "at_s": 90.6,
+     "prompt_tokens": 72237,
+     "ttft_s": 17.337952924001,
+     "decode_tok_s": 6.648484854203536,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 3,
+     "at_s": 109.8,
+     "prompt_tokens": 80406,
+     "ttft_s": 5.676672204001079,
+     "decode_tok_s": 18.887370296749072,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 4,
+     "at_s": 124.4,
+     "prompt_tokens": 88539,
+     "ttft_s": 5.588309365000896,
+     "decode_tok_s": 28.313442045511824,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 5,
+     "at_s": 143.0,
+     "prompt_tokens": 96772,
+     "ttft_s": 4.2330937730002915,
+     "decode_tok_s": 17.724490682398596,
+     "max_gap_ms": null
+    }
+   ],
+   "end_s": 143.0
+  },
+  {
+   "idx": 1,
+   "start_s": 3.0,
+   "turns": [
+    {
+     "turn": 1,
+     "at_s": 56.1,
+     "prompt_tokens": 63964,
+     "ttft_s": 30.94913844900293,
+     "decode_tok_s": 5.242690805668884,
+     "recall": "3/3",
+     "answer": "ALPHA: olive-otter-6562\nBRAVO: olive-marten-8429\nCHARLIE: jade-shrike-9699"
+    },
+    {
+     "turn": 2,
+     "at_s": 94.8,
+     "prompt_tokens": 72081,
+     "ttft_s": 14.618750056000863,
+     "decode_tok_s": 10.58168324737247,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 3,
+     "at_s": 109.9,
+     "prompt_tokens": 80244,
+     "ttft_s": 4.217961193000519,
+     "decode_tok_s": 23.47045281128779,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 4,
+     "at_s": 130.6,
+     "prompt_tokens": 88402,
+     "ttft_s": 7.494899183002417,
+     "decode_tok_s": 19.270452382152108,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 5,
+     "at_s": 142.9,
+     "prompt_tokens": 96624,
+     "ttft_s": 4.805963850998523,
+     "decode_tok_s": 34.176904455901095,
+     "max_gap_ms": null
+    }
+   ],
+   "end_s": 142.9
+  },
+  {
+   "idx": 2,
+   "start_s": 6.0,
+   "turns": [
+    {
+     "turn": 1,
+     "at_s": 70.7,
+     "prompt_tokens": 63838,
+     "ttft_s": 44.11661455099966,
+     "decode_tok_s": 5.725570546270002,
+     "recall": "3/3",
+     "answer": "ALPHA: jade-heron-1564\nBRAVO: indigo-osprey-7559\nCHARLIE: olive-raven-4883"
+    },
+    {
+     "turn": 2,
+     "at_s": 103.0,
+     "prompt_tokens": 71962,
+     "ttft_s": 22.56096200799948,
+     "decode_tok_s": 26.24316971568969,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 3,
+     "at_s": 120.4,
+     "prompt_tokens": 80168,
+     "ttft_s": 4.6107852249988355,
+     "decode_tok_s": 19.884446963751657,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 4,
+     "at_s": 137.5,
+     "prompt_tokens": 88412,
+     "ttft_s": 3.5702664850032306,
+     "decode_tok_s": 18.957803891763174,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 5,
+     "at_s": 145.4,
+     "prompt_tokens": 96622,
+     "ttft_s": 3.5728116409991344,
+     "decode_tok_s": 58.687766966584945,
+     "max_gap_ms": null
+    }
+   ],
+   "end_s": 145.4
+  },
+  {
+   "idx": 3,
+   "start_s": 9.0,
+   "turns": [
+    {
+     "turn": 1,
+     "at_s": 78.9,
+     "prompt_tokens": 64137,
+     "ttft_s": 60.50259412200103,
+     "decode_tok_s": 13.790845765663683,
+     "recall": "3/3",
+     "answer": "ALPHA: cobalt-marten-5884\nBRAVO: violet-badger-7618\nCHARLIE: silver-osprey-8058"
+    },
+    {
+     "turn": 2,
+     "at_s": 101.5,
+     "prompt_tokens": 72251,
+     "ttft_s": 11.681622684001923,
+     "decode_tok_s": 23.422770790801696,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 3,
+     "at_s": 117.0,
+     "prompt_tokens": 80475,
+     "ttft_s": 4.252715478000027,
+     "decode_tok_s": 22.601744834196012,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 4,
+     "at_s": 132.4,
+     "prompt_tokens": 88649,
+     "ttft_s": 4.9968006999988575,
+     "decode_tok_s": 24.512767414780846,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 5,
+     "at_s": 144.9,
+     "prompt_tokens": 96886,
+     "ttft_s": 5.058833447001234,
+     "decode_tok_s": 34.17548562325025,
+     "max_gap_ms": null
+    }
+   ],
+   "end_s": 144.9
+  },
+  {
+   "idx": 4,
+   "start_s": 12.0,
+   "turns": [
+    {
+     "turn": 1,
+     "at_s": 96.3,
+     "prompt_tokens": 64000,
+     "ttft_s": 77.29225620899888,
+     "decode_tok_s": 22.842441932729148,
+     "recall": "3/3",
+     "answer": "ALPHA: scarlet-lynx-7333\nBRAVO: silver-otter-7666\nCHARLIE: crimson-puma-1796"
+    },
+    {
+     "turn": 2,
+     "at_s": 108.2,
+     "prompt_tokens": 72101,
+     "ttft_s": 5.172266304001823,
+     "decode_tok_s": 37.727280293778065,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 3,
+     "at_s": 124.3,
+     "prompt_tokens": 80323,
+     "ttft_s": 4.34009114500077,
+     "decode_tok_s": 21.698110393858617,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 4,
+     "at_s": 141.2,
+     "prompt_tokens": 88508,
+     "ttft_s": 6.364864315000887,
+     "decode_tok_s": 24.267243670716056,
+     "max_gap_ms": null
+    },
+    {
+     "turn": 5,
+     "at_s": 146.5,
+     "prompt_tokens": 96719,
+     "ttft_s": 3.6249437299993588,
+     "decode_tok_s": 147.91654465495216,
+     "max_gap_ms": null
+    }
+   ],
+   "end_s": 146.5
+  }
+ ],
+ "timeline": [
+  {
+   "t": 0.0,
+   "kv_usage": 0.0,
+   "running": 0.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 2.0,
+   "kv_usage": 0.044908702089159425,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 4.0,
+   "kv_usage": 0.05017272577726595,
+   "running": 1.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 6.0,
+   "kv_usage": 0.05543674946537258,
+   "running": 1.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 8.0,
+   "kv_usage": 0.060700773153479215,
+   "running": 1.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 10.0,
+   "kv_usage": 0.06596479684158574,
+   "running": 1.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 12.0,
+   "kv_usage": 0.07122882052969237,
+   "running": 1.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 14.1,
+   "kv_usage": 0.07386083237374563,
+   "running": 1.0,
+   "waiting": 4.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 16.1,
+   "kv_usage": 0.08257937160717221,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 18.1,
+   "kv_usage": 0.09063990787958542,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 20.1,
+   "kv_usage": 0.09952294785326532,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 22.1,
+   "kv_usage": 0.10478697154137195,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 24.1,
+   "kv_usage": 0.11005099522947859,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 26.1,
+   "kv_usage": 0.1151505181773318,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 28.1,
+   "kv_usage": 0.12074354334594506,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 30.1,
+   "kv_usage": 0.12584306629379827,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 32.1,
+   "kv_usage": 0.1348906070077316,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 34.1,
+   "kv_usage": 0.14541865438394475,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 36.1,
+   "kv_usage": 0.09985194933377195,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 38.1,
+   "kv_usage": 0.1062674782036519,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 40.1,
+   "kv_usage": 0.11153150189175853,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 42.1,
+   "kv_usage": 0.11663102483961174,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 44.1,
+   "kv_usage": 0.1190985359434118,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 46.1,
+   "kv_usage": 0.12386905741075838,
+   "running": 2.0,
+   "waiting": 3.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 48.1,
+   "kv_usage": 0.1756867905905577,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 50.2,
+   "kv_usage": 0.1816088172396776,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 52.2,
+   "kv_usage": 0.1888468498108241,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 54.2,
+   "kv_usage": 0.2064484290179306,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 56.2,
+   "kv_usage": 0.16022372100674453,
+   "running": 3.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 58.2,
+   "kv_usage": 0.16532324395459774,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 60.2,
+   "kv_usage": 0.1677907550583978,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 62.2,
+   "kv_usage": 0.17256127652574438,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 64.2,
+   "kv_usage": 0.17831880243461096,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 66.2,
+   "kv_usage": 0.1837473268629709,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 68.2,
+   "kv_usage": 0.23556506004277022,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 70.2,
+   "kv_usage": 0.24395459779569006,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 72.2,
+   "kv_usage": 0.19328836979766406,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 74.2,
+   "kv_usage": 0.21220595492679717,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 76.2,
+   "kv_usage": 0.21714097713439706,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 78.2,
+   "kv_usage": 0.22289850304326364,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 80.2,
+   "kv_usage": 0.17798980095410433,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 82.2,
+   "kv_usage": 0.18325382464221085,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 84.3,
+   "kv_usage": 0.18605033722651754,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 86.3,
+   "kv_usage": 0.19032735647310417,
+   "running": 3.0,
+   "waiting": 2.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 88.3,
+   "kv_usage": 0.24559960519822344,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 90.3,
+   "kv_usage": 0.29856884355979607,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 92.3,
+   "kv_usage": 0.30449087020891596,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 94.3,
+   "kv_usage": 0.29445632505346275,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 96.3,
+   "kv_usage": 0.23589406152327685,
+   "running": 4.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 98.3,
+   "kv_usage": 0.31436091462411586,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 100.3,
+   "kv_usage": 0.3046553709491693,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 102.3,
+   "kv_usage": 0.30317486428688933,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 104.3,
+   "kv_usage": 0.2553051488731699,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 106.3,
+   "kv_usage": 0.31715742720842244,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 108.3,
+   "kv_usage": 0.24740911334101,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 110.3,
+   "kv_usage": 0.19888139496627733,
+   "running": 3.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 112.3,
+   "kv_usage": 0.2719197236387564,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 114.3,
+   "kv_usage": 0.33722651751932886,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 116.4,
+   "kv_usage": 0.3334430004935022,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 118.4,
+   "kv_usage": 0.3286724790261556,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 120.4,
+   "kv_usage": 0.3378845204803421,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 122.4,
+   "kv_usage": 0.3428195426879421,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 124.4,
+   "kv_usage": 0.2015134068103307,
+   "running": 3.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 126.4,
+   "kv_usage": 0.29363382135219607,
+   "running": 4.0,
+   "waiting": 1.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 128.4,
+   "kv_usage": 0.35910511597302186,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 130.4,
+   "kv_usage": 0.34331304490870207,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 132.4,
+   "kv_usage": 0.3503865767395953,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 134.4,
+   "kv_usage": 0.35614410264846197,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 136.4,
+   "kv_usage": 0.36387563744036844,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 138.4,
+   "kv_usage": 0.3605856226353018,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 140.4,
+   "kv_usage": 0.36979766408948844,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 142.4,
+   "kv_usage": 0.36700115150518176,
+   "running": 5.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 144.4,
+   "kv_usage": 0.23013653561441028,
+   "running": 3.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  },
+  {
+   "t": 146.4,
+   "kv_usage": 0.07238032571146569,
+   "running": 1.0,
+   "waiting": 0.0,
+   "preemptions": 0.0
+  }
+ ],
+ "wall_s": 146.5,
+ "gpu_mem_after": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21892,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21892,
+   "memory_total_mib": 24576
+  }
+ ],
+ "peak_kv_usage": 0.36979766408948844,
+ "preemptions": 0.0
+}

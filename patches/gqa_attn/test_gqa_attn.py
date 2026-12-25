@@ -141,6 +141,46 @@ def check(only):
     print(f"correctness OK ({len(cases)} cases); max err ratio gqa/fa2 = {worst:.2f}", flush=True)
 
 
+def check_prefill(only):
+    """Short prefills on a long context as the server runs them: one request, alone (pov's parts, piecewise graphs), in a batch
+    padded to 8 requests of 0 tokens, or next to decoding requests. Same error bound as check()."""
+    scale = 1.0 / math.sqrt(D)
+    n = 0
+    for (kind, wl), (HQ, HK), qlen, ctx, pad in itertools.product((("swa", 2047), ("full", -1)), ((16, 1), (32, 2)),  # 2 GPUs, 1 GPU
+                                                                  (17, 24, 63, 64, 65, 100, 128),
+                                                                  (0, 5, 1990, 2047, 5000, 16384), (0, 7)):
+        if only and kind not in only:
+            continue
+        c = make_case(1, HQ, HK, qlen, ctx, "hnd2", seed=ctx + qlen)
+        ref = ref_attention(c, scale, wl, True)
+        o_fa = fa2_attention(c, torch.empty_like(c["q"]), scale, wl, True)
+        qsl = torch.cat([c["qsl"], c["qsl"][-1:].expand(pad)])
+        seq = torch.cat([c["seq"], c["seq"].new_zeros(pad)])
+        bt = torch.cat([c["bt"], c["bt"].new_zeros((pad, c["bt"].shape[1]))])
+        cap_len = -(-qlen // 8) * 8 if pad else qlen  # a graph is captured for its padded token count
+        o = torch.full_like(c["q"], float("nan"))
+        ga.gqa_paged_attention(c["q"], c["k"], c["v"], o, qsl, seq, bt, cap_len, scale, wl, True)
+        e, ef = ((x.float() - ref).abs().max().item() for x in (o, o_fa))
+        assert e <= max(4 * ef, 2e-3), (kind, HQ, qlen, ctx, pad, e, ef)  # false for NaN too
+        n += 1
+        if pad or qlen != 128:
+            continue
+        # a prefill next to decoding requests: keep the last nq query rows of each request of a uniform batch
+        lens = (4, 128, 1, 16)
+        c = make_case(len(lens), HQ, HK, qlen, ctx, "hnd2", seed=ctx)
+        ref = ref_attention(c, scale, wl, True)
+        o_fa = fa2_attention(c, torch.empty_like(c["q"]), scale, wl, True)
+        rows = torch.cat([torch.arange((b + 1) * qlen - nq, (b + 1) * qlen) for b, nq in enumerate(lens)]).cuda()
+        qsl = torch.tensor([0, *itertools.accumulate(lens)], dtype=torch.int32, device="cuda")
+        q = c["q"][rows]
+        o = torch.full_like(q, float("nan"))
+        ga.gqa_paged_attention(q, c["k"], c["v"], o, qsl, c["seq"], c["bt"], qlen, scale, wl, True)
+        e, ef = (o.float() - ref[rows]).abs().max().item(), (o_fa.float() - ref).abs().max().item()
+        assert e <= max(4 * ef, 2e-3), (kind, HQ, "mixed", ctx, e, ef)
+        n += 1
+    print(f"short prefills OK ({n} cases)", flush=True)
+
+
 def bench_graph(fn, flush, iters=20):
     """Per-call time of fn inside a CUDA graph with an L2 flush between calls (flush time subtracted)."""
     s = torch.cuda.Stream()
@@ -233,6 +273,7 @@ if __name__ == "__main__":
     only = [x for x in a.only.split(",") if x]
     if not a.no_check:
         check(only)
+        check_prefill(only)
     if a.bench:
         bench(only, [int(x) for x in a.ctxs.split(",")], [int(x) for x in a.qlens.split(",")],
               [int(x) for x in a.sweep.split(",") if x])

@@ -1,0 +1,20 @@
+max |output - target| over the joint distribution of all tokens of a step; mean accepted drafts of 3
+  scale 1.0: 8.7e-18  accepted 1.385
+  scale 0.6: 6.9e-18  accepted 1.255
+  scale 0.4: 8.7e-18  accepted 1.146
+  scale 0.1: 1.4e-17  accepted 0.610
+  scale 0.4 hidden from the verifier: first token off by 0.178 total variation (must be > 0)
+[sampdraft] drafts sampled at temperature x 0.4
+cpu checks ok
+[sampdraft] drafts are greedy, MUSE_DRAFT_TEMP_SCALE is ignored: set DRAFT_SAMPLE=block
+empty residual: wrong tokens per case {(5, True): 64, (5, False): 64, (9000, True): 64, (9000, False): 64, (19999, True): 64, (19999, False): 64} FAIL
+ok   scale 0.4, T 1.0: n=999424 p(first token)=0.43 p(first 3)=0.76 accepted 1.1455 (enumeration 1.1464, z -0.8)
+ok   scale 0.6, T 1.0: n=999424 p(first token)=0.28 p(first 3)=0.22 accepted 1.2538 (enumeration 1.2550, z -1.0)
+ok   scale 0.4, T 0.7: n=999424 p(first token)=0.18 p(first 3)=0.96 accepted 1.1473 (enumeration 1.1464, z +0.8)
+ok   scale 1.0, T 1.0: n=999424 p(first token)=0.25 p(first 3)=0.34 accepted 1.3845 (enumeration 1.3851, z -0.6)
+ok   scale 0.4, 2 of 3 drafts verified: n=999424 p(first token)=0.55 p(first 3)=0.0071 accepted 0.9373 (enumeration 0.9382, z -1.1)
+ok   scale 0.4, drafter run with 2 of 3 steps: n=999424 p(first token)=0.93 p(first 3)=0.27 accepted 0.9375 (enumeration 0.9382, z -0.9)
+ok   scale 0.4, 128 of 1024 requests at T 0: n=999936 p(first token)=0.59 p(first 3)=0.92 accepted 1.1466 (enumeration 1.1464, z +0.2)
+ok   scale 0.4, standard verification: n=999424 p(first token)=0.29 p(first 3)=0.19 accepted 1.0899
+ok   WRONG: scale 0.4 hidden from the verifier (must be detected): n=999424 p(first token)=0 p(first 3)=0 accepted 1.3927
+FAILED

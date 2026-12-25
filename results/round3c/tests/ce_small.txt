@@ -1,0 +1,2 @@
+[rank0] 3400 calls, 0 wrong elements
+[rank1] 3400 calls, 0 wrong elements

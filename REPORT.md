@@ -1,18 +1,45 @@
-# Muse Glimmer 1.5 30B on RTX 3090 (1 or 2 GPUs): report (2026-12-19, round 1 + pov + round 2)
+# Muse Glimmer 1.5 30B on RTX 3090 (1 or 2 GPUs): report (rounds 1 to 3, last update 2026-12-25)
 
 Workspace `~/ai/muse-glimmer-3090`. Box: 2x RTX 3090 (sm_86, PCIe gen4 x8, no NVLink/P2P), gpu-unlock loaded,
 Ryzen 7 9700X, 59 GB RAM. Server container `muse-glimmer` on `127.0.0.1:8030` (1-GPU: `muse-glimmer-1gpu` on
 :8031). Engine: the pinned Qwen4 image `vllm/vllm-openai@sha256:63a160da...` (already contains `muse_glimmer.py`,
 the Glimmer tool/reasoning parsers, DFlash2 and humming-kernels 0.1.20); everything else is read-only overlays.
 
-## TL;DR
+## 0. Round 3 (2026-12-24/25)
 
-Current profiles (round 2, `results/combined/c2`, same-window A/B vs the round-1 + pov default):
+Started by [issue 1](https://github.com/lulakien/muse-glimmer-1.5-30b-rtx3090/issues/1): kats1123 showed that INT8 prefill
+works on this model if weights and activations are Hadamard-rotated first. Measurements, tables and what did not work:
+[notes/round3.md](notes/round3.md); INT8 prefill: [notes/had8.md](notes/had8.md). In short, on 2 GPUs at 280 W:
+
+| what | before | now | how |
+|---|---|---|---|
+| cold 16K / 64K / 131K | 5.2 / 22.6 / 50.8 s | 3.6 / 15.9 / 37.4 s | INT8 MLP GEMMs in prefill (`had8`), 4,096-token chunks |
+| 16K cached + 1,000 new tokens | 429 ms | 290 ms | overlap from 256 tokens and INT8 from 768 tokens per step on |
+| turn after a 1,000-token answer | 560 ms | 246 ms | the answer's KV is reused (`keepans`), + 500 new tokens |
+| decode step, 1 stream, 11 drafts | 18.9 ms (10 drafts, replay) | 16.6 ms | packed all-reduce packets (`hostp7`), measured GEMM tiles (`tiles`), FlashAttention everywhere |
+| thinking at temperature 1, agent replay | 169 tok/s | 207 tok/s | sampled, sharpened drafts with block verification (`sampdraft`) |
+| 5 agents, follow-up turn, mean / longest | 27.3 / 92.9 s | 10.0 / 16.4 s | `prefillsched`, INT8 prefill |
+
+Quality: KL against BF16 rises by 0.4% (195.9 -> 196.7 x 1e-3) from the INT8 MLP in prefill; everything else changes
+rounding or scheduling only. NLL 0.9408, needles 3/3 to 128K, tool calls pass, greedy text identical on 6 of 8 prompts, the two splits are ties.
+
+Changed on 2026-12-25 and measured again (`results/round3c`, the README numbers; the table above is from the day before): prefill overlap in two parts from 129 tokens on and INT8 from 512
+(16K cached + 256 / 512 / 1,024 new tokens: 128 / 186 / 287 -> 100 / 165 / 277 ms, server side), a
+fix for wrong tokens in sampled output (fp16 overflow in the drafter, never in a published version), and `keepmsg` for status
+lines and string arguments that vLLM's parsers lose. Final quality run: KL +0.5% against fp16 prefill (195.9 -> 197.0 x 1e-3), NLL
+0.9409, needles 3/3 at 16K / 64K / 128K (2 GPUs), 250K (1 GPU) and 1M, tool calls pass, greedy text identical on 5 of 8 prompts. Details in [notes/round3.md](notes/round3.md).
+
+Sections 1 to 6 below describe rounds 1 and 2. They still hold where round 3 does not say otherwise; the numbers in their
+tables are the old profiles'.
+
+## TL;DR of rounds 1 and 2
+
+Profiles of 2026-12-20 (round 2, `results/combined/c2`, same-window A/B vs the round-1 + pov default):
 
 | | stock vLLM (W4A16, no spec) | **`launch/general.sh`** (k=7) | `launch/onegpu.sh` (1 GPU, k=7) |
 |---|---|---|---|
 | decode 1 stream greedy, prose / code (tok/s) | 68 / 68 | 144 / 269 | 103 / 191 |
-| decode 1 stream sampled, prose / code | 68 / 68 | 134 / 258-270 | 100 / 203 |
+| decode 1 stream sampled, prose / code | 68 / 68 | 134 / 258 | 100 / 203 |
 | 4 streams aggregate greedy, prose / code | | 312 / 540 | 251 / 420 |
 | warm agent-turn decode after 16K / 64K / 131K | | **311-340 / 290-323 / 306** (was 275-289 / 258-287 / 286) | 226-241 / 202 / - (was 202-221 / 186-199) |
 | decode step at 16K context | | 17.3 ms (was 19.5) | 24.5 ms (was 26.6) |
@@ -149,7 +176,7 @@ served model did not generate the text) INT4 costs +0.9-5% perplexity: llama.cpp
 Muse-generated text the INT4 model scores better than BF16 because it generated it. This is the cost of Meta's
 INT4 weights; the serving changes themselves move logprobs by <= 0.007. Note: building the reference took host
 MemAvailable down to ~1 GiB for ~5 min (26 offloaded layers pinned); it never needs to be rebuilt.
-Not yet done: an agentic coding task eval.
+Agentic coding: DeepSWE v1.1, 79 of 113 tasks in one pass (2026-12-25; README, "What precision you are running").
 
 ## 6. One GPU (`launch/onegpu.sh`)
 
@@ -164,6 +191,6 @@ server did not fit (0.35 GiB KV left: the BF16 table plus a ~2.5 GB fixed activa
 
 ## 7. Next
 
-See `notes/next-steps.md`. Open: an agentic coding task eval; vision (`use_ij_pos_encoding`). Opt-in leftovers with no measured win yet:
-`mgfuse`, `lgreedy`, `hostar2` prefetch, `draftopt` KPROJ/TAIL. Closed: W4A8 (slower and less accurate), FP8 KV,
-MNBT 8192, `fi_nosync`, draft vocab.
+See `notes/next-steps.md`. Open: more DeepSWE passes, with `keepmsg`; vision (`use_ij_pos_encoding`); a drafter trained on agent
+transcripts. Opt-in leftovers with no measured win: `lgreedy`, `hostar2` prefetch, `draftopt` KPROJ/TAIL. Closed: INT8
+prefill without rotation (`w4a8`), FP8 KV, `fi_nosync`, draft vocab.

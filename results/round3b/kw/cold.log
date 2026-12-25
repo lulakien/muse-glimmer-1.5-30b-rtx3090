@@ -1,0 +1,11 @@
+system prompt 442 tokens; model_limit=262144
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/1: cold ttft=3829ms prefill=4332 tok/s; warm ttft=297ms hits=16384 decode=364.8 tok/s AL=6.7631578947368425
+[64k] target=65536 user~64819 err=0.40%
+[64k] warmup 1/1 done
+[64k] rep 1/1: cold ttft=16715ms prefill=3914 tok/s; warm ttft=464ms hits=65280 decode=291.1 tok/s AL=5.354166666666667
+[131k] target=131072 user~130268 err=0.26%
+[131k] warmup 1/1 done
+[131k] rep 1/1: cold ttft=38699ms prefill=3382 tok/s; warm ttft=657ms hits=130816 decode=292.2 tok/s AL=5.630434782608695
+wrote results/round3b/kw/cold.json

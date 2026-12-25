@@ -1,0 +1,10 @@
+system prompt 442 tokens; model_limit=262144
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/2: cold ttft=3821ms prefill=4341 tok/s; warm ttft=223ms hits=16384 decode=361.6 tok/s AL=6.684210526315789
+[16k] rep 2/2: cold ttft=3834ms prefill=4327 tok/s; warm ttft=229ms hits=16384 decode=198.9 tok/s AL=3.8529411764705883
+[64k] target=65536 user~64819 err=0.40%
+[64k] warmup 1/1 done
+[64k] rep 1/2: cold ttft=16698ms prefill=3918 tok/s; warm ttft=362ms hits=65280 decode=231.2 tok/s AL=4.535714285714286
+[64k] rep 2/2: cold ttft=16717ms prefill=3914 tok/s; warm ttft=313ms hits=65280 decode=278.4 tok/s AL=5.625
+wrote results/adaptk/agent10/ttft2.json

@@ -1,0 +1,225 @@
+{
+ "seed": 1087202522,
+ "model_limit": 262144,
+ "lengths": {
+  "16000": {
+   "effective_target": 16000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 63916,
+   "positions_chars": [
+    6391,
+    31958,
+    57524
+   ],
+   "tokens": 16047,
+   "target": 16000,
+   "error_frac": 0.0029375,
+   "codes": {
+    "ALPHA": "copper-puma-9650",
+    "BRAVO": "olive-osprey-2509",
+    "CHARLIE": "jade-ibex-1710"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 16198,
+     "ttft_s": 3.5913163039986102,
+     "wall_s": 3.8589187360012147,
+     "decode_tok_s": 383.33237410723416,
+     "finish_reason": "stop",
+     "completion_tokens": 101,
+     "recall": 3,
+     "recall_str": "3/3",
+     "found": [
+      "ALPHA",
+      "BRAVO",
+      "CHARLIE"
+     ],
+     "prefix_hits": 0,
+     "answer": "ALPHA: copper-puma-9650\nBRAVO: olive-osprey-2509\nCHARLIE: jade-ibex-1710",
+     "codes": {
+      "ALPHA": "copper-puma-9650",
+      "BRAVO": "olive-osprey-2509",
+      "CHARLIE": "jade-ibex-1710"
+     }
+    }
+   ],
+   "recall_best": 3,
+   "recall_mean": 3.0
+  },
+  "64000": {
+   "effective_target": 64000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 253829,
+   "positions_chars": [
+    25382,
+    126914,
+    228446
+   ],
+   "tokens": 63805,
+   "target": 64000,
+   "error_frac": 0.003046875,
+   "codes": {
+    "ALPHA": "indigo-ibex-9155",
+    "BRAVO": "indigo-gecko-9050",
+    "CHARLIE": "crimson-otter-2059"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 63956,
+     "ttft_s": 15.869945831000223,
+     "wall_s": 16.13303794500098,
+     "decode_tok_s": 472.74295101429317,
+     "finish_reason": "stop",
+     "completion_tokens": 125,
+     "recall": 3,
+     "recall_str": "3/3",
+     "found": [
+      "ALPHA",
+      "BRAVO",
+      "CHARLIE"
+     ],
+     "prefix_hits": 0,
+     "answer": "ALPHA: indigo-ibex-9155\nBRAVO: indigo-gecko-9050\nCHARLIE: crimson-otter-2059",
+     "codes": {
+      "ALPHA": "indigo-ibex-9155",
+      "BRAVO": "indigo-gecko-9050",
+      "CHARLIE": "crimson-otter-2059"
+     }
+    }
+   ],
+   "recall_best": 3,
+   "recall_mean": 3.0
+  },
+  "128000": {
+   "effective_target": 128000,
+   "fractions": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "cut_chars": 505808,
+   "positions_chars": [
+    50580,
+    252904,
+    455227
+   ],
+   "tokens": 127360,
+   "target": 128000,
+   "error_frac": 0.005,
+   "codes": {
+    "ALPHA": "olive-lynx-7998",
+    "BRAVO": "scarlet-osprey-5141",
+    "CHARLIE": "olive-puma-2191"
+   },
+   "runs": [
+    {
+     "prompt_tokens": 127511,
+     "ttft_s": 36.84240383299766,
+     "wall_s": 37.27249727399976,
+     "decode_tok_s": 372.9594876994785,
+     "finish_reason": "stop",
+     "completion_tokens": 152,
+     "recall": 3,
+     "recall_str": "3/3",
+     "found": [
+      "ALPHA",
+      "BRAVO",
+      "CHARLIE"
+     ],
+     "prefix_hits": 0,
+     "answer": "ALPHA: olive-lynx-7998\nBRAVO: scarlet-osprey-5141\nCHARLIE: olive-puma-2191",
+     "codes": {
+      "ALPHA": "olive-lynx-7998",
+      "BRAVO": "scarlet-osprey-5141",
+      "CHARLIE": "olive-puma-2191"
+     }
+    }
+   ],
+   "recall_best": 3,
+   "recall_mean": 3.0
+  }
+ },
+ "meta": {
+  "timestamp": "2026-12-25T02:08:55+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 278.75,
+    "clocks_sm": 1575,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 22732,
+    "temperature_gpu": 71.62,
+    "utilization_gpu": 100
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 278.83,
+    "clocks_sm": 1545,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 22734,
+    "temperature_gpu": 65.75,
+    "utilization_gpu": 100
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61396,
+   "available_mib": 22179,
+   "used_mib": 39217
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1798153735,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 262144,
+     "permission": [
+      {
+       "id": "modelperm-bb4c86740078c86c",
+       "object": "model_permission",
+       "created": 1798153735,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "lengths_pos": [],
+   "lengths": "16000,64000,128000",
+   "reps": 1,
+   "max_tokens": 1024,
+   "seed": null,
+   "out": "results/round3b/ship/needle.json"
+  }
+ }
+}

@@ -119,13 +119,16 @@ _MGFUSE_QKVG = os.environ.get("MUSE_FUSE_QKVG", "0")
 _MGFUSE_QKVG = "" if _MGFUSE_QKVG in ("", "0") else ("heur" if _MGFUSE_QKVG == "1" else _MGFUSE_QKVG)
 if _MGFUSE_NORM or _MGFUSE_QKVG:
     from . import mgfuse_ops  # noqa: F401  (registers vllm::mgfuse_* custom ops)
+# [embexp] MUSE_EMBED_FULL=1: every TP rank holds the whole token embedding table, so the lookup needs no all-reduce
+# (the drafter shares this module). lm_head stays sharded.
+_EMBED_FULL = os.environ.get("MUSE_EMBED_FULL", "0") == "1"
 # The torch.compile cache key (AOT and JIT) hashes the traced source files and every env var registered in
 # vllm.envs, but not arbitrary env vars: without this, flipping a switch would reload the graph compiled for the
 # other setting. Registering the switches makes them part of envs.compile_factors() (read in the workers, after
 # this module is imported, when the cache dir is computed).
 from vllm import envs as _vllm_envs  # noqa: E402
 
-for _k in ("MUSE_FUSE_NORM", "MUSE_FUSE_QKVG", "MUSE_FUSE_QKVG_DP_MAX"):
+for _k in ("MUSE_FUSE_NORM", "MUSE_FUSE_QKVG", "MUSE_FUSE_QKVG_DP_MAX", "MUSE_EMBED_FULL"):
     _vllm_envs.environment_variables.setdefault(_k, lambda _k=_k: os.environ.get(_k, "0"))
 
 
@@ -1158,6 +1161,7 @@ class MuseGlimmerModel(nn.Module, EagleModelMixin):
             config.hidden_size,
             quant_config=quant_config,
             prefix=f"{prefix}.embed_tokens",
+            disable_tp=_EMBED_FULL,
         )
         # MuseGlimmer normalizes token embeddings with a weightless RMSNorm instead of
         # Gemma's sqrt(hidden_size) multiplier.

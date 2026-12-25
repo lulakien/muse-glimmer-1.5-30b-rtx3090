@@ -1,0 +1,313 @@
+{
+ "compare": {
+  "0+24": {
+   "mean_abs_dlogprob": 0.0030001974664628506,
+   "max_abs_dlogprob": 0.017641067504882812,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+64": {
+   "mean_abs_dlogprob": 0.004835320450710999,
+   "max_abs_dlogprob": 0.034058570861816406,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+100": {
+   "mean_abs_dlogprob": 0.0042762477315894405,
+   "max_abs_dlogprob": 0.023360729217529297,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+128": {
+   "mean_abs_dlogprob": 0.005918448140351649,
+   "max_abs_dlogprob": 0.02344226837158203,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+129": {
+   "mean_abs_dlogprob": 0.0045259158743040945,
+   "max_abs_dlogprob": 0.01953125,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+136": {
+   "mean_abs_dlogprob": 0.009983632689802428,
+   "max_abs_dlogprob": 0.0917959213256836,
+   "top1": 1,
+   "same_text": 0.8333333333333334
+  },
+  "0+192": {
+   "mean_abs_dlogprob": 0.01104761463403604,
+   "max_abs_dlogprob": 0.07323932647705078,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+228": {
+   "mean_abs_dlogprob": 0.007638278440435897,
+   "max_abs_dlogprob": 0.03906059265136719,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+256": {
+   "mean_abs_dlogprob": 0.016520127768785642,
+   "max_abs_dlogprob": 0.1074209213256836,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+300": {
+   "mean_abs_dlogprob": 0.011074549764634867,
+   "max_abs_dlogprob": 0.08914756774902344,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+700": {
+   "mean_abs_dlogprob": 0.014305883401781709,
+   "max_abs_dlogprob": 0.07030963897705078,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+1500": {
+   "mean_abs_dlogprob": 0.14343724115488976,
+   "max_abs_dlogprob": 0.8983392715454102,
+   "top1": 1,
+   "same_text": 1
+  },
+  "0+5000": {
+   "mean_abs_dlogprob": 0.16220388446510828,
+   "max_abs_dlogprob": 1.5975961685180664,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+24": {
+   "mean_abs_dlogprob": 0.06573392814371046,
+   "max_abs_dlogprob": 0.28504085540771484,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+64": {
+   "mean_abs_dlogprob": 0.07093687359590431,
+   "max_abs_dlogprob": 0.39447975158691406,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+100": {
+   "mean_abs_dlogprob": 0.08785598761033757,
+   "max_abs_dlogprob": 0.6119890213012695,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+128": {
+   "mean_abs_dlogprob": 0.09400143634461686,
+   "max_abs_dlogprob": 1.0311412811279297,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+129": {
+   "mean_abs_dlogprob": 0.13802278469279572,
+   "max_abs_dlogprob": 1.2693872451782227,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+136": {
+   "mean_abs_dlogprob": 0.2401051004214315,
+   "max_abs_dlogprob": 3.3241119384765625,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+192": {
+   "mean_abs_dlogprob": 0.08944916162796764,
+   "max_abs_dlogprob": 0.499819278717041,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+228": {
+   "mean_abs_dlogprob": 0.14198653039819992,
+   "max_abs_dlogprob": 1.6131601333618164,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+256": {
+   "mean_abs_dlogprob": 0.13958040363292656,
+   "max_abs_dlogprob": 0.8027133941650391,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+300": {
+   "mean_abs_dlogprob": 0.11779219831441878,
+   "max_abs_dlogprob": 0.6406087875366211,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+700": {
+   "mean_abs_dlogprob": 0.09852374113312946,
+   "max_abs_dlogprob": 0.9101247787475586,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+1500": {
+   "mean_abs_dlogprob": 0.30878690098135847,
+   "max_abs_dlogprob": 1.2531485557556152,
+   "top1": 1,
+   "same_text": 1
+  },
+  "16384+5000": {
+   "mean_abs_dlogprob": 0.14628823008308905,
+   "max_abs_dlogprob": 1.0519075393676758,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+24": {
+   "mean_abs_dlogprob": 0.04273435113573214,
+   "max_abs_dlogprob": 0.18726444244384766,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+64": {
+   "mean_abs_dlogprob": 0.07501478814246466,
+   "max_abs_dlogprob": 0.5800743103027344,
+   "top1": 1,
+   "same_text": 0.8333333333333334
+  },
+  "65536+100": {
+   "mean_abs_dlogprob": 0.06633275919180928,
+   "max_abs_dlogprob": 0.4336557388305664,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+128": {
+   "mean_abs_dlogprob": 0.10156953844974244,
+   "max_abs_dlogprob": 0.47414588928222656,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+129": {
+   "mean_abs_dlogprob": 0.06871906063908029,
+   "max_abs_dlogprob": 0.4086885452270508,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+136": {
+   "mean_abs_dlogprob": 0.06466333164468795,
+   "max_abs_dlogprob": 0.43749523162841797,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+192": {
+   "mean_abs_dlogprob": 0.21170445703191945,
+   "max_abs_dlogprob": 2.265507698059082,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+228": {
+   "mean_abs_dlogprob": 0.14871325604222616,
+   "max_abs_dlogprob": 1.507676124572754,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+256": {
+   "mean_abs_dlogprob": 0.08373471487255935,
+   "max_abs_dlogprob": 0.5360527038574219,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+300": {
+   "mean_abs_dlogprob": 0.12600955997334343,
+   "max_abs_dlogprob": 0.5233850479125977,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+700": {
+   "mean_abs_dlogprob": 0.08711269873185365,
+   "max_abs_dlogprob": 1.0057754516601562,
+   "top1": 1,
+   "same_text": 1
+  },
+  "65536+1500": {
+   "mean_abs_dlogprob": 0.18897372128953607,
+   "max_abs_dlogprob": 1.3710813522338867,
+   "top1": 1,
+   "same_text": 0.8333333333333334
+  },
+  "65536+5000": {
+   "mean_abs_dlogprob": 0.23092571455131736,
+   "max_abs_dlogprob": 0.9599018096923828,
+   "top1": 1,
+   "same_text": 1
+  }
+ },
+ "meta": {
+  "timestamp": "2026-12-25T18:37:15+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 278.88,
+    "clocks_sm": 1500,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21928,
+    "temperature_gpu": 73.03,
+    "utilization_gpu": 100
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 277.93,
+    "clocks_sm": 1440,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21928,
+    "temperature_gpu": 66.38,
+    "utilization_gpu": 100
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61396,
+   "available_mib": 36045,
+   "used_mib": 25351
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1798213035,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 262144,
+     "permission": [
+      {
+       "id": "modelperm-b3a6d9fed4bf9407",
+       "object": "model_permission",
+       "created": 1798213035,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "mode": "compare",
+   "ref": "/home/eren/ai/bench-deepswe/queue/run/out/ref.json",
+   "out": "/home/eren/ai/bench-deepswe/queue/run/out/new.json",
+   "prefixes": "0,16384,65536",
+   "new": "24,64,100,128,129,136,192,228,256,300,700,1500,5000",
+   "reps": 6
+  }
+ }
+}

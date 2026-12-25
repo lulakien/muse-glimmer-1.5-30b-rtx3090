@@ -1,0 +1,10 @@
+# fp16 all-reduces up to 128 rows x 6656 take the packed path (patches/hostp7/test_p7.py: 8 rows 22.8 -> 16.4 us,
+# 32 rows 71 -> 51 us, 64 rows 136 -> 95 us; bit-exact). The host cap is raised to the same size. HOSTAR_P7_MAX_BYTES=0 = the raw path.
+# Inside CUDA graphs up to 128 rows (CG_MAX=128): NCCL was the only alternative there, 128 new tokens 78 -> 69 ms.
+# Eager steps keep 100 rows (HOSTAR_EAGER_MAX_BYTES), above that the copy engines are faster.
+HOSTAR_P7_MAX_BYTES=1703936
+VLLM_HOST_ALLREDUCE_MAX_BYTES=1703936
+HOSTAR_EAGER_MAX_BYTES=1331200
+# one region per message size: 66 MB for the prefill graphs (8..128 rows), the rest for decode and drafter sizes
+HOSTAR_P7_ARENA_BYTES=134217728
+HOSTAR_P7_GRID=1073741824:8:256:2

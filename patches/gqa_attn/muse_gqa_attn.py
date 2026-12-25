@@ -275,8 +275,9 @@ def gqa_paged_attention(
         cfg = _CFG[kind_of(window_left, causal)]
     BM, BN, SPLITS, nw, ns = cfg[:5]
     min_tiles = cfg[5] if len(cfg) > 5 else 1
-    # SPLITS is tuned for one request; with B requests keep the CTA count (and the fp32 partials) about constant
-    SPLITS = max(1, SPLITS // triton.next_power_of_2(B))
+    # SPLITS is tuned for one request of <= 16 tokens; with B requests, or a prefill of more tokens (more m-tiles), keep the
+    # CTA count (and the fp32 partials) about constant
+    SPLITS = max(1, SPLITS // max(triton.next_power_of_2(B), triton.next_power_of_2(triton.cdiv(max_query_len * G, 256))))
     m_tiles = triton.cdiv(max_query_len * G, BM)
     window = window_left if window_left >= 0 else -1
     if SPLITS == 1:
@@ -313,8 +314,8 @@ def gqa_paged_attention(
 
 # ----------------------------------------------------------------------------------------------------------------
 # vLLM integration: wraps FlashAttentionImpl.forward (installed by muse_gqa_hook when MUSE_GQA_ATTN=1). Batches whose
-# longest query is <= MUSE_GQA_QMAX tokens (spec-decode verify, DFlash-2 drafter queries, plain decode) run the
-# kernel above; everything else (prefill, mixed batches, pov's per-part prefill attention) runs the stock FA2 path.
+# longest query is <= MUSE_GQA_QMAX tokens (spec-decode verify, DFlash-2 drafter queries, plain decode; with QMAX=128 also
+# prefills in CUDA graphs and pov's parts up to 128 rows) run the kernel above; everything else runs the stock FA2 path.
 # The KV cache write (do_kv_cache_update) and the metadata builder are untouched.
 # ----------------------------------------------------------------------------------------------------------------
 _QMAX = int(os.environ.get("MUSE_GQA_QMAX", "16"))

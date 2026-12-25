@@ -1,0 +1,16 @@
+--- stock/rejection_sampler_utils.py
++++ rejection_sampler_utils.py
+@@ -1045,6 +1045,13 @@
+             vocab_size,
+             USE_FP64=USE_FP64,
+         )
++    # [sampdraft] When q(t) rounds to 1 for the target's only token t, the residual max(p - q, 0) is zero everywhere, all
++    # blocks report -inf and the final argmax returns an arbitrary token (15360 = the first one of block 15). Offer the block's
++    # most likely target token far below any real residual value: it wins only if no block has one.
++    target_max, target_idx = tl.max(target_logits, axis=0, return_indices=True)
++    empty = value == float("-inf")
++    idx = tl.where(empty, target_idx, idx)
++    value = tl.where(empty, (target_max - 1e6).to(value.dtype), value)
+     token_id = block_idx * BLOCK_SIZE + idx
+     tl.store(
+         resampled_local_argmax_ptr

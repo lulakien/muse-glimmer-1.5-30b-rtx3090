@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# long1m profile: 1M context (16-bit (fp16) KV pool ~1.5M tokens at util 0.94): fp16, Meta's INT4 codes (humming W4A16) incl. INT4 lm_head, DFlash-2 k=7, host all-reduce, prefill all-reduce overlap (pov), GQA-packed verify/drafter attention (gqa_attn), drafter trims (draftopt).
-HERE=$(cd "$(dirname "$0")" && pwd)
-export DTYPE=${DTYPE:-float16} SPEC=${SPEC:-dflash2} NSPEC=${NSPEC:-7} MAXLEN=${MAXLEN:-1048576} MAXSEQS=${MAXSEQS:-2}
-export MODEL_DIR=${MODEL_DIR:-$HOME/data/models/muse-glimmer-1.5-30b-w4a16-lmh4-emb4}
+# long1m profile (2 GPUs): general.sh with 1,048,576 tokens of context for 2 sequences. 2,048-token prefill chunks keep
+# the KV pool well above 1M tokens.
+# FlashInfer on the 13 global layers: slower than FlashAttention below ~200K tokens, but 23 instead of 37 ms per step at 1M
 export ATTN=${ATTN:-fi_global}
-export OVERLAYS=${OVERLAYS:-hostar_ce,hostll,lmhead4,embed4,pov,gqa_attn,draftopt}
-exec "$HERE/serve.sh" "$@"
+export MAXLEN=${MAXLEN:-1048576} MAXSEQS=${MAXSEQS:-2} MNBT=${MNBT:-2048}
+exec "$(cd "$(dirname "$0")" && pwd)/general.sh" "$@"

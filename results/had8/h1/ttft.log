@@ -1,0 +1,8 @@
+system prompt 442 tokens; model_limit=262144
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/1: cold ttft=3828ms prefill=4334 tok/s; warm ttft=195ms hits=16384 decode=217.0 tok/s AL=3.7714285714285714
+[64k] target=65536 user~64819 err=0.40%
+[64k] warmup 1/1 done
+[64k] rep 1/1: cold ttft=16863ms prefill=3880 tok/s; warm ttft=232ms hits=65280 decode=288.9 tok/s AL=5.153846153846154
+wrote results/had8/h1/ttft.json

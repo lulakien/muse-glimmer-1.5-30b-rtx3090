@@ -1,0 +1,6 @@
+# adaptk: draft length chosen every step from recent acceptance and a measured step-time table (scheduler hook).
+# Needs draftopt, NSPEC=15 and SPEC_SCHEDULE=[[1,8,15]], see env.
+adaptk.py /usr/local/lib/python3.14/dist-packages/adaptk.py
+adaptk.pth /usr/local/lib/python3.14/dist-packages/adaptk.pth
+steptable.json /adaptk/steptable.json
+steptable_1gpu.json /adaptk/steptable_1gpu.json

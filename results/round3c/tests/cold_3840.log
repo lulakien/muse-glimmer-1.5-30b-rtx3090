@@ -1,0 +1,14 @@
+system prompt 442 tokens; model_limit=262144
+[16k] target=16384 user~15982 err=0.35%
+[16k] warmup 1/1 done
+[16k] rep 1/2: cold ttft=3550ms prefill=4672 tok/s; warm ttft=140ms hits=16384 decode=185.4 tok/s AL=2.5
+[16k] rep 2/2: cold ttft=3543ms prefill=4682 tok/s; warm ttft=139ms hits=16384 decode=186.6 tok/s AL=2.666666666666667
+[64k] target=65536 user~64819 err=0.40%
+[64k] warmup 1/1 done
+[64k] rep 1/2: cold ttft=15752ms prefill=4154 tok/s; warm ttft=232ms hits=65280 decode=354.5 tok/s AL=5.75
+[64k] rep 2/2: cold ttft=16003ms prefill=4088 tok/s; warm ttft=201ms hits=65280 decode=569.8 tok/s AL=5.0
+[131k] target=131072 user~130268 err=0.26%
+[131k] warmup 1/1 done
+[131k] rep 1/2: cold ttft=36752ms prefill=3561 tok/s; warm ttft=184ms hits=130816 decode=378.0 tok/s AL=4.25
+[131k] rep 2/2: cold ttft=37081ms prefill=3529 tok/s; warm ttft=184ms hits=130816 decode=385.2 tok/s AL=4.25
+wrote /home/eren/ai/bench-deepswe/queue/run/out/cold_3840.json

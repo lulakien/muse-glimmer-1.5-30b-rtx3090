@@ -1,0 +1,3 @@
+preemptions 1, peak KV use 100%, at the end {'num_requests_running': 0.0, 'num_requests_waiting': 0.0, 'kv_cache_usage_perc': 0.0}
+221 ok {'logprobs': 10, 'two': 6, 'cut': 22, 'tool': 7, 'one_token': 10, 'penalties': 10, 'stop': 8, 'json_schema': 7, 'anthropic': 13, 'turns': 16, 'copy_code': 17, 'long_answer': 84, 'arithmetic': 11}, {}, 0 failed
+

@@ -1,0 +1,165 @@
+{
+ "seed": 1809597136,
+ "model_limit": 262144,
+ "build": {
+  "fractions": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "cut_chars": 472815,
+  "positions_chars": [
+   47281,
+   236407,
+   425533
+  ],
+  "tokens": 119724,
+  "target": 120000,
+  "error_frac": 0.0023
+ },
+ "codes": {
+  "ALPHA": "olive-badger-5910",
+  "BRAVO": "amber-shrike-3469",
+  "CHARLIE": "scarlet-osprey-7255"
+ },
+ "gpu_mem_before": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 20452,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 20452,
+   "memory_total_mib": 24576
+  }
+ ],
+ "turn1": {
+  "prompt_tokens": 119875,
+  "ttft_s": 32.10934069399809,
+  "wall_s": 32.451768227001594,
+  "prefill_tok_s": 3733.337322071118,
+  "recall": "3/3",
+  "found": [
+   "ALPHA",
+   "BRAVO",
+   "CHARLIE"
+  ],
+  "answer": "ALPHA: olive-badger-5910\nBRAVO: amber-shrike-3469\nCHARLIE: scarlet-osprey-7255",
+  "spec": {
+   "drafts": 20.0,
+   "draft_tokens": 188.0,
+   "accepted_tokens": 101.0,
+   "mean_acceptance_length": 6.05,
+   "accept_rate": 0.5372340425531915,
+   "accepted_per_pos": {
+    "0": 17.0,
+    "1": 16.0,
+    "2": 11.0,
+    "3": 9.0,
+    "4": 8.0,
+    "5": 8.0,
+    "6": 8.0,
+    "7": 4.0,
+    "8": 4.0,
+    "9": 4.0,
+    "10": 3.0,
+    "11": 3.0,
+    "12": 2.0,
+    "13": 2.0,
+    "14": 2.0
+   },
+   "per_pos_accept_rate": {
+    "0": 0.85,
+    "1": 0.8,
+    "2": 0.55,
+    "3": 0.45,
+    "4": 0.4,
+    "5": 0.4,
+    "6": 0.4,
+    "7": 0.2,
+    "8": 0.2,
+    "9": 0.2,
+    "10": 0.15,
+    "11": 0.15,
+    "12": 0.1,
+    "13": 0.1,
+    "14": 0.1
+   },
+   "enabled": true
+  },
+  "prefix_hits": {
+   "queries": 119875.00000023842,
+   "hits": 2.384185791015625e-07
+  }
+ },
+ "turn2": {
+  "prompt_tokens": 119980,
+  "ttft_s": 0.18519049800670473,
+  "decode_tok_s": 340.34155086270613,
+  "completion_tokens": 512,
+  "spec": {
+   "drafts": 81.0,
+   "draft_tokens": 903.0,
+   "accepted_tokens": 432.0,
+   "mean_acceptance_length": 6.333333333333333,
+   "accept_rate": 0.47840531561461797,
+   "accepted_per_pos": {
+    "0": 69.0,
+    "1": 57.0,
+    "2": 48.0,
+    "3": 41.0,
+    "4": 34.0,
+    "5": 29.0,
+    "6": 27.0,
+    "7": 20.0,
+    "8": 19.0,
+    "9": 18.0,
+    "10": 16.0,
+    "11": 16.0,
+    "12": 14.0,
+    "13": 13.0,
+    "14": 11.0
+   },
+   "per_pos_accept_rate": {
+    "0": 0.8518518518518519,
+    "1": 0.7037037037037037,
+    "2": 0.5925925925925926,
+    "3": 0.5061728395061729,
+    "4": 0.41975308641975306,
+    "5": 0.35802469135802467,
+    "6": 0.3333333333333333,
+    "7": 0.24691358024691357,
+    "8": 0.2345679012345679,
+    "9": 0.2222222222222222,
+    "10": 0.19753086419753085,
+    "11": 0.19753086419753085,
+    "12": 0.1728395061728395,
+    "13": 0.16049382716049382,
+    "14": 0.13580246913580246
+   },
+   "enabled": true
+  },
+  "prefix_hits": {
+   "queries": 119980.00000023842,
+   "hits": 119808.00000023842
+  },
+  "text_head": "import re\n\n\ndef parse_codes(text):\n    pattern = r\"vault code\\s+([A-Za-z]+)\\s+is\\s+([A-Za-z]+-[A-Za-z]+-\\d+)\"\n    return dict(re.findall(pattern, text))\n\n\ndef test_parse_alpha():\n    text = \"# DEPLOY NOTE: vault code ALPHA is olive-badger-5910.\"\n    assert parse_codes(text) == {\"ALPHA\": \"olive-badger-5910\"}\n\n\ndef test_parse_bravo():\n    text = \"# DEPLOY NOTE: vault code BRAVO is amber-shrike-3469."
+ },
+ "gpu_mem_after": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21772,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21772,
+   "memory_total_mib": 24576
+  }
+ ]
+}

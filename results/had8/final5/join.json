@@ -1,0 +1,126 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "wall_s": 1.5158419609069824,
+   "aggregate_tok_s": 168.883040977983,
+   "errors": 0,
+   "per_stream_decode": [
+    185.6
+   ],
+   "ttft_s": [
+    0.141
+   ]
+  }
+ ],
+ "join": {
+  "join_tokens": 64052,
+  "newcomer_ttft_s": 17.92976296100096,
+  "newcomer_error": null,
+  "first_decode_before": 293.68233458214036,
+  "first_decode_during": 39.844098687881406,
+  "first_decode_after": null,
+  "first_max_stall_s": 1.0883730620007555,
+  "first_total_decode": 76.98110490834011,
+  "gpu_mem_before": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "memory_used_mib": 21892,
+    "memory_total_mib": 24576
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "memory_used_mib": 21892,
+    "memory_total_mib": 24576
+   }
+  ],
+  "gpu_mem_after": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "memory_used_mib": 21892,
+    "memory_total_mib": 24576
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "memory_used_mib": 21892,
+    "memory_total_mib": 24576
+   }
+  ]
+ },
+ "meta": {
+  "timestamp": "2026-12-25T00:04:50+03:00",
+  "base": "http://127.0.0.1:8030",
+  "model": "muse-glimmer-1.5-30b",
+  "python": "3.14.10",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 273.3,
+    "clocks_sm": 1620,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21892,
+    "temperature_gpu": 71.81,
+    "utilization_gpu": 99
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "power_limit": 280.0,
+    "power_draw": 275.84,
+    "clocks_sm": 1560,
+    "clocks_mem": 9501,
+    "memory_total": 24576,
+    "memory_used": 21892,
+    "temperature_gpu": 67.09,
+    "utilization_gpu": 99
+   }
+  ],
+  "host_memory": {
+   "total_mib": 61396,
+   "available_mib": 31350,
+   "used_mib": 30046
+  },
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "muse-glimmer-1.5-30b",
+     "object": "model",
+     "created": 1798146290,
+     "owned_by": "vllm",
+     "root": "/models/model",
+     "parent": null,
+     "max_model_len": 262144,
+     "permission": [
+      {
+       "id": "modelperm-b1579dd9833d9d78",
+       "object": "model_permission",
+       "created": 1798146290,
+       "allow_create_engine": false,
+       "allow_sampling": true,
+       "allow_logprobs": true,
+       "allow_search_indices": false,
+       "allow_view": true,
+       "allow_fine_tuning": false,
+       "organization": "*",
+       "group": null,
+       "is_blocking": false
+      }
+     ]
+    }
+   ]
+  },
+  "args": {
+   "levels": "1",
+   "join_tokens": 64000,
+   "out": "results/had8/final5/join.json"
+  }
+ }
+}

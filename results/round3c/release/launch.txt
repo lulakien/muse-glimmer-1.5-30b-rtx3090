@@ -1,0 +1,2 @@
+a77d0aab81a82231aae3403e8c59ccb417ce6c3eea229ca18a81b1eae6025a5f
+started muse-glimmer on 127.0.0.1:8030 (SPEC=dflash2 KV=auto OVERLAYS='hostar_ce hostll hostp7 lmhead4 embed4 mgfuse pov gqa_attn draftopt had8 tiles adaptk segtok prefillsched keepans sampdraft keepmsg'); docker logs -f muse-glimmer

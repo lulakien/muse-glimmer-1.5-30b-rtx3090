@@ -1,0 +1,165 @@
+{
+ "seed": 32459100,
+ "model_limit": 262144,
+ "build": {
+  "fractions": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "cut_chars": 475813,
+  "positions_chars": [
+   47581,
+   237906,
+   428231
+  ],
+  "tokens": 119978,
+  "target": 120000,
+  "error_frac": 0.00018333333333333334
+ },
+ "codes": {
+  "ALPHA": "silver-otter-1201",
+  "BRAVO": "copper-heron-5498",
+  "CHARLIE": "copper-gecko-5474"
+ },
+ "gpu_mem_before": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 20500,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 20500,
+   "memory_total_mib": 24576
+  }
+ ],
+ "turn1": {
+  "prompt_tokens": 120129,
+  "ttft_s": 33.35268802000064,
+  "wall_s": 33.609260772995185,
+  "prefill_tok_s": 3601.778661077096,
+  "recall": "3/3",
+  "found": [
+   "ALPHA",
+   "BRAVO",
+   "CHARLIE"
+  ],
+  "answer": "ALPHA: silver-otter-1201\nBRAVO: copper-heron-5498\nCHARLIE: copper-gecko-5474",
+  "spec": {
+   "drafts": 15.0,
+   "draft_tokens": 137.0,
+   "accepted_tokens": 77.0,
+   "mean_acceptance_length": 6.133333333333334,
+   "accept_rate": 0.5620437956204379,
+   "accepted_per_pos": {
+    "0": 14.0,
+    "1": 13.0,
+    "2": 11.0,
+    "3": 8.0,
+    "4": 6.0,
+    "5": 5.0,
+    "6": 4.0,
+    "7": 2.0,
+    "8": 2.0,
+    "9": 2.0,
+    "10": 2.0,
+    "11": 2.0,
+    "12": 2.0,
+    "13": 2.0,
+    "14": 2.0
+   },
+   "per_pos_accept_rate": {
+    "0": 0.9333333333333333,
+    "1": 0.8666666666666667,
+    "2": 0.7333333333333333,
+    "3": 0.5333333333333333,
+    "4": 0.4,
+    "5": 0.3333333333333333,
+    "6": 0.26666666666666666,
+    "7": 0.13333333333333333,
+    "8": 0.13333333333333333,
+    "9": 0.13333333333333333,
+    "10": 0.13333333333333333,
+    "11": 0.13333333333333333,
+    "12": 0.13333333333333333,
+    "13": 0.13333333333333333,
+    "14": 0.13333333333333333
+   },
+   "enabled": true
+  },
+  "prefix_hits": {
+   "queries": 120129.00000023842,
+   "hits": -2.384185791015625e-07
+  }
+ },
+ "turn2": {
+  "prompt_tokens": 120231,
+  "ttft_s": 0.2021858870066353,
+  "decode_tok_s": 372.67637193746765,
+  "completion_tokens": 512,
+  "spec": {
+   "drafts": 70.0,
+   "draft_tokens": 858.0,
+   "accepted_tokens": 447.0,
+   "mean_acceptance_length": 7.385714285714286,
+   "accept_rate": 0.5209790209790209,
+   "accepted_per_pos": {
+    "0": 63.0,
+    "1": 56.0,
+    "2": 46.0,
+    "3": 39.0,
+    "4": 33.0,
+    "5": 31.0,
+    "6": 30.0,
+    "7": 22.0,
+    "8": 21.0,
+    "9": 21.0,
+    "10": 19.0,
+    "11": 17.0,
+    "12": 17.0,
+    "13": 16.0,
+    "14": 16.0
+   },
+   "per_pos_accept_rate": {
+    "0": 0.9,
+    "1": 0.8,
+    "2": 0.6571428571428571,
+    "3": 0.5571428571428572,
+    "4": 0.4714285714285714,
+    "5": 0.44285714285714284,
+    "6": 0.42857142857142855,
+    "7": 0.3142857142857143,
+    "8": 0.3,
+    "9": 0.3,
+    "10": 0.2714285714285714,
+    "11": 0.24285714285714285,
+    "12": 0.24285714285714285,
+    "13": 0.22857142857142856,
+    "14": 0.22857142857142856
+   },
+   "enabled": true
+  },
+  "prefix_hits": {
+   "queries": 120231.00000023842,
+   "hits": 120063.99999976158
+  },
+  "text_head": "```python\nimport re\n\n\ndef parse_codes(text):\n    \"\"\"Extract every 'vault code NAME is CODE' note from text.\n\n    Returns a dict mapping NAME -> CODE.\n    \"\"\"\n    pattern = re.compile(r\"vault code\\s+([A-Za-z]+)\\s+is\\s+([A-Za-z0-9-]+)\")\n    return dict(pattern.findall(text))\n\n\ndef test_alpha():\n    text = \"DEPLOY NOTE: vault code ALPHA is silver-otter-1201.\"\n    assert parse_codes(text) == {\"ALPHA\":"
+ },
+ "gpu_mem_after": [
+  {
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21762,
+   "memory_total_mib": 24576
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3090",
+   "memory_used_mib": 21762,
+   "memory_total_mib": 24576
+  }
+ ]
+}

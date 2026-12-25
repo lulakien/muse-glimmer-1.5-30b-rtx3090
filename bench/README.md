@@ -23,7 +23,12 @@ No pip deps; every number is client-side against `/v1/*`, `/tokenize`, `/metrics
 | `long_probe.py` | one cold ~N-token needle prompt (e.g. 1M) + a warm coding follow-up: TTFT, recall, decode tok/s and acceptance at that depth |
 | `kl_ref.py` | teacher-forced KL vs Meta's BF16 model over `data/quality/corpus.jsonl` (`record` the reference, `compare` a server, `report` with bootstrap CIs; `notes/quality.md`) |
 | `spec_al_bench.py` | speculative acceptance per dataset (MT-Bench, HumanEval, GSM8K, MBPP in `data/`) |
-| `run_suite.sh` | telemetry + all of the above + `summary.md` into `results/LABEL/` |
+| `multi_agent.py` | several agents at once: a cold 64K start each, then turns with 8K-token tool results; TTFT, decode per agent, needles |
+| `turn_ttft.py` | time to first token of a follow-up turn: 16K cached prefix + 256 ... 8,000 new tokens |
+| `turn_ref.py` | next-token distributions of follow-up turns (cached prefix + N new tokens): `record` / `compare` two builds, with a noise floor |
+| `turn_cache.py` | what the prefix cache keeps between agent turns: exact-token turns, a real tool-calling loop, one idle agent beside four active ones |
+| `agent_replay.py` | recorded tool-calling transcripts replayed with thinking and Meta's sampling; tok/s and tokens per step for reasoning and tool calls (needs the local corpus, not in git) |
+| `run_suite.sh` | telemetry, decode_ab, agent_stream, toolcall_parity, needle, greedy_ref, nll and `summary.md` into `results/LABEL/` |
 
 ```bash
 python3 bench/agent_stream.py --contexts short,16k,64k,131k --out results/run/agent_stream.json

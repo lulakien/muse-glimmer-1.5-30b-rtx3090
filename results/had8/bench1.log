@@ -1,0 +1,32 @@
+|shape|M|fp16 us|had8 us|quant|gemm|TOPS|expand us (once per layer)|
+|---|---|---|---|---|---|---|---|
+|2304x6656|640|188|166|21|146|135|41|
+|2304x6656|768|229|181|24|156|151|41|
+|2304x6656|2048|595|408|55|353|178|41|
+|2048x6656|640|130|95|20|75|233|38|
+|2048x6656|768|220|190|26|164|127|38|
+|2048x6656|2048|528|408|56|352|159|38|
+|6656x2048|640|152|127|7|119|146|45|
+|6656x2048|768|205|146|9|137|153|45|
+|6656x2048|2048|554|400|20|379|147|45|
+|19968x6656|640|1571|949|23|926|184|324|
+|19968x6656|768|1923|1146|26|1120|182|324|
+|19968x6656|2048|5261|3142|56|3086|176|324|
+|6656x9984|640|777|535|34|501|170|183|
+|6656x9984|768|980|565|39|527|194|183|
+|6656x9984|2048|2547|1540|86|1454|187|183|
+2304x6656 outliers: had8 1.09e-02  fp16 3.97e-04  int8 act only (Meta spec) 5.06e-02
+2304x6656 gauss: had8 1.27e-02  fp16 3.83e-04  int8 act only (Meta spec) 8.84e-03
+2304x6656 int8 codes off by one vs reference: w 1.5e-04 (max 1), x 5.1e-07 (max 1)
+2048x6656 outliers: had8 1.09e-02  fp16 3.99e-04  int8 act only (Meta spec) 5.06e-02
+2048x6656 gauss: had8 1.27e-02  fp16 3.83e-04  int8 act only (Meta spec) 8.90e-03
+2048x6656 int8 codes off by one vs reference: w 1.5e-04 (max 1), x 5.1e-07 (max 1)
+6656x2048 outliers: had8 8.24e-03  fp16 3.85e-04  int8 act only (Meta spec) 3.54e-02
+6656x2048 gauss: had8 1.17e-02  fp16 3.78e-04  int8 act only (Meta spec) 8.21e-03
+6656x2048 int8 codes off by one vs reference: w 3.6e-04 (max 1), x 4.8e-07 (max 1)
+19968x6656 outliers: had8 1.09e-02  fp16 3.23e-04  int8 act only (Meta spec) 5.06e-02
+19968x6656 gauss: had8 1.28e-02  fp16 3.04e-04  int8 act only (Meta spec) 8.99e-03
+19968x6656 int8 codes off by one vs reference: w 1.5e-04 (max 1), x 5.1e-07 (max 1)
+6656x9984 outliers: had8 1.21e-02  fp16 3.92e-04  int8 act only (Meta spec) 5.82e-02
+6656x9984 gauss: had8 1.31e-02  fp16 4.01e-04  int8 act only (Meta spec) 9.20e-03
+6656x9984 int8 codes off by one vs reference: w 1.2e-04 (max 1), x 1.2e-06 (max 1)

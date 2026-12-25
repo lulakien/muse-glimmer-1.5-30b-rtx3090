@@ -32,6 +32,7 @@ adapter/projection stack.
 """
 
 import math
+import os
 from collections.abc import Iterable, Mapping, Sequence
 from itertools import islice
 from typing import Annotated, Literal
@@ -105,6 +106,15 @@ from .utils import (
 from .vision import get_fp8_padded_hidden_size, is_vit_use_data_parallel
 
 logger = init_logger(__name__)
+
+# [embexp] MUSE_EMBED_FULL=1: every TP rank holds the whole token embedding table, so the lookup needs no all-reduce
+# (the drafter shares this module). lm_head stays sharded.
+_EMBED_FULL = os.environ.get("MUSE_EMBED_FULL", "0") == "1"
+# Part of the torch.compile cache key (as in patches/mgfuse): otherwise flipping the switch would load the graph
+# compiled for the other setting, with or without the all-reduce.
+from vllm import envs as _vllm_envs  # noqa: E402
+
+_vllm_envs.environment_variables.setdefault("MUSE_EMBED_FULL", lambda: os.environ.get("MUSE_EMBED_FULL", "0"))
 
 
 def _text_config(config):
@@ -1066,6 +1076,7 @@ class MuseGlimmerModel(nn.Module, EagleModelMixin):
             config.hidden_size,
             quant_config=quant_config,
             prefix=f"{prefix}.embed_tokens",
+            disable_tp=_EMBED_FULL,
         )
         # MuseGlimmer normalizes token embeddings with a weightless RMSNorm instead of
         # Gemma's sqrt(hidden_size) multiplier.
