@@ -84,8 +84,8 @@ Meta's drafter at the 15 draft tokens Meta suggests ([REPORT.md section 3](REPOR
   presence penalty of 1.5. Speeds with speculative decoding depend heavily on the prompt, so compare them with other recipes
   only on the same prompt and settings.
 - On LocalMaxxing's two standard prompts (thinking on, temperature 1, 1,024 tokens, median of 7): 308 / 243 tok/s on two cards and
-  205 / 167 on one (reasoning / code). Others list more there on two 3090s with NVLink, 310-350 W and a core overclock: up to
-  398 / 282.
+  205 / 167 on one (reasoning / code). Others are faster there, at 350 W with core and memory overclocks (as listed on
+  2026-12-25): vLLM on two cards with NVLink 438 / 283; QEngine, another engine, 563 / 448 on two and 363 / 282 on one.
 
 **Several agents at once** (`bench/multi_agent.py`, 2 GPUs): five agents start 3 s apart, each with a cold 64K repository
 prompt, then 4 turns that each add an 8K-token tool result and get a 256-token answer.
