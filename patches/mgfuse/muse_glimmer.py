@@ -31,6 +31,7 @@ block attention, 2-D RoPE, pixel-shuffle downsampling, and the two-layer
 adapter/projection stack.
 """
 
+import contextlib
 import math
 import os
 from collections.abc import Iterable, Mapping, Sequence
@@ -145,6 +146,52 @@ def _muse_glimmer_has_vision(config) -> bool:
 
 IMAGE_TOKEN = "<|patch|>"
 VIDEO_TOKEN = "<|video|>"
+
+
+# [vision] The image encoder was trained and released in bf16. With DTYPE=float16 (the text part of this recipe) it would run
+# in fp16, whose largest number is 65,504. MUSE_VISION_BF16=0 = the dtype of the text part, to compare.
+_VISION_BF16 = os.environ.get("MUSE_VISION_BF16", "1") == "1"
+# MUSE_VISION_DEBUG=1: per image, the largest output of every encoder module (slow, for tests only)
+_VISION_DEBUG = os.environ.get("MUSE_VISION_DEBUG", "0") == "1"
+
+
+@contextlib.contextmanager
+def _vision_dtype():
+    """Modules created inside get bf16 parameters."""
+    old = torch.get_default_dtype()
+    if _VISION_BF16:
+        torch.set_default_dtype(torch.bfloat16)
+    try:
+        yield
+    finally:
+        torch.set_default_dtype(old)
+
+
+class _VisionPeaks:
+    """Largest absolute output of every leaf or linear module since the last report, in call order."""
+
+    def __init__(self, **roots: nn.Module) -> None:
+        self.seen: list[tuple[str, torch.Tensor]] = []
+        for root, module in roots.items():
+            for name, m in module.named_modules():
+                if type(m).__name__.endswith(("Linear", "LayerNorm", "MMEncoderAttention")):
+                    m.register_forward_hook(self._hook(f"{root}.{name}".rstrip(".")))
+
+    def _hook(self, name: str):
+        def hook(module, args, out):
+            out = out[0] if isinstance(out, tuple) else out
+            self.seen.append((name, out.detach().abs().amax().float()))
+
+        return hook
+
+    def report(self) -> str:
+        peaks = torch.stack([v for _, v in self.seen]).tolist() if self.seen else []
+        rows = [(v, n) for v, (n, _) in zip(peaks, self.seen)]
+        self.seen.clear()
+        bad = next((n for v, n in rows if not math.isfinite(v)), None)
+        top = sorted((r for r in rows if math.isfinite(r[0])), reverse=True)[:4]
+        return (f"first module with inf or NaN: {bad}; above 65504 (fp16 limit): {sum(v > 65504 for v, _ in rows)} of "
+                f"{len(rows)}; largest: " + ", ".join(f"{n} {v:.0f}" for v, n in top))
 
 
 class MuseGlimmerImagePixelInputs(TensorSchema):
@@ -520,6 +567,11 @@ class MuseGlimmerVisionEncoder(nn.Module):
         self.merge_size = config.merge_size
         self.pos_emb_height = config.pos_emb_height
         self.pos_emb_width = config.pos_emb_width
+        # [vision] 1.5 samples the position grid with indexing="ij", 1.0 with "xy" (vLLM PR 75696; the flag is in the
+        # checkpoint's vision_config). MUSE_VISION_IJ=0 forces the 1.0 grid, to compare (tests/vision_check.py).
+        self.use_ij_pos_encoding = bool(getattr(config, "use_ij_pos_encoding", False)) and (
+            os.environ.get("MUSE_VISION_IJ", "1") == "1")
+        print(f"[vision] position grid: {'ij (1.5)' if self.use_ij_pos_encoding else 'xy (1.0)'}, {torch.get_default_dtype()}", flush=True)
         self.head_dim = hidden_size // config.num_attention_heads
         self.layer_types = list(config.layer_types)
         if len(self.layer_types) != config.num_hidden_layers:
@@ -583,7 +635,8 @@ class MuseGlimmerVisionEncoder(nn.Module):
     ) -> tuple[np.ndarray, np.ndarray]:
         # Matches the trainer reference, which samples the position grid with
         # `meshgrid(pos_h, pos_w, indexing="xy")`: height and width swap roles.
-        grid_height, grid_width = grid_width, grid_height
+        if not self.use_ij_pos_encoding:  # [vision]
+            grid_height, grid_width = grid_width, grid_height
         h_grid = (np.arange(grid_height, dtype=np.float32) + np.float32(0.5)) * (
             np.float32(self.pos_emb_height / grid_height)
         ) - np.float32(0.5)
@@ -1386,7 +1439,7 @@ class MuseGlimmerForCausalLM(
         self.vision_adapter: MuseGlimmerVisionAdapter | None
         self.perception_emb_norm: RMSNorm | None
         if self.has_vision:
-            with self._mark_tower_model(vllm_config, {"image", "video"}):
+            with _vision_dtype(), self._mark_tower_model(vllm_config, {"image", "video"}):
                 self.vision_encoder = MuseGlimmerVisionEncoder(
                     config,
                     prefix=maybe_prefix(prefix, "vision_encoder"),
@@ -1402,6 +1455,16 @@ class MuseGlimmerForCausalLM(
                     eps=text_config.rms_norm_eps,
                     has_weight=False,
                 )
+            self._vision_out_dtype = torch.get_default_dtype()
+            self._vision_peaks = (
+                _VisionPeaks(
+                    encoder=self.vision_encoder,
+                    adapter=self.vision_adapter,
+                    projection=self.vision_projection,
+                )
+                if _VISION_DEBUG
+                else None
+            )
         else:
             self.vision_encoder = None
             self.vision_adapter = None
@@ -1469,7 +1532,11 @@ class MuseGlimmerForCausalLM(
         features = self.vision_encoder(pixel_values, grid_thw)
         features = self.vision_adapter(features)
         features = self.vision_projection(features)
-        features = self.perception_emb_norm(features)
+        features = self.perception_emb_norm(features).to(self._vision_out_dtype)
+        if self._vision_peaks is not None:
+            print(f"[vision] {tuple(features.shape)} {self._vision_peaks.report()}", flush=True)
+        if not torch.isfinite(features).all():
+            print("[vision] ERROR: inf or NaN in the image embeddings, the answer will be garbage", flush=True)
         merge_length = self.vision_encoder.merge_size**2
         return features.split((grid_thw.prod(-1) // merge_length).tolist())
 

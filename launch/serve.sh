@@ -21,7 +21,8 @@
 #   RETAIN [0]            256 = keep sliding-window prefix-cache blocks everywhere, not only at prompt ends: up to 4x the
 #                         cache space per idle token. Overlay keepans reuses the previous answer without that cost
 #   MAXLEN [262144]  UTIL [0.94]  MAXSEQS [8]  MNBT []  CG_MAX []  BLOCK_SIZE []
-#   TEXT_ONLY [1]    1 = --language-model-only
+#   TEXT_ONLY [1]    1 = --language-model-only; 0 = images too, at most IMAGES [4] per request. The image encoder takes GPU
+#                    memory from the KV pool. Check it with tests/vision_check.py
 #   OVERLAYS []      opt-in patch names under patches/ (patches/<name>/mounts.txt: "<file> <abs path in image>")
 #   EXTRA_ENV []     extra "-e K=V" docker args (comma/space separated)   VLLM_EXTRA [] extra vLLM flags (comma sep)
 #   RUST_FE [0]      the Rust frontend lacks the muse_glimmer tool/reasoning profile; keep 0
@@ -42,7 +43,7 @@ ARGS=(--served-model-name muse-glimmer-1.5-30b --trust-remote-code
       --max-model-len "${MAXLEN:-262144}" --gpu-memory-utilization "${UTIL:-0.94}" --max-num-seqs "${MAXSEQS:-8}"
       --enable-prefix-caching --enable-prompt-tokens-details
       --enable-auto-tool-choice --tool-call-parser muse_glimmer --reasoning-parser muse_glimmer)
-[ "${TEXT_ONLY:-1}" = 1 ] && ARGS+=(--language-model-only) || ARGS+=(--limit-mm-per-prompt '{"image":4,"video":0}')
+[ "${TEXT_ONLY:-1}" = 1 ] && ARGS+=(--language-model-only) || ARGS+=(--limit-mm-per-prompt "{\"image\":${IMAGES:-4},\"video\":0}")
 case "${KV:-auto}" in auto) ;; fp8) ARGS+=(--kv-cache-dtype fp8) ;; *) echo "KV=auto|fp8"; exit 1 ;; esac
 ARGS+=(--prefill-schedule-interval "${PREFILL_INTERVAL:-1}" --prefix-cache-retention-interval "${RETAIN:-0}"
        --cache-aware-admission-window "${ADMIT_WINDOW:-0}" --cache-aware-admission-threshold 0)

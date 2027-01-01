@@ -1,6 +1,8 @@
-34a35
+33a34
+> import contextlib
+34a36
 > import os
-108a110,133
+108a111,134
 > # [mgfuse] exact decode-path fusions (patches/mgfuse, notes/fusions.md). Each is off unless its switch is 1.
 > #   MUSE_FUSE_NORM=1   sandwich norms -> 2 custom ops per layer reproducing the Inductor kernels bit for bit
 > _MGFUSE_NORM = os.environ.get("MUSE_FUSE_NORM", "0") == "1"
@@ -25,7 +27,65 @@
 > for _k in ("MUSE_FUSE_NORM", "MUSE_FUSE_QKVG", "MUSE_FUSE_QKVG_DP_MAX", "MUSE_EMBED_FULL"):
 >     _vllm_envs.environment_variables.setdefault(_k, lambda _k=_k: os.environ.get(_k, "0"))
 > 
-915,923c940,971
+124a151,196
+> # [vision] The image encoder was trained and released in bf16. With DTYPE=float16 (the text part of this recipe) it would run
+> # in fp16, whose largest number is 65,504. MUSE_VISION_BF16=0 = the dtype of the text part, to compare.
+> _VISION_BF16 = os.environ.get("MUSE_VISION_BF16", "1") == "1"
+> # MUSE_VISION_DEBUG=1: per image, the largest output of every encoder module (slow, for tests only)
+> _VISION_DEBUG = os.environ.get("MUSE_VISION_DEBUG", "0") == "1"
+> 
+> 
+> @contextlib.contextmanager
+> def _vision_dtype():
+>     """Modules created inside get bf16 parameters."""
+>     old = torch.get_default_dtype()
+>     if _VISION_BF16:
+>         torch.set_default_dtype(torch.bfloat16)
+>     try:
+>         yield
+>     finally:
+>         torch.set_default_dtype(old)
+> 
+> 
+> class _VisionPeaks:
+>     """Largest absolute output of every leaf or linear module since the last report, in call order."""
+> 
+>     def __init__(self, **roots: nn.Module) -> None:
+>         self.seen: list[tuple[str, torch.Tensor]] = []
+>         for root, module in roots.items():
+>             for name, m in module.named_modules():
+>                 if type(m).__name__.endswith(("Linear", "LayerNorm", "MMEncoderAttention")):
+>                     m.register_forward_hook(self._hook(f"{root}.{name}".rstrip(".")))
+> 
+>     def _hook(self, name: str):
+>         def hook(module, args, out):
+>             out = out[0] if isinstance(out, tuple) else out
+>             self.seen.append((name, out.detach().abs().amax().float()))
+> 
+>         return hook
+> 
+>     def report(self) -> str:
+>         peaks = torch.stack([v for _, v in self.seen]).tolist() if self.seen else []
+>         rows = [(v, n) for v, (n, _) in zip(peaks, self.seen)]
+>         self.seen.clear()
+>         bad = next((n for v, n in rows if not math.isfinite(v)), None)
+>         top = sorted((r for r in rows if math.isfinite(r[0])), reverse=True)[:4]
+>         return (f"first module with inf or NaN: {bad}; above 65504 (fp16 limit): {sum(v > 65504 for v, _ in rows)} of "
+>                 f"{len(rows)}; largest: " + ", ".join(f"{n} {v:.0f}" for v, n in top))
+> 
+> 
+497a570,574
+>         # [vision] 1.5 samples the position grid with indexing="ij", 1.0 with "xy" (vLLM PR 75696; the flag is in the
+>         # checkpoint's vision_config). MUSE_VISION_IJ=0 forces the 1.0 grid, to compare (tests/vision_check.py).
+>         self.use_ij_pos_encoding = bool(getattr(config, "use_ij_pos_encoding", False)) and (
+>             os.environ.get("MUSE_VISION_IJ", "1") == "1")
+>         print(f"[vision] position grid: {'ij (1.5)' if self.use_ij_pos_encoding else 'xy (1.0)'}, {torch.get_default_dtype()}", flush=True)
+561c638,639
+<         grid_height, grid_width = grid_width, grid_height
+---
+>         if not self.use_ij_pos_encoding:  # [vision]
+>             grid_height, grid_width = grid_width, grid_height
+915,923c993,1024
 <         self.qkv_proj = QKVParallelLinear(
 <             self.hidden_size,
 <             self.head_dim,
@@ -68,7 +128,7 @@
 >                 quant_config=quant_config,
 >                 prefix=f"{prefix}.qkv_proj",
 >             )
-932,939c980,988
+932,939c1033,1041
 <         self.output_gate_proj = ColumnParallelLinear(
 <             self.hidden_size,
 <             self.total_num_heads * self.head_dim,
@@ -87,7 +147,7 @@
 >                 quant_config=quant_config,
 >                 prefix=f"{prefix}.output_gate_proj",
 >             )
-967a1017,1026
+967a1070,1079
 >     def project(self, hidden_states: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
 >         """(qkv, gate) projections of the (normed) layer input. [mgfuse] With MUSE_FUSE_QKVG they come out of one
 >         GEMM as column views of its [M, q+2kv+q] output (qkv row stride != its width; gate likewise)."""
@@ -98,19 +158,19 @@
 >             return out[..., : self.qkv_size], out[..., self.qkv_size :]
 >         return self.qkv_proj(hidden_states)[0], self.output_gate_proj(hidden_states)[0]
 > 
-973c1032,1035
+973c1085,1088
 <         qkv, _ = self.qkv_proj(hidden_states)
 ---
 >         if self.qkvg_mode:
 >             qkv, gate = self.project(hidden_states)
 >         else:
 >             qkv, _ = self.qkv_proj(hidden_states)
-990c1052,1053
+990c1105,1106
 <         gate, _ = self.output_gate_proj(hidden_states)
 ---
 >         if not self.qkvg_mode:
 >             gate, _ = self.output_gate_proj(hidden_states)
-1051a1115,1146
+1051a1168,1199
 >     def forward_mgfuse_norm(
 >         self,
 >         positions: torch.Tensor,
@@ -143,13 +203,13 @@
 >             final,
 >         )
 > 
-1062a1158
+1062a1211
 >         # [embed4] pass the quant config so a checkpoint with embed_quantized=true keeps Meta's INT4 embedding
-1065a1162,1164
+1065a1215,1217
 >             quant_config=quant_config,
 >             prefix=f"{prefix}.embed_tokens",
 >             disable_tp=_EMBED_FULL,
-1110a1210,1235
+1110a1263,1288
 >         if (
 >             _MGFUSE_NORM
 >             and get_pp_group().is_first_rank
@@ -176,7 +236,7 @@
 >             if len(aux_hidden_states) > 0:
 >                 return h, aux_hidden_states
 >             return h
-1205a1331,1342
+1205a1384,1395
 >             # [mgfuse] MUSE_FUSE_QKVG: the text decoder's q/k/v and attention gate load into one qkvg_proj
 >             # (rules apply in order and every matching rule fires; the vision tower keeps .q_proj -> .qkv_proj)
 >             **(
@@ -189,9 +249,32 @@
 >                 if _MGFUSE_QKVG
 >                 else {}
 >             ),
-1216a1354,1358
+1216a1407,1411
 >         **(
 >             {"qkvg_proj": ["q_proj", "k_proj", "v_proj", "output_gate_proj"]}
 >             if _MGFUSE_QKVG
 >             else {}
 >         ),
+1247c1442
+<             with self._mark_tower_model(vllm_config, {"image", "video"}):
+---
+>             with _vision_dtype(), self._mark_tower_model(vllm_config, {"image", "video"}):
+1262a1458,1467
+>             self._vision_out_dtype = torch.get_default_dtype()
+>             self._vision_peaks = (
+>                 _VisionPeaks(
+>                     encoder=self.vision_encoder,
+>                     adapter=self.vision_adapter,
+>                     projection=self.vision_projection,
+>                 )
+>                 if _VISION_DEBUG
+>                 else None
+>             )
+1330c1535,1539
+<         features = self.perception_emb_norm(features)
+---
+>         features = self.perception_emb_norm(features).to(self._vision_out_dtype)
+>         if self._vision_peaks is not None:
+>             print(f"[vision] {tuple(features.shape)} {self._vision_peaks.report()}", flush=True)
+>         if not torch.isfinite(features).all():
+>             print("[vision] ERROR: inf or NaN in the image embeddings, the answer will be garbage", flush=True)

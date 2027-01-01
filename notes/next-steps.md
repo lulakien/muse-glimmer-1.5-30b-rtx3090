@@ -14,7 +14,8 @@
 5. **1M profile with 1,968-token chunks** (estimate: 16% faster cold prefill at 1M; not run).
 6. **Growth of running answers is not reserved** in `prefillsched`'s memory check: very long answers can still push out a
    held prefill on one GPU.
-7. **Vision** (vLLM PR #75696).
+7. **Vision**: images work (`TEXT_ONLY=0`; position grid from vLLM PR #75696, encoder in bf16, because the last MLP reaches ~200,000 and
+   fp16 ends at 65,504). Open: video, an image benchmark.
 
 # Older notes
 
