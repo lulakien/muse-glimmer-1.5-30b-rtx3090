@@ -28,7 +28,7 @@ launchers, the benchmark harness behind every number below, and the raw results.
 | lm_head and token embedding | INT4, same format | INT4 too (`lmhead4`, `embed4` overlays; the embedding dequantizes only the looked-up rows) |
 | activations | INT8 per token (Meta's training format) | **fp16**, except that prefill steps of 512+ tokens run the MLP projections in INT8 after a Hadamard rotation (+0.5% KL, `EXTRA_ENV=-e,MUSE_HAD8=0` turns it off). Plain INT8 activations cost +6% ([notes/w4a8.md](notes/w4a8.md)) |
 | DFlash-2 drafter (Meta's INT4 assistant, 5 layers) | INT4 | the same codes; draft proposals only: the target verifies every token, and sampled output keeps the target's exact distribution |
-| vision tower | INT8 PTQ | dequantized and loaded, but untested (text only) |
+| vision tower | INT4 / INT8 PTQ | dequantized to **bf16**, off by default: `TEXT_ONLY=0` turns images on (video untested) |
 | KV cache | | fp16 (1.37M-token pool on 2 GPUs, 353K on 1 GPU) |
 
 Quality checks ([REPORT.md section 5](REPORT.md#5-correctness)):
@@ -178,7 +178,7 @@ What was measured, tried and rejected is in [REPORT.md](REPORT.md) and [`notes/`
 | # | item | expected effect | status |
 |---|---|---|---|
 | 1 | DeepSWE again with `keepmsg`, several passes, and with BF16 or fp16 prefill for comparison | what the 4-point gap to Meta's score is | open |
-| 2 | vision: the image lacks `use_ij_pos_encoding` (vLLM PR #75696) | image input | open |
+| 2 | vision: images work with `TEXT_ONLY=0` (`tests/vision_check.py`); video and a benchmark such as OCRBench are not tested | image input | partly done |
 | 3 | a drafter trained on agent transcripts: thinking text accepts 3.4 tokens per step, tool calls 9.0 | faster thinking | open |
 | 4 | attention projections in INT8 with less error (o_proj has the largest) | up to 5% of prefill | open |
 | 5 | numbers on other cards (3090 Ti, A5000, A6000, 4090), NVLink pairs, stock cards without gpu-unlock | coverage | **help wanted** |
@@ -216,7 +216,8 @@ that reprograms the GPU: read its README first.
 - **Prefill is compute-bound** and slows with a lower power cap; cold 64K takes ~16 s on 2 GPUs. A cold 1M prompt takes 14 min
   (the next turns on the cached prefix start within a second).
 - **NVLink is not used**: the all-reduces go through pinned host memory and the copy engines.
-- **Vision is untested.**
+- **Images are off by default** (`TEXT_ONLY=0` turns them on). The image encoder needs GPU memory: on 2x 20 GB cards the KV pool went from
+  842K to 406K tokens. Checked with synthetic pictures only (`tests/vision_check.py`); video is untested.
 - **The first boot compiles kernels** (a minute or two, cached under `~/.cache/muse-glimmer`).
 - **Measured tables are for this card**: `tiles` and the step times in `adaptk` come from 3090s at 280 W. On another GPU run
   `patches/tiles/run_sweep.sh`, then `scripts/adaptk_ab.sh calib` (2 GPUs; copy the table it writes to `patches/adaptk/`), or
